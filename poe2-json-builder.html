@@ -47,6 +47,18 @@
       display: none;
     }
 
+    /* 変換は成功したが、確認してほしい点がある場合の警告（IDが空の行を無視した、など） */
+    #warningMessage {
+      width: 100%;
+      color: #fcd34d;
+      font-weight: bold;
+      white-space: pre-wrap;
+    }
+
+    #warningMessage:empty {
+      display: none;
+    }
+
     #outputJsonArea {
       height: 300px;
       background-color: #171514;
@@ -58,19 +70,6 @@
 
     #processBtn.is-error {
       color: #fca5a5;
-    }
-
-    /* 視覚的には隠すがスクリーンリーダーには読ませる（テキストエリアのlabel用） */
-    .sr-only {
-      position: absolute;
-      width: 1px;
-      height: 1px;
-      padding: 0;
-      margin: -1px;
-      overflow: hidden;
-      clip: rect(0, 0, 0, 0);
-      white-space: nowrap;
-      border: 0;
     }
   </style>
 </head>
@@ -93,6 +92,7 @@
         <textarea id="inputArea"
           placeholder="スプレッドシートからコピーしたTSVデータをここに貼り付けてください...&#10;※ボスやバフなど、出力したい単一のシートのデータを貼り付けます"></textarea>
         <div id="errorMessage" role="alert" aria-live="assertive"></div>
+        <div id="warningMessage" role="status" aria-live="polite"></div>
         <div class="separator-horizontal"></div>
 
         <div class="control-bar">

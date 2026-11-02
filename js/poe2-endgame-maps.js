@@ -2,19 +2,16 @@ import {
   RESIST_TYPES,
   StorageService,
   initImageServices,
-  ImageModalService,
-  createDiv,
+  COMMON_CLICK_ACTIONS,
+  setupClickEvents,
   renderMultiLineCell,
   buildResistGrid,
   getResistIconPath,
-  handleDropdownClick,
-  applyFormatBodyClass,
   createFormatController,
   escapeHTML,
   splitLines,
   loadVersionedState,
   renderErrorBox,
-  createLangDiv,
   createLanguageContainer,
   createDebouncedSaver,
   setupPersistenceEvents,
@@ -94,7 +91,8 @@ const interleavedCol = (id, keys, isSearchable = true) => ({
   id, className: 'text-normal', label: id, defaultVisible: true, isSearchable, type: 'interleaved', keys
 });
 const interleavedMultilineCol = (id, keys, isSearchable = true) => ({
-  id, className: 'text-normal', label: id, defaultVisible: true, isSearchable, type: 'interleavedMultiline', keys
+  id, className: 'text-normal', label: id, defaultVisible: true, isSearchable, type: 'interleavedMultiline', keys,
+  searchKeys: keys.slice(0, 2) // keys[2]以降（bossimageなど）は画像ファイル名で画面に表示されないため、検索対象にしない
 });
 const resistCol = () => ({
   id: FIELDS.RESIST, className: 'resist-icon', label: FIELDS.RESIST, defaultVisible: true, isSearchable: false, type: 'resistIcon'
@@ -174,7 +172,6 @@ function createCell(className = '') {
 
 const AppState = {
   data: { items: [], itemMap: new Map() },
-  ui: { currentSort: 'default' },
   filters: { text: '', resists: new Set(), marks: new Set() },
   stats: { visibleCount: 0, hasVisibleColumn: true },
   user: null
@@ -265,7 +262,7 @@ const ItemFactory = {
         resistIndex: this.createResistIndex(item),
         kanaIndex: normalizeText(item[FIELDS.KANA])
       },
-      view: { visible: true, lastVisible: undefined, lastIsEven: undefined }
+      view: { visible: true, lastVisible: undefined }
     };
   },
   buildItems(rawData) {
@@ -358,7 +355,6 @@ const RenderCoordinator = {
       ColumnRenderer.updateColumnVisibility(def.id, AppState.user.columns[def.id]);
     });
     TableRenderer.applyColumnWidths();
-    ColumnRenderer.updateFirstVisibleCol();
     this.refreshAll();
   },
   refreshFilters() {
@@ -393,6 +389,8 @@ const DOM = {
   showFatalError(message) {
     const lines = Array.isArray(message) ? message : [message];
     renderErrorBox(this.fatalErrorMessage, lines);
+    // データを読み込めなかった時、検索欄は無効のまま、案内文だけ「読み込み中...」から変える
+    if (this.searchInput) this.searchInput.placeholder = '読み込みに失敗しました';
   }
 };
 
@@ -489,7 +487,8 @@ function buildMarkFilter() {
 //    例: "[動画](https://www.twitch.tv/videos/2852378489)" → 「動画」というリンク
 // 2) "[]"で囲まない生のURL単体 → URLそのものをテキストにしたリンクになる（自動リンク化）
 //    例: "https://www.twitch.tv/videos/2852378489" → そのURL文字列自体がリンクになる
-const MEMO_LINK_REGEX = /\[([^\]\n]+)\]\((https?:\/\/[^\s)]+)\)|(https?:\/\/[^\s<>()]+)/g;
+//    生のURLはASCIIのURL文字だけが対象。直後の日本語・全角記号・引用符や、末尾の「.」「,」などは含めない
+const MEMO_LINK_REGEX = /\[([^\]\n]+)\]\((https?:\/\/[^\s)]+)\)|(https?:\/\/[A-Za-z0-9\-._~:/?#@!$&*+,;=%]*[A-Za-z0-9\-_~/#@$&*+=%])/g;
 
 // メモ欄のテキストをHTML化する。common.js の formatMultilineHTML() (改行→<br>変換のみ) に
 // 上記2パターンのリンク変換を加えたもの。メモ欄専用で、他の列では使用しない。
@@ -497,13 +496,19 @@ function formatMemoHTML(value) {
   if (value == null) return '';
   const text = String(value).trim();
   if (!text) return '';
-  const escaped = escapeHTML(text);
-  const withLinks = escaped.replace(MEMO_LINK_REGEX, (match, label, bracketUrl, rawUrl) => {
+  // リンクの検出は生テキストに対して行い、リンク部分とそれ以外を別々にエスケープする
+  // （先にエスケープすると &quot; などがURLに混ざってしまうため）
+  let html = '';
+  let last = 0;
+  for (const m of text.matchAll(MEMO_LINK_REGEX)) {
+    const [whole, label, bracketUrl, rawUrl] = m;
     const url = bracketUrl || rawUrl;
-    const linkText = label || rawUrl;
-    return `<a href="${url}" class="memo-link" target="_blank" rel="noopener noreferrer">${linkText}</a>`;
-  });
-  return withLinks.replace(/\n/g, '<br>');
+    html += escapeHTML(text.slice(last, m.index));
+    html += `<a href="${escapeHTML(url)}" class="memo-link" target="_blank" rel="noopener noreferrer">${escapeHTML(label || rawUrl)}</a>`;
+    last = m.index + whole.length;
+  }
+  html += escapeHTML(text.slice(last));
+  return html.replace(/\n/g, '<br>');
 }
 
 // --- CELL_RENDERERS (独立したセル描画ロジック群) ---
@@ -668,13 +673,21 @@ const TableRenderer = {
   measureNaturalWidths() {
     if (this.table) this.table.style.tableLayout = 'auto';
     this.cols.forEach(col => { col.style.width = ''; });
-    COLUMN_DEFINITIONS.forEach(def => {
-      const th = ViewStore.headers.get(def.id);
-      if (th) {
-        const w = th.offsetWidth;
-        if (w > 0) this.naturalWidths.set(def.id, w);
-      }
-    });
+    // 絞り込みで非表示の行（display: none）は列幅の計算に入らないため、絞り込み中に測ると
+    // その時の表示内容だけで幅が決まってしまう。実測の間だけ全行を表示扱いにする
+    // （CSS: #endgame-maps-table-body.measure-all tr.is-hidden）
+    DOM.tbody.classList.add('measure-all');
+    try {
+      COLUMN_DEFINITIONS.forEach(def => {
+        const th = ViewStore.headers.get(def.id);
+        if (th) {
+          const w = th.offsetWidth;
+          if (w > 0) this.naturalWidths.set(def.id, w);
+        }
+      });
+    } finally {
+      DOM.tbody.classList.remove('measure-all');
+    }
   },
 
   // 記憶した自然な幅から、現在の表示列に応じてpx幅を割り当てる。
@@ -821,7 +834,6 @@ const TableRenderer = {
 };
 
 const ColumnRenderer = {
-  currentFirstColumn: null,
   updateButtonUI() {
     let visibleCount = 0;
     Object.entries(AppState.user.columns).forEach(([key, isVisible]) => {
@@ -837,15 +849,6 @@ const ColumnRenderer = {
     ViewStore.headers.get(columnKey)?.classList.toggle('is-hidden', !visible);
     // col要素の表示・非表示も同期
     TableRenderer.cols.get(columnKey)?.classList.toggle('is-hidden', !visible);
-  },
-  updateFirstVisibleCol() {
-    if (this.currentFirstColumn) {
-      ViewStore.columns.get(this.currentFirstColumn)?.forEach(el => el.classList.remove('first-visible-cell'));
-    }
-    const firstVisibleDef = COLUMN_DEFINITIONS.find(def => AppState.user.columns[def.id] !== false);
-    if (!firstVisibleDef) { this.currentFirstColumn = null; return; }
-    ViewStore.columns.get(firstVisibleDef.id)?.forEach(el => el.classList.add('first-visible-cell'));
-    this.currentFirstColumn = firstVisibleDef.id;
   }
 };
 
@@ -934,7 +937,6 @@ const ColumnController = {
 
 const SortController = {
   apply(mode, textName) {
-    AppState.ui.currentSort = mode;
     ViewStore.sortItems.forEach((item, key) => {
       const isMatch = key === mode;
       item.classList.toggle('is-active', isMatch);
@@ -980,6 +982,7 @@ const AppController = {
 // ==========================================
 
 const CLICK_ACTIONS = {
+  ...COMMON_CLICK_ACTIONS, // showModal / closeModal（common.js）
   resetView: () => AppController.resetView(),
   clearAllFilters: () => SearchController.clearAllFilters(),
   clearSearchText: () => SearchController.clearText(),
@@ -989,8 +992,6 @@ const CLICK_ACTIONS = {
   toggleResist: el => SearchController.toggleResist(el.dataset.resist),
   toggleMark: el => SearchController.toggleMark(el.dataset.mark),
   toggleRowMark: el => MarkController.toggleRowMark(el.dataset.mapKey, el.dataset.markType, el),
-  showModal: el => ImageModalService.show(`images/bosses/${el.dataset.imgSrc}.webp`, el.textContent.trim() || 'ボス画像'),
-  closeModal: () => ImageModalService.close(),
   setFormat: el => FormatController.setFormat(el.dataset.format)
 };
 
@@ -1014,21 +1015,13 @@ function setupKeyboardEvents() {
   });
 }
 
-function setupClickEvents() {
-  document.addEventListener('click', e => {
-    if (e.target.classList.contains('modal-overlay')) {
-      ImageModalService.close();
-      return;
-    }
-    handleDropdownClick(e);
-    const el = e.target.closest('[data-click]');
-    if (el) CLICK_ACTIONS[el.dataset.click]?.(el);
-  });
-}
-
 function setupResizeEvents() {
   let resizeTimer;
+  let lastWidth = window.innerWidth;
   window.addEventListener('resize', () => {
+    // 高さだけの変化（モバイルのアドレスバーの伸縮など）では、列幅の再計測をしない
+    if (window.innerWidth === lastWidth) return;
+    lastWidth = window.innerWidth;
     clearTimeout(resizeTimer);
     resizeTimer = setTimeout(() => {
       TableRenderer.resetAndFixWidths();
@@ -1039,7 +1032,7 @@ function setupResizeEvents() {
 function setupEventListeners() {
   setupSearchEvents();
   setupKeyboardEvents();
-  setupClickEvents();
+  setupClickEvents(CLICK_ACTIONS);
   setupImagePreviewEvents();
   setupPersistenceEvents(PersistenceService);
   setupResizeEvents();
@@ -1068,9 +1061,10 @@ const App = {
       AppState.user = UserStateService.load();
       FormatController.updateUI();
       setupDynamicUI();
-      initializeWanakana();
       setupEventListeners();
-      await this.loadData();
+      // 検索欄はデータの読み込みに成功してから有効にする
+      // （読み込み中に入力すると「データが空です。」が一瞬表示されてしまうため）
+      if (await this.loadData()) initializeWanakana();
     } catch (e) {
       console.error('Initialization Failed:', e);
       DOM.loadingRow?.classList.add('is-hidden');
@@ -1088,6 +1082,7 @@ const App = {
 
       const data = await response.json();
       this.validateAndInitialize(data);
+      return true;
     } catch (e) {
       console.error('JSONデータの読み込みに失敗しました。', e);
       DOM.loadingRow?.classList.add('is-hidden');
@@ -1095,10 +1090,12 @@ const App = {
         'データの読み込みに失敗しました。',
         describeLoadError(e)
       ]);
+      return false;
     }
   },
 
   validateAndInitialize(data) {
+    if (!Array.isArray(data)) throw new Error('マップデータの形式が不正です（JSONが配列ではありません）。');
     const idSet = new Set();
     data.forEach((item, idx) => {
       if (!item.id) throw new Error(`マップデータの ${idx + 1} 件目に id がありません。`);

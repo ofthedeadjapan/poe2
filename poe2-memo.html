@@ -24,8 +24,11 @@
       min-width: 160px;
     }
 
+    /* 汎用性の高い強化方法テーブルは長文セルが多いため、セル内の改行（\n）をそのまま折り返し表示させる
+       （左寄せは各列の col-align-left で指定。ID付きセレクタにすると .nowrap を上書きしてしまうため、クラスで指定する） */
     .col-enhance-text {
       min-width: 130px;
+      white-space: pre-line;
     }
 
     th {
@@ -40,12 +43,6 @@
       white-space: nowrap;
     }
 
-    /* 汎用性の高い強化方法テーブルは長文セルが多いため、セル内の改行（\n）を
-       そのまま折り返し表示させる（左寄せは各列の col-align-left で指定） */
-    #enhance-table td {
-      white-space: pre-line;
-    }
-
     .col-align-left {
       text-align: left;
     }
@@ -57,19 +54,6 @@
 
     .nowrap {
       white-space: nowrap;
-    }
-
-    /* 視覚的には隠すがスクリーンリーダーには読ませる（テーブルのcaption用） */
-    .sr-only {
-      position: absolute;
-      width: 1px;
-      height: 1px;
-      padding: 0;
-      margin: -1px;
-      overflow: hidden;
-      clip: rect(0, 0, 0, 0);
-      white-space: nowrap;
-      border: 0;
     }
   </style>
 </head>
@@ -140,7 +124,7 @@
         </table>
       </div>
       <div class="note-panel">
-        既にしている改造は改造候補に出てこない？ ※ただし１回の神殿に２つ以上の改造部屋がある場合ダブって出てくる可能性？
+        ※改造済みは改造候補に出てこない　手術台キャンセルで改造候補が変化
       </div>
 
       <h2 id="enhance">汎用性の高い強化方法</h2>

@@ -14,8 +14,7 @@
     "元ボス名英": "Captain Hartlin",
     "元ボス特徴": "イカリ・大砲・波攻撃",
     "メモ": "・エリアで見つかるゴールドの量が(500—1000)%増加する\n・マップには埋められた宝物が出現する\n・全てのアイテムはゴールドに変換される",
-    "bossimage": "captain-hartlin",
-    "PoE2DB_URL1": "https://poe2db.tw/jp/Torrek_of_the_Drowned_Fleet#%E6%B2%88%E6%B2%A1%E8%89%A6%E9%9A%8A%E3%81%AE%E3%83%88%E3%83%BC%E3%83%AC%E3%83%83%E3%82%AFCaptainRothBossCASTAWAY_"
+    "bossimage": "captain-hartlin"
   },
   {
     "id": "mapuniqueuntaintedparadise",
@@ -32,8 +31,7 @@
     "元ボス名英": "",
     "元ボス特徴": "",
     "メモ": "・獲得経験値が(200—400)%増加する\n・モンスターはアイテムをドロップしない",
-    "bossimage": "",
-    "PoE2DB_URL1": ""
+    "bossimage": ""
   },
   {
     "id": "mapuniquevault",
@@ -50,8 +48,7 @@
     "元ボス名英": "",
     "元ボス特徴": "",
     "メモ": "・このエリアで見つかるアイテムのレアリティが(100—200)%増加する\n・全てのチェストはマジックまたはレアである",
-    "bossimage": "",
-    "PoE2DB_URL1": ""
+    "bossimage": ""
   },
   {
     "id": "mapuniquewildwood",
@@ -68,8 +65,7 @@
     "元ボス名英": "",
     "元ボス特徴": "",
     "メモ": "・闇に包まれている\n・お告げの祭壇が出現する",
-    "bossimage": "",
-    "PoE2DB_URL1": ""
+    "bossimage": ""
   },
   {
     "id": "mapuniqueselenite",
@@ -86,8 +82,7 @@
     "元ボス名英": "",
     "元ボス特徴": "",
     "メモ": "・エッセンスに囚われた多くのレアモンスターが出現する\n・レアモンスターのエッセンスを吸収した囚われたボスが1体出現する\n・ティア１１以上",
-    "bossimage": "",
-    "PoE2DB_URL1": ""
+    "bossimage": ""
   },
   {
     "id": "mapuniquelake",
@@ -104,8 +99,7 @@
     "元ボス名英": "",
     "元ボス特徴": "",
     "メモ": "・レアモンスターはミラー化される\n・レアモンスターの数が(150—300)%増加する\n・割れた鏡が出現する",
-    "bossimage": "",
-    "PoE2DB_URL1": ""
+    "bossimage": ""
   },
   {
     "id": "mapuniquemerchant01_chimeral",
@@ -122,8 +116,7 @@
     "元ボス名英": "",
     "元ボス特徴": "",
     "メモ": "Biomes: 森, 沼",
-    "bossimage": "",
-    "PoE2DB_URL1": ""
+    "bossimage": ""
   },
   {
     "id": "mapuniquemerchant01_sandswept",
@@ -140,8 +133,7 @@
     "元ボス名英": "",
     "元ボス特徴": "",
     "メモ": "Biomes: 沼",
-    "bossimage": "",
-    "PoE2DB_URL1": ""
+    "bossimage": ""
   },
   {
     "id": "mapuniquemerchant02_crimson",
@@ -158,8 +150,7 @@
     "元ボス名英": "",
     "元ボス特徴": "",
     "メモ": "Biomes: 砂漠",
-    "bossimage": "",
-    "PoE2DB_URL1": ""
+    "bossimage": ""
   },
   {
     "id": "mapuniquemerchant02_farmland",
@@ -176,8 +167,7 @@
     "元ボス名英": "",
     "元ボス特徴": "",
     "メモ": "Biomes: 草原",
-    "bossimage": "",
-    "PoE2DB_URL1": ""
+    "bossimage": ""
   },
   {
     "id": "mapuniquemerchant03_beach",
@@ -194,8 +184,7 @@
     "元ボス名英": "",
     "元ボス特徴": "",
     "メモ": "Biomes: 島",
-    "bossimage": "",
-    "PoE2DB_URL1": ""
+    "bossimage": ""
   },
   {
     "id": "mapuniquemerchant03_raft",
@@ -212,8 +201,7 @@
     "元ボス名英": "",
     "元ボス特徴": "",
     "メモ": "Biomes: 森, 沼",
-    "bossimage": "",
-    "PoE2DB_URL1": ""
+    "bossimage": ""
   },
   {
     "id": "mapuniquemerchant03_tropical",
@@ -230,8 +218,7 @@
     "元ボス名英": "",
     "元ボス特徴": "",
     "メモ": "Biomes: 水, 海",
-    "bossimage": "",
-    "PoE2DB_URL1": ""
+    "bossimage": ""
   },
   {
     "id": "maphideoutfelled_claimable",
@@ -248,8 +235,7 @@
     "元ボス名英": "",
     "元ボス特徴": "",
     "メモ": "隠れ家",
-    "bossimage": "",
-    "PoE2DB_URL1": ""
+    "bossimage": ""
   },
   {
     "id": "maphideoutlimestone_claimable",
@@ -266,8 +252,7 @@
     "元ボス名英": "",
     "元ボス特徴": "",
     "メモ": "隠れ家",
-    "bossimage": "",
-    "PoE2DB_URL1": ""
+    "bossimage": ""
   },
   {
     "id": "maphideoutshrine_claimable",
@@ -284,8 +269,7 @@
     "元ボス名英": "",
     "元ボス特徴": "",
     "メモ": "隠れ家",
-    "bossimage": "",
-    "PoE2DB_URL1": ""
+    "bossimage": ""
   },
   {
     "id": "maphideoutcanal_claimable",
@@ -302,8 +286,7 @@
     "元ボス名英": "",
     "元ボス特徴": "",
     "メモ": "隠れ家",
-    "bossimage": "",
-    "PoE2DB_URL1": ""
+    "bossimage": ""
   },
   {
     "id": "g_endgame_town",
@@ -320,8 +303,7 @@
     "元ボス名英": "",
     "元ボス特徴": "",
     "メモ": "キャンペーンをクリア後の場所",
-    "bossimage": "",
-    "PoE2DB_URL1": ""
+    "bossimage": ""
   },
   {
     "id": "mapbloomingfield",
@@ -338,8 +320,7 @@
     "元ボス名英": "The Crowbell",
     "元ボス特徴": "鐘（ベル）ぶんまわし",
     "メモ": "",
-    "bossimage": "the-crowbell",
-    "PoE2DB_URL1": "https://poe2db.tw/jp/The_Black_Crow#%E3%83%96%E3%83%A9%E3%83%83%E3%82%AF%E3%82%AF%E3%83%AD%E3%82%A6CrowBellBossEnragedMap_"
+    "bossimage": "the-crowbell"
   },
   {
     "id": "mapsavanna",
@@ -356,8 +337,7 @@
     "元ボス名英": "Rathbreaker",
     "元ボス特徴": "見守る獣一杯、崖上から槍一杯",
     "メモ": "",
-    "bossimage": "rathbreaker",
-    "PoE2DB_URL1": "https://poe2db.tw/jp/Caedron%2C_the_Hyena_Lord#%E3%83%8F%E3%82%A4%E3%82%A8%E3%83%8A%E3%83%AD%E3%83%BC%E3%83%89%E3%80%81%E3%82%AB%E3%82%A8%E3%83%89%E3%83%AD%E3%83%B3RathbreakerBossMap"
+    "bossimage": "rathbreaker"
   },
   {
     "id": "mapfortress",
@@ -374,8 +354,7 @@
     "元ボス名英": "Balbala, the Traitor",
     "元ボス特徴": "中心の穴から毒霧",
     "メモ": "",
-    "bossimage": "balbala-the-traitor",
-    "PoE2DB_URL1": "https://poe2db.tw/jp/Pirasha%2C_the_Forgotten_Prisoner#%E5%BF%98%E3%82%8C%E5%8E%BB%E3%82%89%E3%82%8C%E3%81%9F%E5%9B%9A%E4%BA%BA%E3%80%81%E3%83%94%E3%83%A9%E3%82%B7%E3%83%A3BalbalaMAP"
+    "bossimage": "balbala-the-traitor"
   },
   {
     "id": "mappenitentiary",
@@ -392,8 +371,7 @@
     "元ボス名英": "The Executioner",
     "元ボス特徴": "首ちょんぱする処刑人",
     "メモ": "",
-    "bossimage": "the-executioner",
-    "PoE2DB_URL1": "https://poe2db.tw/jp/Incarnation_of_Death#%E6%AD%BB%E3%81%AE%E6%A8%A9%E5%8C%96GuillotineExecutionerMap"
+    "bossimage": "the-executioner"
   },
   {
     "id": "maplosttowers",
@@ -410,8 +388,7 @@
     "元ボス名英": "Chetza, the Feathered Plague",
     "元ボス特徴": "飛ばない大きい鳥",
     "メモ": "",
-    "bossimage": "chetza-the-feathered-plague",
-    "PoE2DB_URL1": "https://poe2db.tw/jp/Chetza%2C_the_Feathered_Plague#%E7%BE%BD%E3%82%92%E6%8C%81%E3%81%A4%E7%96%AB%E7%97%85%E3%80%81%E3%83%81%E3%82%A7%E3%83%84%E3%82%A1MutantBird2Map"
+    "bossimage": "chetza-the-feathered-plague"
   },
   {
     "id": "mapsandspit",
@@ -428,8 +405,7 @@
     "元ボス名英": "Great White One",
     "元ボス特徴": "サメ",
     "メモ": "",
-    "bossimage": "great-white-one",
-    "PoE2DB_URL1": "https://poe2db.tw/jp/The_Sandstrider#%E3%82%B5%E3%83%B3%E3%83%89%E3%82%B9%E3%83%88%E3%83%A9%E3%82%A4%E3%83%80%E3%83%BCGreatWhiteOneMAP_"
+    "bossimage": "great-white-one"
   },
   {
     "id": "mapforge",
@@ -446,8 +422,7 @@
     "元ボス名英": "Zalmarath, the Colossus",
     "元ボス特徴": "巨人の像",
     "メモ": "",
-    "bossimage": "zalmarath-the-colossus",
-    "PoE2DB_URL1": "https://poe2db.tw/jp/Vastweld%2C_the_Colossal_Guardian#%E5%B7%A8%E5%A4%A7%E3%81%AA%E5%AE%88%E8%AD%B7%E8%80%85%E3%80%81%E3%83%B4%E3%82%A1%E3%82%B9%E3%83%88%E3%82%A6%E3%82%A7%E3%83%AB%E3%83%89TitanBossMap"
+    "bossimage": "zalmarath-the-colossus"
   },
   {
     "id": "mapsulphuriccaverns",
@@ -464,8 +439,7 @@
     "元ボス名英": "Ekbab, Ancient Steed\nIktab, the Deathlord",
     "元ボス特徴": "象と魔術師",
     "メモ": "",
-    "bossimage": "ekbab-ancient-steed\niktab-the-deathlord",
-    "PoE2DB_URL1": "https://poe2db.tw/jp/The_Bone_Colossus#%E9%AA%A8%E3%81%AE%E5%B7%A8%E5%83%8FMastodonBossMAP\nhttps://poe2db.tw/jp/Lord_of_the_Pit#%E5%A4%A7%E7%A9%B4%E3%81%AE%E9%A0%98%E4%B8%BBBoneCultist_NecromancerBossMAP"
+    "bossimage": "ekbab-ancient-steed\niktab-the-deathlord"
   },
   {
     "id": "mapmire",
@@ -482,8 +456,7 @@
     "元ボス名英": "Beira of the Rotten Pack",
     "元ボス特徴": "街出てすぐの氷ボス",
     "メモ": "",
-    "bossimage": "beira-of-the-rotten-pack",
-    "PoE2DB_URL1": "https://poe2db.tw/jp/Riona%2C_Winters_Cackle#%E5%86%AC%E3%81%AE%E7%AC%91%E5%A3%B0%E3%80%81%E3%83%AA%E3%82%AA%E3%83%8AUrchinHagBossMap"
+    "bossimage": "beira-of-the-rotten-pack"
   },
   {
     "id": "mapwoodland",
@@ -500,8 +473,7 @@
     "元ボス名英": "The Bloated Miller\nThe Bloated Miller",
     "元ボス特徴": "粉屋\n粉屋",
     "メモ": "",
-    "bossimage": "the-bloated-miller\nthe-bloated-miller",
-    "PoE2DB_URL1": "https://poe2db.tw/jp/Murtagh%2C_the_Engorged\nhttps://poe2db.tw/jp/Colm%2C_the_Rancorous"
+    "bossimage": "the-bloated-miller\nthe-bloated-miller"
   },
   {
     "id": "mapsump",
@@ -518,8 +490,7 @@
     "元ボス名英": "Ignagduk, the Bog Witch",
     "元ボス特徴": "暴走スピリット",
     "メモ": "",
-    "bossimage": "ignagduk-the-bog-witch",
-    "PoE2DB_URL1": "https://poe2db.tw/jp/Brakka%2C_the_Withered_Crone#%E8%90%8E%E3%82%8C%E3%81%9F%E8%80%81%E5%A9%86%E3%80%81%E3%83%96%E3%83%A9%E3%83%83%E3%82%ABIgnagdukBogWitchMap"
+    "bossimage": "ignagduk-the-bog-witch"
   },
   {
     "id": "mapwillow",
@@ -536,8 +507,7 @@
     "元ボス名英": "Lachlann of Endless Lament",
     "元ボス特徴": "墓場で変身ボス",
     "メモ": "",
-    "bossimage": "lachlann-of-endless-lament",
-    "PoE2DB_URL1": "https://poe2db.tw/jp/Connal%2C_the_Tormented#%E8%8B%A6%E6%82%A9%E3%81%99%E3%82%8B%E8%80%85%E3%80%81%E3%82%B3%E3%83%B3%E3%83%8A%E3%83%ABBitterGuyBossMap"
+    "bossimage": "lachlann-of-endless-lament"
   },
   {
     "id": "mapheadland",
@@ -554,8 +524,7 @@
     "元ボス名英": "Azarian, the Forsaken Son",
     "元ボス特徴": "四隅に火鉢",
     "メモ": "",
-    "bossimage": "azarian-the-forsaken-son",
-    "PoE2DB_URL1": "https://poe2db.tw/jp/Hask%2C_the_Fallen_Son#%E5%A0%95%E3%81%A1%E3%81%97%E6%81%AF%E5%AD%90%E3%80%81%E3%83%8F%E3%82%B9%E3%82%AFForsakenSonMap"
+    "bossimage": "azarian-the-forsaken-son"
   },
   {
     "id": "maploftysummit",
@@ -572,8 +541,7 @@
     "元ボス名英": "Blackjaw, the Remnant",
     "元ボス特徴": "炎　顎　大斧",
     "メモ": "",
-    "bossimage": "blackjaw-the-remnant",
-    "PoE2DB_URL1": "https://poe2db.tw/jp/Oloton%2C_the_Remorseless#%E8%89%AF%E5%BF%83%E3%81%AA%E3%81%8D%E3%82%AA%E3%83%AD%E3%83%88%E3%83%B3BlackJawMap"
+    "bossimage": "blackjaw-the-remnant"
   },
   {
     "id": "mapnecropolis",
@@ -590,8 +558,7 @@
     "元ボス名英": "Draven, the Eternal Praetor",
     "元ボス特徴": "墓場での夫ボス",
     "メモ": "",
-    "bossimage": "draven-the-eternal-praetor",
-    "PoE2DB_URL1": "https://poe2db.tw/jp/Tycho%2C_the_Black_Praetor#%E9%BB%92%E3%81%AE%E6%B3%95%E5%8B%99%E5%AE%98%E3%80%81%E3%83%86%E3%82%A3%E3%82%B3HusbandMonsterMAP"
+    "bossimage": "draven-the-eternal-praetor"
   },
   {
     "id": "mapcrypt",
@@ -608,8 +575,7 @@
     "元ボス名英": "Candlemass, the Living Rite",
     "元ボス特徴": "屋敷の石像",
     "メモ": "",
-    "bossimage": "candlemass-the-living-rite",
-    "PoE2DB_URL1": "https://poe2db.tw/jp/Meltwax%2C_Mockery_of_Faith#%E4%BF%A1%E4%BB%B0%E3%81%AE%E7%9C%9F%E4%BC%BC%E4%BA%8B%E3%80%81%E3%83%A1%E3%83%AB%E3%83%88%E3%83%AF%E3%83%83%E3%82%AF%E3%82%B9ManorGargoyleBossMap"
+    "bossimage": "candlemass-the-living-rite"
   },
   {
     "id": "mapsteamingsprings",
@@ -626,8 +592,7 @@
     "元ボス名英": "Kabala, Constrictor Queen",
     "元ボス特徴": "地面に潜る蛇",
     "メモ": "",
-    "bossimage": "kabala-constrictor-queen",
-    "PoE2DB_URL1": "https://poe2db.tw/jp/Manassa%2C_the_Serpent_Queen#%E3%82%B5%E3%83%BC%E3%83%9A%E3%83%B3%E3%83%88%E3%82%AF%E3%82%A3%E3%83%BC%E3%83%B3%E3%80%81%E3%83%9E%E3%83%8A%E3%83%83%E3%82%B5SerpentClanCasterBossMap"
+    "bossimage": "kabala-constrictor-queen"
   },
   {
     "id": "mapseepage",
@@ -644,8 +609,7 @@
     "元ボス名英": "The Rotten Druid",
     "元ボス特徴": "キノコ",
     "メモ": "",
-    "bossimage": "the-rotten-druid",
-    "PoE2DB_URL1": "https://poe2db.tw/jp/The_Fungus_Behemoth#%E7%9C%9F%E8%8F%8C%E3%81%AE%E3%83%99%E3%83%92%E3%83%A2%E3%82%B9FungusBehemothMap"
+    "bossimage": "the-rotten-druid"
   },
   {
     "id": "mapriverside",
@@ -662,8 +626,7 @@
     "元ボス名英": "Mighty Silverfist",
     "元ボス特徴": "ワンパンゴリラ",
     "メモ": "",
-    "bossimage": "mighty-silverfist",
-    "PoE2DB_URL1": "https://poe2db.tw/jp/Zekoa%2C_the_Headcrusher#%E9%A0%AD%E7%A0%95%E3%81%8D%E3%80%81%E3%82%BC%E3%82%B3%E3%82%A2QuadrillaBossMAP"
+    "bossimage": "mighty-silverfist"
   },
   {
     "id": "mapsteppe",
@@ -680,8 +643,7 @@
     "元ボス名英": "The Rust King",
     "元ボス特徴": "",
     "メモ": "",
-    "bossimage": "the-rust-king",
-    "PoE2DB_URL1": "https://poe2db.tw/jp/Gozen%2C_Rebellious_Rustlord#%E5%8F%8D%E9%80%86%E3%81%AE%E3%83%A9%E3%82%B9%E3%83%88%E3%83%AD%E3%83%BC%E3%83%89%E3%80%81%E3%82%B4%E3%82%BC%E3%83%B3TheRustKingBossMAP"
+    "bossimage": "the-rust-king"
   },
   {
     "id": "mapslick",
@@ -698,8 +660,7 @@
     "元ボス名英": "Rudja, the Dread Engineer",
     "元ボス特徴": "火炎放射ガスグレネード",
     "メモ": "",
-    "bossimage": "rudja-the-dread-engineer",
-    "PoE2DB_URL1": "https://poe2db.tw/jp/Vorrik%2C_The_Infernal_Engineer#%E5%9C%B0%E7%8D%84%E3%81%AE%E6%8A%80%E5%B8%AB%E3%80%81%E3%83%B4%E3%82%A9%E3%83%AA%E3%83%83%E3%82%AFRudjaDreadEngineerMAP"
+    "bossimage": "rudja-the-dread-engineer"
   },
   {
     "id": "mapspiderwoods",
@@ -716,8 +677,7 @@
     "元ボス名英": "The Brambleghast",
     "元ボス特徴": "カオス植物",
     "メモ": "",
-    "bossimage": "the-brambleghast",
-    "PoE2DB_URL1": "https://poe2db.tw/jp/Rootgrasp%2C_the_Hateful_Forest#%E6%86%8E%E3%82%80%E3%81%B9%E3%81%8D%E6%A3%AE%E3%80%81%E3%83%AB%E3%83%BC%E3%83%88%E3%82%B0%E3%83%A9%E3%82%B9%E3%83%97CarnivorousPlantEaterOldForestMap"
+    "bossimage": "the-brambleghast"
   },
   {
     "id": "mapmarrow",
@@ -734,8 +694,7 @@
     "元ボス名英": "Tor Gul, the Defiler",
     "元ボス特徴": "巨大ドクロ",
     "メモ": "",
-    "bossimage": "tor-gul-the-defiler",
-    "PoE2DB_URL1": "https://poe2db.tw/jp/Zar_Wali%2C_the_Bone_Tyrant#%E9%AA%A8%E3%81%AE%E6%9A%B4%E5%90%9B%E3%80%81%E3%82%B6%E3%83%BC%E3%83%BB%E3%83%AF%E3%83%AAGiantSkeletonSnakeBossMap"
+    "bossimage": "tor-gul-the-defiler"
   },
   {
     "id": "mapvaalcity",
@@ -752,8 +711,7 @@
     "元ボス名英": "Viper Napuatzi",
     "元ボス特徴": "周り兵士ツンツン",
     "メモ": "",
-    "bossimage": "viper-napuatzi",
-    "PoE2DB_URL1": "https://poe2db.tw/jp/Viper_Napuatzi#%E3%83%B4%E3%82%A1%E3%82%A4%E3%83%91%E3%83%BC%E3%83%BB%E3%83%8A%E3%83%97%E3%82%A2%E3%83%84%E3%82%A3ViperNapuatziMAP"
+    "bossimage": "viper-napuatzi"
   },
   {
     "id": "mapbloodwood",
@@ -770,8 +728,7 @@
     "元ボス名英": "The Devourer",
     "元ボス特徴": "地面に潜るワーム",
     "メモ": "",
-    "bossimage": "the-devourer",
-    "PoE2DB_URL1": "https://poe2db.tw/jp/Gorian%2C_the_Moving_Earth#%E5%8B%95%E3%81%8F%E5%A4%A7%E5%9C%B0%E3%80%81%E3%82%B4%E3%83%AA%E3%82%A2%E3%83%B3MudBurrowerHeadBossMAP2__"
+    "bossimage": "the-devourer"
   },
   {
     "id": "mapcenotes",
@@ -788,8 +745,7 @@
     "元ボス名英": "Bahlak, the Sky Seer",
     "元ボス特徴": "竜巻鳥",
     "メモ": "",
-    "bossimage": "bahlak-the-sky-seer",
-    "PoE2DB_URL1": "https://poe2db.tw/jp/Bahlak%2C_the_Sky_Seer#%E7%A9%BA%E3%82%92%E8%A6%8B%E3%82%8B%E8%80%85%E3%80%81%E3%83%90%E3%83%BC%E3%83%A9%E3%82%AFChaosGodOwlBossMAP_"
+    "bossimage": "bahlak-the-sky-seer"
   },
   {
     "id": "maphiddengrotto",
@@ -806,8 +762,7 @@
     "元ボス名英": "Tor Gul, the Defiler",
     "元ボス特徴": "巨大ドクロ",
     "メモ": "",
-    "bossimage": "tor-gul-the-defiler",
-    "PoE2DB_URL1": "https://poe2db.tw/jp/Zar_Wali%2C_the_Bone_Tyrant#%E9%AA%A8%E3%81%AE%E6%9A%B4%E5%90%9B%E3%80%81%E3%82%B6%E3%83%BC%E3%83%BB%E3%83%AF%E3%83%AAGiantSkeletonSnakeBossMap"
+    "bossimage": "tor-gul-the-defiler"
   },
   {
     "id": "mapravine",
@@ -824,8 +779,7 @@
     "元ボス名英": "Zicoatl, Warden of the Core",
     "元ボス特徴": "壁から出現、背中から蛇の手",
     "メモ": "",
-    "bossimage": "zicoatl-warden-of-the-core",
-    "PoE2DB_URL1": "https://poe2db.tw/jp/Tetzcatl%2C_the_Blazing_Guardian#%E7%81%BC%E7%86%B1%E3%81%AE%E5%AE%88%E8%AD%B7%E8%80%85%E3%80%81%E3%83%86%E3%83%84%E3%82%AB%E3%83%88%E3%83%ABVaalStatueBossMAP"
+    "bossimage": "zicoatl-warden-of-the-core"
   },
   {
     "id": "mapalpineridge",
@@ -842,8 +796,7 @@
     "元ボス名英": "Heldra of the Black Pyre\nIsolde of the White Shroud",
     "元ボス特徴": "炎と氷",
     "メモ": "",
-    "bossimage": "heldra-of-the-black-pyre\nisolde-of-the-white-shroud",
-    "PoE2DB_URL1": "https://poe2db.tw/jp/Ignatia%2C_the_Flame-Sworn#%E7%82%8E%E3%81%AE%E8%AA%93%E3%81%84%E3%80%81%E3%82%A4%E3%82%B0%E3%83%8A%E3%83%86%E3%82%A3%E3%82%A2IgnagdukBogWitchHagBattleMap\nhttps://poe2db.tw/jp/Ignatia%2C_the_Flame-Sworn#%E7%82%8E%E3%81%AE%E8%AA%93%E3%81%84%E3%80%81%E3%82%A4%E3%82%B0%E3%83%8A%E3%83%86%E3%82%A3%E3%82%A2IgnagdukBogWitchHagBattleMap"
+    "bossimage": "heldra-of-the-black-pyre\nisolde-of-the-white-shroud"
   },
   {
     "id": "mapaugury",
@@ -860,8 +813,7 @@
     "元ボス名英": "Uxmal, the Beastlord",
     "元ボス特徴": "キメラ",
     "メモ": "",
-    "bossimage": "uxmal-the-beastlord",
-    "PoE2DB_URL1": "https://poe2db.tw/jp/Gressor-Kul%2C_the_Apex#%E9%A0%82%E7%82%B9%E3%80%81%E3%82%B0%E3%83%AC%E3%83%83%E3%82%B5%E3%83%BC%E3%83%BB%E3%82%AF%E3%83%ABChimeraUltimatumBossMap"
+    "bossimage": "uxmal-the-beastlord"
   },
   {
     "id": "mapbastille",
@@ -878,8 +830,7 @@
     "元ボス名英": "Oswin, the Dread Warden",
     "元ボス特徴": "地面から針",
     "メモ": "",
-    "bossimage": "oswin-the-dread-warden",
-    "PoE2DB_URL1": "https://poe2db.tw/jp/Veynar%2C_the_Frostbane#%E3%83%95%E3%83%AD%E3%82%B9%E3%83%88%E3%83%99%E3%82%A4%E3%83%B3%E3%80%81%E3%83%B4%E3%82%A7%E3%82%A4%E3%83%8A%E3%83%BCFrozenOneBossMAP_"
+    "bossimage": "oswin-the-dread-warden"
   },
   {
     "id": "mapcreek",
@@ -896,8 +847,7 @@
     "元ボス名英": "The Bloated Miller",
     "元ボス特徴": "粉屋",
     "メモ": "",
-    "bossimage": "the-bloated-miller",
-    "PoE2DB_URL1": "https://poe2db.tw/jp/Tierney%2C_the_Hateful#%E6%86%8E%E3%82%80%E8%80%85%E3%80%81%E3%83%86%E3%82%A3%E3%82%A2%E3%83%8B%E3%83%BCSwollenMillerBossMAP"
+    "bossimage": "the-bloated-miller"
   },
   {
     "id": "mapcrimsonshores",
@@ -914,8 +864,7 @@
     "元ボス名英": "Rattlecage, the Earthbreaker",
     "元ボス特徴": "セケマのボス１",
     "メモ": "",
-    "bossimage": "rattlecage-the-earthbreaker",
-    "PoE2DB_URL1": "https://poe2db.tw/jp/Volkhar%2C_the_Emberborn#%E6%AE%8B%E3%82%8A%E7%81%AB%E3%82%88%E3%82%8A%E7%94%9F%E3%81%BE%E3%82%8C%E3%81%97%E8%80%85%E3%80%81%E3%83%B4%E3%82%A9%E3%83%AB%E3%82%AB%E3%83%BCSaltGolemBossMAP"
+    "bossimage": "rattlecage-the-earthbreaker"
   },
   {
     "id": "mapdecay",
@@ -932,8 +881,7 @@
     "元ボス名英": "The Rotten Druid",
     "元ボス特徴": "キノコドルイド",
     "メモ": "",
-    "bossimage": "the-rotten-druid",
-    "PoE2DB_URL1": "https://poe2db.tw/jp/The_Fungus_Behemoth#%E7%9C%9F%E8%8F%8C%E3%81%AE%E3%83%99%E3%83%92%E3%83%A2%E3%82%B9FungusBehemothMap"
+    "bossimage": "the-rotten-druid"
   },
   {
     "id": "mapdeserted",
@@ -950,8 +898,7 @@
     "元ボス名英": "Iktab, the Deathlord",
     "元ボス特徴": "象が居ない魔術師",
     "メモ": "",
-    "bossimage": "iktab-the-deathlord",
-    "PoE2DB_URL1": "https://poe2db.tw/jp/Lord_of_the_Pit#%E5%A4%A7%E7%A9%B4%E3%81%AE%E9%A0%98%E4%B8%BBBoneCultist_NecromancerBossMAPSOLO"
+    "bossimage": "iktab-the-deathlord"
   },
   {
     "id": "mapgrimhaven",
@@ -968,8 +915,7 @@
     "元ボス名英": "Asinia, the Praetor's Consort",
     "元ボス特徴": "墓所の婦人ボス",
     "メモ": "",
-    "bossimage": "asinia-the-praetors-consort",
-    "PoE2DB_URL1": "https://poe2db.tw/jp/Saphira%2C_The_Dread_Consort#%E6%81%90%E3%82%8D%E3%81%97%E3%81%8D%E5%A6%BB%E3%80%81%E3%82%B5%E3%83%95%E3%82%A3%E3%83%A9WifeMonsterMap_"
+    "bossimage": "asinia-the-praetors-consort"
   },
   {
     "id": "maphive",
@@ -986,8 +932,7 @@
     "元ボス名英": "The Rotten Druid",
     "元ボス特徴": "キノコドルイド",
     "メモ": "",
-    "bossimage": "the-rotten-druid",
-    "PoE2DB_URL1": "https://poe2db.tw/jp/The_Fungus_Behemoth#%E7%9C%9F%E8%8F%8C%E3%81%AE%E3%83%99%E3%83%92%E3%83%A2%E3%82%B9FungusBehemothMap"
+    "bossimage": "the-rotten-druid"
   },
   {
     "id": "mapinferno",
@@ -1004,8 +949,7 @@
     "元ボス名英": "",
     "元ボス特徴": "",
     "メモ": "",
-    "bossimage": "",
-    "PoE2DB_URL1": ""
+    "bossimage": ""
   },
   {
     "id": "mapmineshaft",
@@ -1022,8 +966,7 @@
     "元ボス名英": "Rudja, the Dread Engineer",
     "元ボス特徴": "火炎ガスグレネード",
     "メモ": "",
-    "bossimage": "rudja-the-dread-engineer",
-    "PoE2DB_URL1": "https://poe2db.tw/jp/Vorrik%2C_The_Infernal_Engineer#%E5%9C%B0%E7%8D%84%E3%81%AE%E6%8A%80%E5%B8%AB%E3%80%81%E3%83%B4%E3%82%A9%E3%83%AA%E3%83%83%E3%82%AFRudjaDreadEngineerMAP"
+    "bossimage": "rudja-the-dread-engineer"
   },
   {
     "id": "mapoasis",
@@ -1040,8 +983,7 @@
     "元ボス名英": "Jamanra, the Risen King",
     "元ボス特徴": "ハラニの門でのジャマンラ",
     "メモ": "",
-    "bossimage": "jamanra-the-risen-king",
-    "PoE2DB_URL1": "https://poe2db.tw/jp/Ishtaroth%2C_the_Perennial#%E6%B0%B8%E6%9C%9F%E3%81%AA%E3%82%8B%E3%82%A4%E3%82%B7%E3%83%A5%E3%82%BF%E3%83%AD%E3%82%B9PerennialKingHumanBossMAP"
+    "bossimage": "jamanra-the-risen-king"
   },
   {
     "id": "mapoutlands",
@@ -1058,8 +1000,7 @@
     "元ボス名英": "",
     "元ボス特徴": "",
     "メモ": "",
-    "bossimage": "",
-    "PoE2DB_URL1": ""
+    "bossimage": ""
   },
   {
     "id": "maprockpools",
@@ -1076,8 +1017,7 @@
     "元ボス名英": "Krutog, Lord of Kin",
     "元ボス特徴": "火山での巨人",
     "メモ": "",
-    "bossimage": "krutog-lord-of-kin",
-    "PoE2DB_URL1": "https://poe2db.tw/jp/Brughor%2C_the_Insatiable#%E9%A3%BD%E3%81%8F%E3%81%AA%E3%81%8D%E8%80%85%E3%80%81%E3%83%96%E3%83%AB%E3%82%B4%E3%83%BC%E3%83%ABGoblinGiantBossMAP_"
+    "bossimage": "krutog-lord-of-kin"
   },
   {
     "id": "mapswamptower",
@@ -1094,8 +1034,7 @@
     "元ボス名英": "Stormgore, the Guardian",
     "元ボス特徴": "雷の黒き顎",
     "メモ": "",
-    "bossimage": "stormgore-the-guardian",
-    "PoE2DB_URL1": "https://poe2db.tw/jp/Stormgore%2C_the_Guardian#%E5%AE%88%E8%AD%B7%E8%80%85%E3%80%81%E3%82%B9%E3%83%88%E3%83%BC%E3%83%A0%E3%82%B4%E3%82%A2BlackJawLightningMap"
+    "bossimage": "stormgore-the-guardian"
   },
   {
     "id": "mapuberboss_ironcitadel",
@@ -1112,8 +1051,7 @@
     "元ボス名英": "Count Geonor\nGeonor, the Putrid Wolf",
     "元ボス特徴": "１章ボス",
     "メモ": "",
-    "bossimage": "count-geonor\ngeonor-the-putrid-wolf",
-    "PoE2DB_URL1": "https://poe2db.tw/jp/Count_Geonor#%E3%82%B8%E3%82%AA%E3%83%8E%E3%83%BC%E3%83%AB%E4%BC%AF%E7%88%B5BaronBossHumanFormMap\nhttps://poe2db.tw/jp/Geonor%2C_the_Putrid_Wolf#%E5%A0%95%E8%90%BD%E3%81%97%E3%81%9F%E7%8B%BC%E3%80%81%E3%82%B8%E3%82%AA%E3%83%8E%E3%83%BC%E3%83%ABBaronBossCorruptedWolfFormMap"
+    "bossimage": "count-geonor\ngeonor-the-putrid-wolf"
   },
   {
     "id": "mapuberboss_stonecitadel",
@@ -1130,8 +1068,7 @@
     "元ボス名英": "Doryani, Royal Thaumaturge\nDoryani's Triumph",
     "元ボス特徴": "３章ボス",
     "メモ": "",
-    "bossimage": "doryani-royal-thaumaturge\ndoryanis-triumph",
-    "PoE2DB_URL1": "https://poe2db.tw/jp/Doryani%2C_Royal_Thaumaturge#%E5%AE%AE%E5%BB%B7%E9%AD%94%E8%A1%93%E5%B8%AB%E3%80%81%E3%83%89%E3%83%AA%E3%83%A4%E3%83%8BDoryaniPastMap\nhttps://poe2db.tw/jp/Doryanis_Triumph#%E3%83%89%E3%83%AA%E3%83%A4%E3%83%8B%E3%81%AE%E5%81%89%E6%A5%ADDoryaniMechMap"
+    "bossimage": "doryani-royal-thaumaturge\ndoryanis-triumph"
   },
   {
     "id": "mapuberboss_coppercitadel",
@@ -1148,8 +1085,7 @@
     "元ボス名英": "Jamanra, the Abomination",
     "元ボス特徴": "２章ボス",
     "メモ": "",
-    "bossimage": "jamanra-the-abomination",
-    "PoE2DB_URL1": "https://poe2db.tw/jp/Jamanra%2C_the_Abomination#%E3%82%A2%E3%83%9C%E3%83%9F%E3%83%8D%E3%83%BC%E3%82%B7%E3%83%A7%E3%83%B3%E3%80%81%E3%82%B8%E3%83%A3%E3%83%9E%E3%83%B3%E3%83%A9PerennialKingMap"
+    "bossimage": "jamanra-the-abomination"
   },
   {
     "id": "mapuniquemerchant01_oasis",
@@ -1166,8 +1102,7 @@
     "元ボス名英": "",
     "元ボス特徴": "",
     "メモ": "",
-    "bossimage": "",
-    "PoE2DB_URL1": ""
+    "bossimage": ""
   },
   {
     "id": "map_hildacampsite",
@@ -1184,8 +1119,7 @@
     "元ボス名英": "",
     "元ボス特徴": "",
     "メモ": "",
-    "bossimage": "",
-    "PoE2DB_URL1": ""
+    "bossimage": ""
   },
   {
     "id": "mapvaalvillage",
@@ -1202,8 +1136,7 @@
     "元ボス名英": "",
     "元ボス特徴": "",
     "メモ": "",
-    "bossimage": "",
-    "PoE2DB_URL1": ""
+    "bossimage": ""
   },
   {
     "id": "maprustbowl",
@@ -1220,8 +1153,7 @@
     "元ボス名英": "The Rust King",
     "元ボス特徴": "金属飛ばし",
     "メモ": "",
-    "bossimage": "the-rust-king",
-    "PoE2DB_URL1": "https://poe2db.tw/jp/Gozen%2C_Rebellious_Rustlord#%E5%8F%8D%E9%80%86%E3%81%AE%E3%83%A9%E3%82%B9%E3%83%88%E3%83%AD%E3%83%BC%E3%83%89%E3%80%81%E3%82%B4%E3%82%BC%E3%83%B3TheRustKingBossMAP"
+    "bossimage": "the-rust-king"
   },
   {
     "id": "mapbackwash",
@@ -1238,8 +1170,7 @@
     "元ボス名英": "The Queen of Filth",
     "元ボス特徴": "",
     "メモ": "",
-    "bossimage": "the-queen-of-filth",
-    "PoE2DB_URL1": "https://poe2db.tw/jp/Yaota%2C_the_Loathsome#%E4%B8%8D%E5%BF%AB%E3%81%AA%E8%80%85%E3%80%81%E3%83%A4%E3%82%AA%E3%82%BFQueenofFilfthBossMap"
+    "bossimage": "the-queen-of-filth"
   },
   {
     "id": "mapburialbog",
@@ -1256,8 +1187,7 @@
     "元ボス名英": "Rootdredge",
     "元ボス特徴": "ゾンビ召喚の木",
     "メモ": "",
-    "bossimage": "rootdredge",
-    "PoE2DB_URL1": "https://poe2db.tw/jp/Grudgelash%2C_Vile_Thorn#%E9%82%AA%E6%82%AA%E3%81%AA%E6%A3%98%E3%80%81%E3%82%B0%E3%83%A9%E3%83%83%E3%82%B8%E3%83%A9%E3%83%83%E3%82%B7%E3%83%A5DredgeFiendShamanBossMap"
+    "bossimage": "rootdredge"
   },
   {
     "id": "mapwetlands",
@@ -1274,8 +1204,7 @@
     "元ボス名英": "Rathbreaker",
     "元ボス特徴": "獣一杯、槍一杯",
     "メモ": "",
-    "bossimage": "rathbreaker",
-    "PoE2DB_URL1": "https://poe2db.tw/jp/Caedron%2C_the_Hyena_Lord#%E3%83%8F%E3%82%A4%E3%82%A8%E3%83%8A%E3%83%AD%E3%83%BC%E3%83%89%E3%80%81%E3%82%AB%E3%82%A8%E3%83%89%E3%83%AD%E3%83%B3RathbreakerBossMap"
+    "bossimage": "rathbreaker"
   },
   {
     "id": "mapsuntemple",
@@ -1292,8 +1221,7 @@
     "元ボス名英": "Ketzuli, High Priest of the Sun",
     "元ボス特徴": "太陽",
     "メモ": "",
-    "bossimage": "ketzuli-high-priest-of-the-sun",
-    "PoE2DB_URL1": "https://poe2db.tw/jp/Tonqui%2C_Seer_of_the_Sun#%E5%A4%AA%E9%99%BD%E3%81%AE%E9%A0%90%E8%A8%80%E8%80%85%E3%80%81%E3%83%88%E3%83%B3%E3%82%ADVaalSunWorshipperMAP"
+    "bossimage": "ketzuli-high-priest-of-the-sun"
   },
   {
     "id": "mapchannel",
@@ -1310,8 +1238,7 @@
     "元ボス名英": "Azarian, the Forsaken Son",
     "元ボス特徴": "四隅に火鉢",
     "メモ": "",
-    "bossimage": "azarian-the-forsaken-son",
-    "PoE2DB_URL1": "https://poe2db.tw/jp/Hask%2C_the_Fallen_Son#%E5%A0%95%E3%81%A1%E3%81%97%E6%81%AF%E5%AD%90%E3%80%81%E3%83%8F%E3%82%B9%E3%82%AFForsakenSonMap"
+    "bossimage": "azarian-the-forsaken-son"
   },
   {
     "id": "mapvaalfoundry",
@@ -1328,8 +1255,7 @@
     "元ボス名英": "Mektul, the Forgemaster",
     "元ボス特徴": "溶岩巨人",
     "メモ": "",
-    "bossimage": "mektul-the-forgemaster",
-    "PoE2DB_URL1": "https://poe2db.tw/jp/Gulzal%2C_the_Living_Furnace_#%E7%94%9F%E3%81%91%E3%82%8B%E7%82%89%E3%80%81%E3%82%AC%E3%83%AB%E3%82%B6%E3%83%ABVaalForgemasterMAP"
+    "bossimage": "mektul-the-forgemaster"
   },
   {
     "id": "mapvaalfactory",
@@ -1346,8 +1272,7 @@
     "元ボス名英": "Zicoatl, Warden of the Core",
     "元ボス特徴": "壁から出現、背中から蛇の手",
     "メモ": "",
-    "bossimage": "zicoatl-warden-of-the-core",
-    "PoE2DB_URL1": "https://poe2db.tw/jp/Tetzcatl%2C_the_Blazing_Guardian#%E7%81%BC%E7%86%B1%E3%81%AE%E5%AE%88%E8%AD%B7%E8%80%85%E3%80%81%E3%83%86%E3%83%84%E3%82%AB%E3%83%88%E3%83%ABVaalStatueBossMAP"
+    "bossimage": "zicoatl-warden-of-the-core"
   },
   {
     "id": "mapmesa",
@@ -1364,8 +1289,7 @@
     "元ボス名英": "Ashar, the Sand Mother",
     "元ボス特徴": "サソリ",
     "メモ": "",
-    "bossimage": "ashar-the-sand-mother",
-    "PoE2DB_URL1": "https://poe2db.tw/jp/Karash%2C_The_Dune_Dweller#%E7%A0%82%E4%B8%98%E3%81%AE%E4%BD%8F%E4%BA%BA%E3%80%81%E3%82%AB%E3%83%A9%E3%83%83%E3%82%B7%E3%83%A5ShakariMap_"
+    "bossimage": "ashar-the-sand-mother"
   },
   {
     "id": "mapbluff",
@@ -1382,8 +1306,7 @@
     "元ボス名英": "Uxmal, the Beastlord",
     "元ボス特徴": "キメラ",
     "メモ": "",
-    "bossimage": "uxmal-the-beastlord",
-    "PoE2DB_URL1": "https://poe2db.tw/jp/Gressor-Kul%2C_the_Apex#%E9%A0%82%E7%82%B9%E3%80%81%E3%82%B0%E3%83%AC%E3%83%83%E3%82%B5%E3%83%BC%E3%83%BB%E3%82%AF%E3%83%ABChimeraUltimatumBossMap"
+    "bossimage": "uxmal-the-beastlord"
   },
   {
     "id": "mapuniquemegalith",
@@ -1400,8 +1323,7 @@
     "元ボス名英": "",
     "元ボス特徴": "",
     "メモ": "強力なボスとのエンカウンターが出現する",
-    "bossimage": "",
-    "PoE2DB_URL1": ""
+    "bossimage": ""
   },
   {
     "id": "mapazmerianranges",
@@ -1418,8 +1340,7 @@
     "元ボス名英": "Lythara, the Wayward Spear",
     "元ボス特徴": "ヴァイパー幕間バージョン",
     "メモ": "",
-    "bossimage": "lythara-the-wayward-spear",
-    "PoE2DB_URL1": "https://poe2db.tw/jp/Morwyn%2C_the_Kinslayer#%E5%90%8C%E8%83%9E%E6%AE%BA%E3%81%97%E3%81%AE%E3%83%A2%E3%83%BC%E3%82%A6%E3%82%A3%E3%83%B3ViperNapuatziAzmeriMap_"
+    "bossimage": "lythara-the-wayward-spear"
   },
   {
     "id": "mapfrozenfalls",
@@ -1436,8 +1357,7 @@
     "元ボス名英": "Rakkar, the Frozen Talon",
     "元ボス特徴": "氷の鳥",
     "メモ": "",
-    "bossimage": "rakkar-the-frozen-talon",
-    "PoE2DB_URL1": "https://poe2db.tw/jp/Thraeven%2C_Wing_of_Winter#%E5%86%AC%E3%81%AE%E7%BF%BC%E3%80%81%E3%82%B9%E3%83%AC%E3%82%A4%E3%83%96%E3%83%B3IcyOwlBossMap"
+    "bossimage": "rakkar-the-frozen-talon"
   },
   {
     "id": "maptrenches",
@@ -1454,8 +1374,7 @@
     "元ボス名英": "The Devourer",
     "元ボス特徴": "地面に潜るワーム",
     "メモ": "",
-    "bossimage": "the-devourer",
-    "PoE2DB_URL1": "https://poe2db.tw/jp/Gorian%2C_the_Moving_Earth#%E5%8B%95%E3%81%8F%E5%A4%A7%E5%9C%B0%E3%80%81%E3%82%B4%E3%83%AA%E3%82%A2%E3%83%B3MudBurrowerHeadBossMAP_"
+    "bossimage": "the-devourer"
   },
   {
     "id": "hideoutfarmlands",
@@ -1472,8 +1391,7 @@
     "元ボス名英": "",
     "元ボス特徴": "",
     "メモ": "隠れ家",
-    "bossimage": "",
-    "PoE2DB_URL1": ""
+    "bossimage": ""
   },
   {
     "id": "hideoutprison",
@@ -1490,8 +1408,7 @@
     "元ボス名英": "",
     "元ボス特徴": "",
     "メモ": "隠れ家",
-    "bossimage": "",
-    "PoE2DB_URL1": ""
+    "bossimage": ""
   },
   {
     "id": "mapuberboss_jadecitadel",
@@ -1508,8 +1425,7 @@
     "元ボス名英": "Tavakai, the Chieftain\nTavakai, the Fallen\nTavakai, the Consumed",
     "元ボス特徴": "4章ボス",
     "メモ": "リネージュサポート\n・タウホアの加護\n・カオムの狂気\n・ラキアタの流れ",
-    "bossimage": "tavakai-the-chieftain\ntavakai-the-fallen\ntavakai-the-consumed",
-    "PoE2DB_URL1": "https://poe2db.tw/jp/Manoki%2C_the_Chosen\nhttps://poe2db.tw/jp/Manoki%2C_the_Fevered\nhttps://poe2db.tw/jp/Manoki%2C_the_Defiled"
+    "bossimage": "tavakai-the-chieftain\ntavakai-the-fallen\ntavakai-the-consumed"
   },
   {
     "id": "mapcaverncity",
@@ -1526,8 +1442,7 @@
     "元ボス名英": "Azmadi, the Faridun Prince",
     "元ボス特徴": "王子",
     "メモ": "リネージュサポート\n・ガルカーンの決意\n・ヴァラシュタの祝福\n・ザロクの反復",
-    "bossimage": "azmadi-the-faridun-prince",
-    "PoE2DB_URL1": "https://poe2db.tw/jp/Zahmir%2C_the_Blade_Sovereign#%E5%89%A3%E3%81%AE%E7%8E%8B%E3%80%81%E3%82%B6%E3%83%BC%E3%83%9F%E3%83%ABFaridunOlrothMAP"
+    "bossimage": "azmadi-the-faridun-prince"
   },
   {
     "id": "mapderelictmansion",
@@ -1544,8 +1459,7 @@
     "元ボス名英": "Thane Wulfric\nLady Elswyth",
     "元ボス特徴": "",
     "メモ": "リネージュサポート\n・エイリスの鐘\n・リグワルドの獰猛",
-    "bossimage": "thane-wulfric\nlady-elswyth",
-    "PoE2DB_URL1": "https://poe2db.tw/jp/Varloch%2C_the_Ashen_Lord#%E7%81%B0%E3%81%AE%E7%8E%8B%E3%80%81%E3%83%B4%E3%82%A1%E2%80%95%E3%83%AD%E3%83%83%E3%82%AFBloodKnightBossMAP_\nhttps://poe2db.tw/jp/Avelyne%2C_the_Withered_Rose#%E6%9E%AF%E3%82%8C%E8%96%94%E8%96%87%E3%81%AE%E3%82%A2%E3%83%B4%E3%82%A7%E3%83%AA%E3%83%B3VampireQueenBossMAP_"
+    "bossimage": "thane-wulfric\nlady-elswyth"
   },
   {
     "id": "mapvaalvault",
@@ -1562,8 +1476,7 @@
     "元ボス名英": "Zelina, Blood Priestess\nZolin, Blood Priest",
     "元ボス特徴": "",
     "メモ": "リネージュサポート\n・アタルイの血抜き\n・パクアテの契約\n・タカティの怒り",
-    "bossimage": "zelina-blood-priestess\nzolin-blood-priest",
-    "PoE2DB_URL1": "https://poe2db.tw/jp/Ytzara%2C_Blood_Oracle#%E8%A1%80%E3%81%AE%E7%A5%9E%E8%A8%97%E8%80%85%E3%80%81%E3%82%A4%E3%83%84%E3%82%A1%E3%83%A9VaalBloodPriestessBossMAP_\nhttps://poe2db.tw/jp/Maztli%2C_Flesh-Shaper#%E8%82%89%E4%BD%93%E6%94%B9%E9%80%A0%E8%80%85%E3%80%81%E3%83%9E%E3%82%BA%E3%83%88%E3%83%AAVaalBloodPriestBossMAP_"
+    "bossimage": "zelina-blood-priestess\nzolin-blood-priest"
   },
   {
     "id": "mapsevenwaters",
@@ -1580,8 +1493,7 @@
     "元ボス名英": "Kabala, Constrictor Queen",
     "元ボス特徴": "地面に潜る蛇",
     "メモ": "",
-    "bossimage": "kabala-constrictor-queen",
-    "PoE2DB_URL1": "https://poe2db.tw/jp/Manassa%2C_the_Serpent_Queen#%E3%82%B5%E3%83%BC%E3%83%9A%E3%83%B3%E3%83%88%E3%82%AF%E3%82%A3%E3%83%BC%E3%83%B3%E3%80%81%E3%83%9E%E3%83%8A%E3%83%83%E3%82%B5SerpentClanCasterBossMap"
+    "bossimage": "kabala-constrictor-queen"
   },
   {
     "id": "mapovergrown",
@@ -1598,8 +1510,7 @@
     "元ボス名英": "Zicoatl, Warden of the Core",
     "元ボス特徴": "壁から出現、背中から蛇の手",
     "メモ": "",
-    "bossimage": "zicoatl-warden-of-the-core",
-    "PoE2DB_URL1": "https://poe2db.tw/jp/Tetzcatl%2C_the_Blazing_Guardian#%E7%81%BC%E7%86%B1%E3%81%AE%E5%AE%88%E8%AD%B7%E8%80%85%E3%80%81%E3%83%86%E3%83%84%E3%82%AB%E3%83%88%E3%83%ABVaalStatueBossMAP2"
+    "bossimage": "zicoatl-warden-of-the-core"
   },
   {
     "id": "mapstronghold",
@@ -1616,8 +1527,7 @@
     "元ボス名英": "The Prisoner",
     "元ボス特徴": "バリスタ３回",
     "メモ": "",
-    "bossimage": "the-prisoner",
-    "PoE2DB_URL1": "https://poe2db.tw/jp/The_Shackled_Horror"
+    "bossimage": "the-prisoner"
   },
   {
     "id": "maprupture",
@@ -1634,8 +1544,7 @@
     "元ボス名英": "Mighty Silverfist",
     "元ボス特徴": "ワンパンゴリラ",
     "メモ": "",
-    "bossimage": "mighty-silverfist",
-    "PoE2DB_URL1": "https://poe2db.tw/jp/Zekoa%2C_the_Headcrusher#%E9%A0%AD%E7%A0%95%E3%81%8D%E3%80%81%E3%82%BC%E3%82%B3%E3%82%A2QuadrillaBossMAP"
+    "bossimage": "mighty-silverfist"
   },
   {
     "id": "mapspring_",
@@ -1652,8 +1561,7 @@
     "元ボス名英": "Kabala, Constrictor Queen",
     "元ボス特徴": "地面に潜る蛇",
     "メモ": "",
-    "bossimage": "kabala-constrictor-queen",
-    "PoE2DB_URL1": "https://poe2db.tw/jp/Manassa%2C_the_Serpent_Queen#%E3%82%B5%E3%83%BC%E3%83%9A%E3%83%B3%E3%83%88%E3%82%AF%E3%82%A3%E3%83%BC%E3%83%B3%E3%80%81%E3%83%9E%E3%83%8A%E3%83%83%E3%82%B5SerpentClanCasterBossMapSpring"
+    "bossimage": "kabala-constrictor-queen"
   },
   {
     "id": "mapwaywardisle",
@@ -1670,8 +1578,7 @@
     "元ボス名英": "Iktab, the Deathlord",
     "元ボス特徴": "象が居ない魔術師",
     "メモ": "",
-    "bossimage": "iktab-the-deathlord",
-    "PoE2DB_URL1": "https://poe2db.tw/jp/Lord_of_the_Pit#%E5%A4%A7%E7%A9%B4%E3%81%AE%E9%A0%98%E4%B8%BBBoneCultist_NecromancerBossMAPSOLO"
+    "bossimage": "iktab-the-deathlord"
   },
   {
     "id": "mapepitaph",
@@ -1688,8 +1595,7 @@
     "元ボス名英": "Asinia, the Praetor's Consort",
     "元ボス特徴": "墓場での妻ボス",
     "メモ": "",
-    "bossimage": "asinia-the-praetors-consort",
-    "PoE2DB_URL1": "https://poe2db.tw/jp/Saphira%2C_The_Dread_Consort#%E6%81%90%E3%82%8D%E3%81%97%E3%81%8D%E5%A6%BB%E3%80%81%E3%82%B5%E3%83%95%E3%82%A3%E3%83%A9WifeMonsterMap_"
+    "bossimage": "asinia-the-praetors-consort"
   },
   {
     "id": "mapcliffside",
@@ -1706,8 +1612,7 @@
     "元ボス名英": "Torvian, Hand of the Saviour",
     "元ボス特徴": "高台からボスへバフ、ボスの岩投げを誘導",
     "メモ": "",
-    "bossimage": "torvian-hand-of-the-saviour",
-    "PoE2DB_URL1": "https://poe2db.tw/jp/Brakkus%2C_the_Juggernaut#%E9%87%8D%E5%B7%A8%E5%85%B5%E3%80%81%E3%83%96%E3%83%A9%E3%83%83%E3%82%AB%E3%82%B9TwilightOrderGuardBossMap"
+    "bossimage": "torvian-hand-of-the-saviour"
   },
   {
     "id": "mapsinkhole",
@@ -1724,8 +1629,7 @@
     "元ボス名英": "Yama The White",
     "元ボス特徴": "カオスペット猿",
     "メモ": "",
-    "bossimage": "yama-the-white",
-    "PoE2DB_URL1": "https://poe2db.tw/jp/Yama_The_White#%E7%99%BD%E7%8C%BF%E3%81%AE%E3%83%A4%E3%83%9EYamaBossMAP_"
+    "bossimage": "yama-the-white"
   },
   {
     "id": "mapcaldera",
@@ -1742,8 +1646,7 @@
     "元ボス名英": "The Blind Beast",
     "元ボス特徴": "檻でタイマンボス",
     "メモ": "",
-    "bossimage": "the-blind-beast",
-    "PoE2DB_URL1": "https://poe2db.tw/jp/The_Ravenous_Fang#%E3%83%A9%E3%83%B4%E3%82%A7%E3%83%8A%E3%82%B9%E3%83%95%E3%82%A1%E3%83%B3%E3%82%B0ArenaBeastBossMAP_"
+    "bossimage": "the-blind-beast"
   },
   {
     "id": "mapflotsam",
@@ -1760,8 +1663,7 @@
     "元ボス名英": "Captain Hartlin",
     "元ボス特徴": "イカリ・大砲・波攻撃",
     "メモ": "",
-    "bossimage": "captain-hartlin",
-    "PoE2DB_URL1": "https://poe2db.tw/jp/Malgor%2C_the_Nautilord"
+    "bossimage": "captain-hartlin"
   },
   {
     "id": "chayulaleague_tower",
@@ -1778,8 +1680,7 @@
     "元ボス名英": "",
     "元ボス特徴": "",
     "メモ": "エリアのブリーチモンスターはスプリンターをドロップしない",
-    "bossimage": "",
-    "PoE2DB_URL1": ""
+    "bossimage": ""
   },
   {
     "id": "chayulaleague_towerboss",
@@ -1796,8 +1697,7 @@
     "元ボス名英": "",
     "元ボス特徴": "",
     "メモ": "エリアのブリーチモンスターはスプリンターをドロップしない\n[動画](https://www.twitch.tv/videos/2859486169)",
-    "bossimage": "",
-    "PoE2DB_URL1": "https://poe2db.tw/jp/It_That_Was_Tul#%E3%83%88%E3%82%A5%E3%83%AB%E3%81%A0%E3%81%A3%E3%81%9F%E3%82%82%E3%81%AEFallenKnight\nhttps://poe2db.tw/jp/It_That_Was_Esh#%E3%82%A8%E3%83%83%E3%82%B7%E3%83%A5%E3%81%A0%E3%81%A3%E3%81%9F%E3%82%82%E3%81%AEHandMage"
+    "bossimage": ""
   },
   {
     "id": "mapuniquereactor_01",
@@ -1814,8 +1714,7 @@
     "元ボス名英": "",
     "元ボス特徴": "",
     "メモ": "",
-    "bossimage": "",
-    "PoE2DB_URL1": "https://poe2db.tw/jp/Precursor_Separator"
+    "bossimage": ""
   },
   {
     "id": "mapuniquereactor_02",
@@ -1832,8 +1731,7 @@
     "元ボス名英": "",
     "元ボス特徴": "",
     "メモ": "",
-    "bossimage": "",
-    "PoE2DB_URL1": ""
+    "bossimage": ""
   },
   {
     "id": "mapuniquereactor_03",
@@ -1850,8 +1748,7 @@
     "元ボス名英": "",
     "元ボス特徴": "",
     "メモ": "",
-    "bossimage": "",
-    "PoE2DB_URL1": "https://poe2db.tw/jp/Precursor_Refiner"
+    "bossimage": ""
   },
   {
     "id": "mapuberboss_divinity",
@@ -1868,8 +1765,7 @@
     "元ボス名英": "",
     "元ボス特徴": "",
     "メモ": "プレイヤーは経験値を獲得することも失うこともない\nエリアでは無制限の回数の復活を行える\n[動画](https://www.twitch.tv/videos/2860203910)",
-    "bossimage": "",
-    "PoE2DB_URL1": "https://poe2db.tw/jp/The_Arbiter_of_Divinity#%E7%A5%9E%E6%80%A7%E3%81%AE%E3%82%A2%E3%83%BC%E3%83%93%E3%82%BF%E3%83%BCArbiterofDivinity_"
+    "bossimage": ""
   },
   {
     "id": "mapmothersoul_male",
@@ -1886,8 +1782,7 @@
     "元ボス名英": "",
     "元ボス特徴": "",
     "メモ": "[動画](https://www.twitch.tv/videos/2852376300)",
-    "bossimage": "",
-    "PoE2DB_URL1": "https://poe2db.tw/jp/Phyx%2C_Sentinel_of_the_Spark#%E7%81%AB%E8%8A%B1%E3%81%AE%E7%95%AA%E4%BA%BA%E3%80%81%E3%83%95%E3%82%A3%E3%83%83%E3%82%AF%E3%82%B9GeneticsScientistMale__"
+    "bossimage": ""
   },
   {
     "id": "mapmothersoul_female",
@@ -1904,8 +1799,7 @@
     "元ボス名英": "",
     "元ボス特徴": "",
     "メモ": "[動画](https://www.twitch.tv/videos/2852378489)",
-    "bossimage": "",
-    "PoE2DB_URL1": "https://poe2db.tw/jp/Phya%2C_Sentinel_of_the_Cradle#%E6%8F%BA%E3%82%8A%E3%81%8B%E3%81%94%E3%81%AE%E7%95%AA%E4%BA%BA%E3%80%81%E3%83%95%E3%82%A3%E3%82%A2GeneticsScientistFemale"
+    "bossimage": ""
   },
   {
     "id": "mapuberboss_monolith",
@@ -1922,8 +1816,7 @@
     "元ボス名英": "",
     "元ボス特徴": "",
     "メモ": "プレイヤーは経験値を獲得することも失うこともない\nエリアでは無制限の回数の復活を行える\n[動画](https://www.twitch.tv/videos/2847719406)",
-    "bossimage": "",
-    "PoE2DB_URL1": "https://poe2db.tw/jp/The_Arbiter_of_Ash#%E7%81%B0%E3%81%AE%E3%82%A2%E3%83%BC%E3%83%93%E3%82%BF%E3%83%BCDemonClawBoss"
+    "bossimage": ""
   },
   {
     "id": "mapuberboss_ironcitadel_quest",
@@ -1940,8 +1833,7 @@
     "元ボス名英": "Count Geonor\nGeonor, the Putrid Wolf",
     "元ボス特徴": "アクト１ボス",
     "メモ": "クエストのマップ",
-    "bossimage": "count-geonor\ngeonor-the-putrid-wolf",
-    "PoE2DB_URL1": "https://poe2db.tw/jp/Count_Geonor#%E3%82%B8%E3%82%AA%E3%83%8E%E3%83%BC%E3%83%AB%E4%BC%AF%E7%88%B5BaronBossHumanFormMap\nhttps://poe2db.tw/jp/Geonor%2C_the_Putrid_Wolf#%E5%A0%95%E8%90%BD%E3%81%97%E3%81%9F%E7%8B%BC%E3%80%81%E3%82%B8%E3%82%AA%E3%83%8E%E3%83%BC%E3%83%ABBaronBossCorruptedWolfFormMap"
+    "bossimage": "count-geonor\ngeonor-the-putrid-wolf"
   },
   {
     "id": "mapuberboss_stonecitadel_quest",
@@ -1958,8 +1850,7 @@
     "元ボス名英": "Doryani, Royal Thaumaturge\nDoryani's Triumph",
     "元ボス特徴": "アクト３ボス",
     "メモ": "クエストのマップ",
-    "bossimage": "doryani-royal-thaumaturge\ndoryanis-triumph",
-    "PoE2DB_URL1": "https://poe2db.tw/jp/Doryani%2C_Royal_Thaumaturge#%E5%AE%AE%E5%BB%B7%E9%AD%94%E8%A1%93%E5%B8%AB%E3%80%81%E3%83%89%E3%83%AA%E3%83%A4%E3%83%8BDoryaniPastMap\nhttps://poe2db.tw/jp/Doryanis_Triumph#%E3%83%89%E3%83%AA%E3%83%A4%E3%83%8B%E3%81%AE%E5%81%89%E6%A5%ADDoryaniMechMap"
+    "bossimage": "doryani-royal-thaumaturge\ndoryanis-triumph"
   },
   {
     "id": "mapsnowfall",
@@ -1976,8 +1867,7 @@
     "元ボス名英": "Siora, Blade of the Mists",
     "元ボス特徴": "石碑エリア雷のボス",
     "メモ": "",
-    "bossimage": "siora-blade-of-the-mists",
-    "PoE2DB_URL1": "https://poe2db.tw/jp/Thariel%2C_the_Umbral_Wraith#%E5%BD%B1%E3%81%AE%E5%B9%BD%E9%AC%BC%E3%80%81%E3%82%B5%E3%83%AA%E3%82%A8%E3%83%ABEzomyteReaperBossMAP"
+    "bossimage": "siora-blade-of-the-mists"
   },
   {
     "id": "mapgreenhouse",
@@ -1994,8 +1884,7 @@
     "元ボス名英": "The Brambleghast",
     "元ボス特徴": "カオス植物",
     "メモ": "",
-    "bossimage": "the-brambleghast",
-    "PoE2DB_URL1": "https://poe2db.tw/jp/Rootgrasp%2C_the_Hateful_Forest#%E6%86%8E%E3%82%80%E3%81%B9%E3%81%8D%E6%A3%AE%E3%80%81%E3%83%AB%E3%83%BC%E3%83%88%E3%82%B0%E3%83%A9%E3%82%B9%E3%83%97CarnivorousPlantEaterOldForestMap"
+    "bossimage": "the-brambleghast"
   },
   {
     "id": "mapchasm",
@@ -2012,8 +1901,7 @@
     "元ボス名英": "Diamora, Song of Death",
     "元ボス特徴": "石化ビーム回転セイレーン",
     "メモ": "",
-    "bossimage": "diamora-song-of-death",
-    "PoE2DB_URL1": "https://poe2db.tw/jp/Diamora%2C_Song_of_Death#%E6%AD%BB%E3%81%AE%E6%AD%8C%E3%80%81%E3%83%87%E3%82%A3%E3%82%A2%E3%83%A2%E3%83%A9SirenBoss"
+    "bossimage": "diamora-song-of-death"
   },
   {
     "id": "mappit",
@@ -2030,8 +1918,7 @@
     "元ボス名英": "Torvian, Hand of the Saviour",
     "元ボス特徴": "周りからバフ、ボスの岩投げで解除",
     "メモ": "",
-    "bossimage": "torvian-hand-of-the-saviour",
-    "PoE2DB_URL1": "https://poe2db.tw/jp/Brakkus%2C_the_Juggernaut#%E9%87%8D%E5%B7%A8%E5%85%B5%E3%80%81%E3%83%96%E3%83%A9%E3%83%83%E3%82%AB%E3%82%B9TwilightOrderGuardBossMap"
+    "bossimage": "torvian-hand-of-the-saviour"
   },
   {
     "id": "mapport",
@@ -2048,8 +1935,7 @@
     "元ボス名英": "Captain Hartlin",
     "元ボス特徴": "イカリ・大砲・波攻撃",
     "メモ": "",
-    "bossimage": "captain-hartlin",
-    "PoE2DB_URL1": "https://poe2db.tw/jp/Malgor%2C_the_Nautilord"
+    "bossimage": "captain-hartlin"
   },
   {
     "id": "maparidplains",
@@ -2066,8 +1952,7 @@
     "元ボス名英": "Akthi, the Final Sting\nAnundr, the Sandworm",
     "元ボス特徴": "サソリとワーム",
     "メモ": "",
-    "bossimage": "akthi-the-final-sting\nanundr-the-sandworm",
-    "PoE2DB_URL1": "https://poe2db.tw/jp/Akthi%2C_the_Final_Sting#%E6%9C%80%E5%BE%8C%E3%81%AE%E4%B8%80%E5%88%BA%E3%81%97%E3%80%81%E3%82%A2%E3%82%AF%E3%83%86%E3%82%A3ShakariDuoMAP_\nhttps://poe2db.tw/jp/Anundr%2C_the_Sandworm#%E3%82%B5%E3%83%B3%E3%83%89%E3%83%AF%E3%83%BC%E3%83%A0%E3%80%81%E3%82%A2%E3%83%8A%E3%83%B3%E3%83%89%E3%83%ABDevourerBossDuoHeadMAP_"
+    "bossimage": "akthi-the-final-sting\nanundr-the-sandworm"
   },
   {
     "id": "mapbazaar",
@@ -2084,8 +1969,7 @@
     "元ボス名英": "Viper Napuatzi",
     "元ボス特徴": "周り兵士ツンツン",
     "メモ": "",
-    "bossimage": "viper-napuatzi",
-    "PoE2DB_URL1": "https://poe2db.tw/jp/Viper_Napuatzi#%E3%83%B4%E3%82%A1%E3%82%A4%E3%83%91%E3%83%BC%E3%83%BB%E3%83%8A%E3%83%97%E3%82%A2%E3%83%84%E3%82%A3ViperNapuatziMAP"
+    "bossimage": "viper-napuatzi"
   },
   {
     "id": "mapsinterrift",
@@ -2102,8 +1986,7 @@
     "元ボス名英": "Krutog, Lord of Kin",
     "元ボス特徴": "火山での巨人",
     "メモ": "",
-    "bossimage": "krutog-lord-of-kin",
-    "PoE2DB_URL1": "https://poe2db.tw/jp/Brughor%2C_the_Insatiable#%E9%A3%BD%E3%81%8F%E3%81%AA%E3%81%8D%E8%80%85%E3%80%81%E3%83%96%E3%83%AB%E3%82%B4%E3%83%BC%E3%83%ABGoblinGiantBossMAP_"
+    "bossimage": "krutog-lord-of-kin"
   },
   {
     "id": "mapreservoir",
@@ -2120,8 +2003,7 @@
     "元ボス名英": "Rootdredge",
     "元ボス特徴": "ゾンビ召喚の木",
     "メモ": "",
-    "bossimage": "rootdredge",
-    "PoE2DB_URL1": "https://poe2db.tw/jp/Grudgelash%2C_Vile_Thorn#%E9%82%AA%E6%82%AA%E3%81%AA%E6%A3%98%E3%80%81%E3%82%B0%E3%83%A9%E3%83%83%E3%82%B8%E3%83%A9%E3%83%83%E3%82%B7%E3%83%A5DredgeFiendShamanBossMap"
+    "bossimage": "rootdredge"
   },
   {
     "id": "mapslash",
@@ -2138,8 +2020,7 @@
     "元ボス名英": "The Crowbell",
     "元ボス特徴": "鐘で攻撃",
     "メモ": "",
-    "bossimage": "the-crowbell",
-    "PoE2DB_URL1": "https://poe2db.tw/jp/The_Black_Crow#%E3%83%96%E3%83%A9%E3%83%83%E3%82%AF%E3%82%AF%E3%83%AD%E3%82%A6CrowBellBossEnragedMap_"
+    "bossimage": "the-crowbell"
   },
   {
     "id": "mapplantation",
@@ -2156,8 +2037,7 @@
     "元ボス名英": "Thane Wulfric",
     "元ボス特徴": "幕間左、屋敷ボス単体夫",
     "メモ": "",
-    "bossimage": "thane-wulfric",
-    "PoE2DB_URL1": "https://poe2db.tw/jp/Varloch%2C_the_Ashen_Lord#%E7%81%B0%E3%81%AE%E7%8E%8B%E3%80%81%E3%83%B4%E3%82%A1%E2%80%95%E3%83%AD%E3%83%83%E3%82%AFBloodKnightBossMAP2_"
+    "bossimage": "thane-wulfric"
   },
   {
     "id": "maporbalascrossing",
@@ -2174,8 +2054,7 @@
     "元ボス名英": "Elzarah, the Cobra Lord",
     "元ボス特徴": "地面から手、竜巻",
     "メモ": "",
-    "bossimage": "elzarah-the-cobra-lord",
-    "PoE2DB_URL1": "https://poe2db.tw/jp/Serath%2C_the_Scaled_One#%E9%B1%97%E3%82%92%E3%82%82%E3%81%A4%E3%82%82%E3%81%AE%E3%80%81%E3%82%BB%E3%83%A9%E3%82%B9CaptainSandstormMAP_"
+    "bossimage": "elzarah-the-cobra-lord"
   },
   {
     "id": "mapmonument",
@@ -2192,8 +2071,7 @@
     "元ボス名英": "",
     "元ボス特徴": "",
     "メモ": "",
-    "bossimage": "",
-    "PoE2DB_URL1": ""
+    "bossimage": ""
   },
   {
     "id": "mapsanctuary",
@@ -2210,8 +2088,7 @@
     "元ボス名英": "Balbala, the Traitor",
     "元ボス特徴": "中心の穴から毒切り",
     "メモ": "",
-    "bossimage": "balbala-the-traitor",
-    "PoE2DB_URL1": "https://poe2db.tw/jp/Pirasha%2C_the_Forgotten_Prisoner#%E5%BF%98%E3%82%8C%E5%8E%BB%E3%82%89%E3%82%8C%E3%81%9F%E5%9B%9A%E4%BA%BA%E3%80%81%E3%83%94%E3%83%A9%E3%82%B7%E3%83%A3BalbalaMAP"
+    "bossimage": "balbala-the-traitor"
   },
   {
     "id": "mapswarm",
@@ -2228,8 +2105,7 @@
     "元ボス名英": "Rattlecage, the Earthbreaker",
     "元ボス特徴": "セケマの試練の最初のボス",
     "メモ": "",
-    "bossimage": "rattlecage-the-earthbreaker",
-    "PoE2DB_URL1": "https://poe2db.tw/jp/Volkhar%2C_the_Emberborn#%E6%AE%8B%E3%82%8A%E7%81%AB%E3%82%88%E3%82%8A%E7%94%9F%E3%81%BE%E3%82%8C%E3%81%97%E8%80%85%E3%80%81%E3%83%B4%E3%82%A9%E3%83%AB%E3%82%AB%E3%83%BCSaltGolemBossMAP"
+    "bossimage": "rattlecage-the-earthbreaker"
   },
   {
     "id": "mapdeforestation",
@@ -2246,8 +2122,7 @@
     "元ボス名英": "Lythara, the Wayward Spear",
     "元ボス特徴": "ヴァイパー幕間バージョン",
     "メモ": "",
-    "bossimage": "lythara-the-wayward-spear",
-    "PoE2DB_URL1": "https://poe2db.tw/jp/Morwyn%2C_the_Kinslayer#%E5%90%8C%E8%83%9E%E6%AE%BA%E3%81%97%E3%81%AE%E3%83%A2%E3%83%BC%E3%82%A6%E3%82%A3%E3%83%B3ViperNapuatziAzmeriMap_"
+    "bossimage": "lythara-the-wayward-spear"
   },
   {
     "id": "mapprecipice",
@@ -2264,8 +2139,7 @@
     "元ボス名英": "Vornas, the Fell Flame",
     "元ボス特徴": "門からの獣ボス",
     "メモ": "",
-    "bossimage": "vornas-the-fell-flame",
-    "PoE2DB_URL1": "https://poe2db.tw/jp/Morvak%2C_the_Infernal#%E5%9C%B0%E7%8D%84%E3%81%AE%E6%A5%AD%E7%81%AB%E3%80%81%E3%83%A2%E3%83%AB%E3%83%B4%E3%82%A1%E3%82%AFFireBeastBossMAP__"
+    "bossimage": "vornas-the-fell-flame"
   },
   {
     "id": "delirium_act1town",
@@ -2282,8 +2156,7 @@
     "元ボス名英": "",
     "元ボス特徴": "",
     "メモ": "",
-    "bossimage": "",
-    "PoE2DB_URL1": ""
+    "bossimage": ""
   },
   {
     "id": "expeditionlogbook_atoll",
@@ -2300,8 +2173,7 @@
     "元ボス名英": "",
     "元ボス特徴": "",
     "メモ": "",
-    "bossimage": "",
-    "PoE2DB_URL1": ""
+    "bossimage": ""
   },
   {
     "id": "delirium_act1town_quest",
@@ -2318,8 +2190,7 @@
     "元ボス名英": "",
     "元ボス特徴": "",
     "メモ": "クエストのマップ",
-    "bossimage": "",
-    "PoE2DB_URL1": ""
+    "bossimage": ""
   },
   {
     "id": "endgamedoodad_meteorcrater",
@@ -2336,8 +2207,7 @@
     "元ボス名英": "",
     "元ボス特徴": "",
     "メモ": "",
-    "bossimage": "",
-    "PoE2DB_URL1": ""
+    "bossimage": ""
   },
   {
     "id": "mapuberboss_fallenstar",
@@ -2354,8 +2224,7 @@
     "元ボス名英": "",
     "元ボス特徴": "",
     "メモ": "プレイヤーは経験値を獲得することも失うこともない\nエリアでは無制限の回数の復活を行える\n[動画](https://www.twitch.tv/videos/2860313142)",
-    "bossimage": "",
-    "PoE2DB_URL1": "https://poe2db.tw/jp/The_Aberration"
+    "bossimage": ""
   },
   {
     "id": "chayulaleague",
@@ -2372,8 +2241,7 @@
     "元ボス名英": "",
     "元ボス特徴": "",
     "メモ": "",
-    "bossimage": "",
-    "PoE2DB_URL1": ""
+    "bossimage": ""
   },
   {
     "id": "endgamedoodad_beastgroundzero",
@@ -2390,8 +2258,7 @@
     "元ボス名英": "",
     "元ボス特徴": "",
     "メモ": "",
-    "bossimage": "",
-    "PoE2DB_URL1": ""
+    "bossimage": ""
   },
   {
     "id": "mapuberboss_ritual",
@@ -2408,8 +2275,7 @@
     "元ボス名英": "",
     "元ボス特徴": "",
     "メモ": "プレイヤーは経験値を獲得することも失うこともない\nエリアでは無制限の回数の復活を行える",
-    "bossimage": "",
-    "PoE2DB_URL1": "https://poe2db.tw/jp/The_Bodach"
+    "bossimage": ""
   },
   {
     "id": "mapuberboss_delirium",
@@ -2426,8 +2292,7 @@
     "元ボス名英": "",
     "元ボス特徴": "",
     "メモ": "プレイヤーは経験値を獲得することも失うこともない\nエリアでは無制限の回数の復活を行える\n[動画](https://www.twitch.tv/videos/2860550823)",
-    "bossimage": "",
-    "PoE2DB_URL1": "https://poe2db.tw/jp/The_Raven_Trickster"
+    "bossimage": ""
   },
   {
     "id": "abyss_hub",
@@ -2444,8 +2309,7 @@
     "元ボス名英": "",
     "元ボス特徴": "",
     "メモ": "プレイヤーは経験値を獲得することも失うこともない",
-    "bossimage": "",
-    "PoE2DB_URL1": "https://poe2db.tw/jp/Vessel_of_Kulemak"
+    "bossimage": ""
   },
   {
     "id": "incursionhub",
@@ -2462,8 +2326,7 @@
     "元ボス名英": "",
     "元ボス特徴": "",
     "メモ": "",
-    "bossimage": "",
-    "PoE2DB_URL1": ""
+    "bossimage": ""
   },
   {
     "id": "mapvoidreliquary",
@@ -2480,8 +2343,7 @@
     "元ボス名英": "",
     "元ボス特徴": "",
     "メモ": "",
-    "bossimage": "",
-    "PoE2DB_URL1": ""
+    "bossimage": ""
   },
   {
     "id": "delirium_act2reveal",
@@ -2498,8 +2360,7 @@
     "元ボス名英": "",
     "元ボス特徴": "",
     "メモ": "プレイヤーは経験値を獲得することも失うこともない",
-    "bossimage": "",
-    "PoE2DB_URL1": ""
+    "bossimage": ""
   },
   {
     "id": "delirium_act3town",
@@ -2516,8 +2377,7 @@
     "元ボス名英": "",
     "元ボス特徴": "",
     "メモ": "プレイヤーは経験値を獲得することも失うこともない",
-    "bossimage": "",
-    "PoE2DB_URL1": ""
+    "bossimage": ""
   },
   {
     "id": "delirium_vastirioutskirts",
@@ -2534,8 +2394,7 @@
     "元ボス名英": "",
     "元ボス特徴": "",
     "メモ": "プレイヤーは経験値を獲得することも失うこともない",
-    "bossimage": "",
-    "PoE2DB_URL1": ""
+    "bossimage": ""
   },
   {
     "id": "expeditionsubarea_medvedboss",
@@ -2552,8 +2411,7 @@
     "元ボス名英": "",
     "元ボス特徴": "",
     "メモ": "・プレイヤーは経験値を獲得することも失うこともない\n・エクスペディション系\n・時間停止無効\n[動画](https://www.twitch.tv/videos/2859496349)",
-    "bossimage": "",
-    "PoE2DB_URL1": "https://poe2db.tw/jp/Medved%2C_the_Fallen_Seer"
+    "bossimage": ""
   },
   {
     "id": "expeditionsubarea_voranaboss",
@@ -2570,8 +2428,7 @@
     "元ボス名英": "",
     "元ボス特徴": "",
     "メモ": "・プレイヤーは経験値を獲得することも失うこともない\n・エクスペディション系\n・時間停止無効\n[動画](https://www.twitch.tv/videos/2859517062)",
-    "bossimage": "",
-    "PoE2DB_URL1": "https://poe2db.tw/jp/Vorana%2C_Last_to_Fall#%E6%9C%80%E5%BE%8C%E3%81%AB%E5%80%92%E3%82%8C%E3%82%8B%E8%80%85%E3%80%81%E3%83%B4%E3%82%A9%E3%83%A9%E3%83%8AVorana"
+    "bossimage": ""
   },
   {
     "id": "expeditionsubarea_uhtredboss",
@@ -2588,8 +2445,7 @@
     "元ボス名英": "",
     "元ボス特徴": "",
     "メモ": "・プレイヤーは経験値を獲得することも失うこともない\n・エクスペディション系\n・時間停止無効\n[動画](https://www.twitch.tv/videos/2860261157)",
-    "bossimage": "",
-    "PoE2DB_URL1": "https://poe2db.tw/jp/Uhtred%2C_the_Stardrinker"
+    "bossimage": ""
   },
   {
     "id": "expeditionsubarea_olrothboss",
@@ -2606,8 +2462,7 @@
     "元ボス名英": "",
     "元ボス特徴": "",
     "メモ": "・プレイヤーは経験値を獲得することも失うこともない\n・エクスペディション系\n・時間停止無効\n[動画](https://www.twitch.tv/videos/2860369519)",
-    "bossimage": "",
-    "PoE2DB_URL1": "https://poe2db.tw/jp/Olroth%2C_Origin_of_the_Fall#%E7%A0%B4%E6%BB%85%E3%81%AE%E5%85%83%E5%87%B6%E3%80%81%E3%82%AA%E3%83%AB%E3%83%AD%E3%82%B9Olroth"
+    "bossimage": ""
   },
   {
     "id": "mapprecursortowerdesert",
@@ -2624,8 +2479,7 @@
     "元ボス名英": "",
     "元ボス特徴": "",
     "メモ": "Biomes: 砂漠",
-    "bossimage": "",
-    "PoE2DB_URL1": "https://poe2db.tw/jp/Precursor_Displacer\nhttps://poe2db.tw/jp/Precursor_Extractor"
+    "bossimage": ""
   },
   {
     "id": "mapprecursortowerforest",
@@ -2642,8 +2496,7 @@
     "元ボス名英": "",
     "元ボス特徴": "",
     "メモ": "Biomes: 森",
-    "bossimage": "",
-    "PoE2DB_URL1": "https://poe2db.tw/jp/Precursor_Displacer\nhttps://poe2db.tw/jp/Precursor_Extractor"
+    "bossimage": ""
   },
   {
     "id": "mapprecursortowergrass",
@@ -2660,8 +2513,7 @@
     "元ボス名英": "",
     "元ボス特徴": "",
     "メモ": "Biomes: 草原",
-    "bossimage": "",
-    "PoE2DB_URL1": "https://poe2db.tw/jp/Precursor_Displacer\nhttps://poe2db.tw/jp/Precursor_Extractor"
+    "bossimage": ""
   },
   {
     "id": "mapprecursortowermountain",
@@ -2678,8 +2530,7 @@
     "元ボス名英": "",
     "元ボス特徴": "",
     "メモ": "Biomes: 山",
-    "bossimage": "",
-    "PoE2DB_URL1": "https://poe2db.tw/jp/Precursor_Displacer\nhttps://poe2db.tw/jp/Precursor_Extractor"
+    "bossimage": ""
   },
   {
     "id": "mapprecursortowerswamp",
@@ -2696,8 +2547,7 @@
     "元ボス名英": "",
     "元ボス特徴": "",
     "メモ": "Biomes: 沼",
-    "bossimage": "",
-    "PoE2DB_URL1": "https://poe2db.tw/jp/Precursor_Displacer\nhttps://poe2db.tw/jp/Precursor_Extractor"
+    "bossimage": ""
   },
   {
     "id": "ritualleagueboss",
@@ -2714,8 +2564,7 @@
     "元ボス名英": "",
     "元ボス特徴": "",
     "メモ": "プレイヤーは経験値を獲得することも失うこともない",
-    "bossimage": "the-king-in-the-mists-humanoid\nthe-king-in-the-mists-demon",
-    "PoE2DB_URL1": "https://poe2db.tw/jp/The_King_in_the_Mists#%E9%9C%A7%E3%81%AE%E7%8E%8BVoodooKingBoss2MAP\nhttps://poe2db.tw/jp/The_King_in_the_Mists#%E9%9C%A7%E3%81%AE%E7%8E%8BVoodooKingBoss3MAP"
+    "bossimage": "the-king-in-the-mists-humanoid\nthe-king-in-the-mists-demon"
   },
   {
     "id": "expeditionlogbook_basin",
@@ -2732,8 +2581,7 @@
     "元ボス名英": "",
     "元ボス特徴": "",
     "メモ": "エクスペディション",
-    "bossimage": "",
-    "PoE2DB_URL1": ""
+    "bossimage": ""
   },
   {
     "id": "expeditionlogbook_digsite",
@@ -2750,8 +2598,7 @@
     "元ボス名英": "",
     "元ボス特徴": "",
     "メモ": "エクスペディション",
-    "bossimage": "",
-    "PoE2DB_URL1": ""
+    "bossimage": ""
   },
   {
     "id": "expeditionlogbook_gully",
@@ -2768,8 +2615,7 @@
     "元ボス名英": "",
     "元ボス特徴": "",
     "メモ": "エクスペディション",
-    "bossimage": "",
-    "PoE2DB_URL1": ""
+    "bossimage": ""
   },
   {
     "id": "expeditionlogbook_heath",
@@ -2786,8 +2632,7 @@
     "元ボス名英": "",
     "元ボス特徴": "",
     "メモ": "エクスペディション",
-    "bossimage": "",
-    "PoE2DB_URL1": ""
+    "bossimage": ""
   },
   {
     "id": "expeditionlogbook_peninsula",
@@ -2804,8 +2649,7 @@
     "元ボス名英": "",
     "元ボス特徴": "",
     "メモ": "エクスペディション",
-    "bossimage": "",
-    "PoE2DB_URL1": ""
+    "bossimage": ""
   },
   {
     "id": "expeditionlogbook_prairie",
@@ -2822,8 +2666,7 @@
     "元ボス名英": "",
     "元ボス特徴": "",
     "メモ": "エクスペディション",
-    "bossimage": "",
-    "PoE2DB_URL1": ""
+    "bossimage": ""
   },
   {
     "id": "expeditionlogbook_reef",
@@ -2840,8 +2683,7 @@
     "元ボス名英": "",
     "元ボス特徴": "",
     "メモ": "エクスペディション",
-    "bossimage": "",
-    "PoE2DB_URL1": ""
+    "bossimage": ""
   },
   {
     "id": "expeditionlogbook_tropical",
@@ -2858,8 +2700,7 @@
     "元ボス名英": "",
     "元ボス特徴": "",
     "メモ": "エクスペディション",
-    "bossimage": "",
-    "PoE2DB_URL1": ""
+    "bossimage": ""
   },
   {
     "id": "expeditionlogbook_tundra",
@@ -2876,8 +2717,7 @@
     "元ボス名英": "",
     "元ボス特徴": "",
     "メモ": "エクスペディション",
-    "bossimage": "",
-    "PoE2DB_URL1": ""
+    "bossimage": ""
   },
   {
     "id": "expeditionlogbook_wastes",
@@ -2894,8 +2734,7 @@
     "元ボス名英": "",
     "元ボス特徴": "",
     "メモ": "エクスペディション",
-    "bossimage": "",
-    "PoE2DB_URL1": ""
+    "bossimage": ""
   },
   {
     "id": "mapexcavation",
@@ -2912,8 +2751,7 @@
     "元ボス名英": "Benedictus, First Herald of Utopia",
     "元ボス特徴": "エリアの両脇に柱落とし",
     "メモ": "",
-    "bossimage": "benedictus-first-herald-of-utopia",
-    "PoE2DB_URL1": "https://poe2db.tw/jp/Aurelian%2C_the_Grand_Adjudicator#%E5%A4%A7%E8%A3%81%E5%AE%9A%E8%80%85%E3%80%81%E3%82%AA%E3%83%BC%E3%83%AC%E3%83%AA%E3%82%A2%E3%83%B3TwilightOrderOverlordMAP_"
+    "bossimage": "benedictus-first-herald-of-utopia"
   },
   {
     "id": "mapicecave",
@@ -2930,8 +2768,7 @@
     "元ボス名英": "The Abominable Yeti",
     "元ボス特徴": "巨大つららゴリラ",
     "メモ": "",
-    "bossimage": "the-abominable-yeti",
-    "PoE2DB_URL1": "https://poe2db.tw/jp/The_Frostborn_Fiend#%E3%83%95%E3%83%AD%E3%82%B9%E3%83%88%E3%83%9C%E3%83%BC%E3%83%B3%E3%81%AE%E5%8C%96%E3%81%91%E7%89%A9IcyQuadrillaBossMap"
+    "bossimage": "the-abominable-yeti"
   },
   {
     "id": "maprazedfields",
@@ -2948,8 +2785,7 @@
     "元ボス名英": "Heldra of the Black Pyre\nIsolde of the White Shroud",
     "元ボス特徴": "炎と氷",
     "メモ": "",
-    "bossimage": "heldra-of-the-black-pyre\nisolde-of-the-white-shroud",
-    "PoE2DB_URL1": "https://poe2db.tw/jp/Elvara%2C_the_Savage_Flame\nhttps://poe2db.tw/jp/Rael%2C_the_Frost_Hand"
+    "bossimage": "heldra-of-the-black-pyre\nisolde-of-the-white-shroud"
   },
   {
     "id": "mapriverhold",
@@ -2966,8 +2802,7 @@
     "元ボス名英": "Siora, Blade of the Mists",
     "元ボス特徴": "石碑エリア雷のボス",
     "メモ": "",
-    "bossimage": "siora-blade-of-the-mists",
-    "PoE2DB_URL1": "https://poe2db.tw/jp/Thariel%2C_the_Umbral_Wraith#%E5%BD%B1%E3%81%AE%E5%B9%BD%E9%AC%BC%E3%80%81%E3%82%B5%E3%83%AA%E3%82%A8%E3%83%ABEzomyteReaperBossMAP"
+    "bossimage": "siora-blade-of-the-mists"
   },
   {
     "id": "maprugosa",
@@ -2984,8 +2819,7 @@
     "元ボス名英": "Diamora, Song of Death",
     "元ボス特徴": "石化ビーム回転セイレーン",
     "メモ": "",
-    "bossimage": "diamora-song-of-death",
-    "PoE2DB_URL1": "https://poe2db.tw/jp/Syvora%2C_Daughter_of_the_Deep"
+    "bossimage": "diamora-song-of-death"
   },
   {
     "id": "mapmortuary",
@@ -3002,8 +2836,7 @@
     "元ボス名英": "",
     "元ボス特徴": "ヴァール神殿の改造人間？",
     "メモ": "",
-    "bossimage": "",
-    "PoE2DB_URL1": "https://poe2db.tw/jp/Micata%2C_the_Remade#%E5%86%8D%E9%80%A0%E3%81%AE%E3%83%9F%E3%82%AB%E3%82%BFMechaQueenOfFilfthTierMAP_"
+    "bossimage": ""
   },
   {
     "id": "mapmothersoul_male_quest",
@@ -3020,8 +2853,7 @@
     "元ボス名英": "",
     "元ボス特徴": "",
     "メモ": "クエストのマップ\n[動画](https://www.twitch.tv/videos/2852376300)",
-    "bossimage": "",
-    "PoE2DB_URL1": "https://poe2db.tw/jp/Phyx%2C_Sentinel_of_the_Spark#%E7%81%AB%E8%8A%B1%E3%81%AE%E7%95%AA%E4%BA%BA%E3%80%81%E3%83%95%E3%82%A3%E3%83%83%E3%82%AF%E3%82%B9GeneticsScientistMale__"
+    "bossimage": ""
   },
   {
     "id": "mapmothersoul_female_quest",
@@ -3038,8 +2870,7 @@
     "元ボス名英": "",
     "元ボス特徴": "",
     "メモ": "クエストのマップ\n[動画](https://www.twitch.tv/videos/2852378489)",
-    "bossimage": "",
-    "PoE2DB_URL1": "https://poe2db.tw/jp/Phya%2C_Sentinel_of_the_Cradle#%E6%8F%BA%E3%82%8A%E3%81%8B%E3%81%94%E3%81%AE%E7%95%AA%E4%BA%BA%E3%80%81%E3%83%95%E3%82%A3%E3%82%A2GeneticsScientistFemale"
+    "bossimage": ""
   },
   {
     "id": "mapprecursortower",
@@ -3056,8 +2887,7 @@
     "元ボス名英": "Ashar, the Sand Mother",
     "元ボス特徴": "サソリ",
     "メモ": "マップにぽつんとある塔",
-    "bossimage": "ashar-the-sand-mother",
-    "PoE2DB_URL1": "https://poe2db.tw/jp/Karash%2C_The_Dune_Dweller#%E7%A0%82%E4%B8%98%E3%81%AE%E4%BD%8F%E4%BA%BA%E3%80%81%E3%82%AB%E3%83%A9%E3%83%83%E3%82%B7%E3%83%A5ShakariMap_"
+    "bossimage": "ashar-the-sand-mother"
   },
   {
     "id": "mapuniquereactor_04",
@@ -3074,8 +2904,7 @@
     "元ボス名英": "",
     "元ボス特徴": "",
     "メモ": "",
-    "bossimage": "",
-    "PoE2DB_URL1": ""
+    "bossimage": ""
   },
   {
     "id": "mapcanyon",
@@ -3092,8 +2921,7 @@
     "元ボス名英": "Vornas, the Fell Flame",
     "元ボス特徴": "門からの獣ボス",
     "メモ": "",
-    "bossimage": "vornas-the-fell-flame",
-    "PoE2DB_URL1": "https://poe2db.tw/jp/Morvak%2C_the_Infernal#%E5%9C%B0%E7%8D%84%E3%81%AE%E6%A5%AD%E7%81%AB%E3%80%81%E3%83%A2%E3%83%AB%E3%83%B4%E3%82%A1%E3%82%AFFireBeastBossMAP__"
+    "bossimage": "vornas-the-fell-flame"
   },
   {
     "id": "mapornatechambers",
@@ -3110,8 +2938,7 @@
     "元ボス名英": "Elzarah, the Cobra Lord",
     "元ボス特徴": "地面から手、竜巻",
     "メモ": "",
-    "bossimage": "elzarah-the-cobra-lord",
-    "PoE2DB_URL1": "https://poe2db.tw/jp/Serath%2C_the_Scaled_One#%E9%B1%97%E3%82%92%E3%82%82%E3%81%A4%E3%82%82%E3%81%AE%E3%80%81%E3%82%BB%E3%83%A9%E3%82%B9CaptainSandstormMAP_"
+    "bossimage": "elzarah-the-cobra-lord"
   },
   {
     "id": "breachdomain_01",
@@ -3128,7 +2955,6 @@
     "元ボス名英": "",
     "元ボス特徴": "",
     "メモ": "[動画](https://www.twitch.tv/videos/2859488131)",
-    "bossimage": "",
-    "PoE2DB_URL1": ""
+    "bossimage": ""
   }
 ]

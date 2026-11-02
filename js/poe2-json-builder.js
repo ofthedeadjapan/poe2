@@ -9,6 +9,7 @@ const DOM = {
   inputArea: document.getElementById('inputArea'),
   outputJsonArea: document.getElementById('outputJsonArea'),
   errorMessage: document.getElementById('errorMessage'),
+  warningMessage: document.getElementById('warningMessage'),
   processBtn: document.getElementById('processBtn'),
   resetBtn: document.getElementById('resetBtn')
 };
@@ -51,8 +52,8 @@ function parseTSV(text) {
 
 /**
  * セルの文字列値を、JSONに適した型（数値・真偽値・区切り配列・文字列）へ変換する。
- * Number.isFinite() を使うことで、"Infinity" のような特殊文字列が
- * 数値として素通りしてJSON上でnullになってしまう問題を避けている。
+ * 数値にするのは「10」「-3」「0.5」のような素直な10進表記だけ。「007」「+5」「1e3」「0x1F」
+ * 「Infinity」のような文字列は、Number()に任せると意図しない値になるため文字列のまま残す。
  */
 function formatValue(val) {
   if (val == null) return '';
@@ -69,9 +70,9 @@ function formatValue(val) {
   if (lower === 'true') return true;
   if (lower === 'false') return false;
 
-  const num = Number(str);
-  if (Number.isFinite(num)) {
-    return num;
+  if (/^-?(0|[1-9]\d*)(\.\d+)?$/.test(str)) {
+    const num = Number(str);
+    if (Number.isFinite(num)) return num;
   }
 
   return str;
@@ -102,17 +103,23 @@ function parseHeaders(headerRow) {
 
 /**
  * データ行からオブジェクトの配列を組み立てる。
- * IDが空の行はスキップし、IDの重複はエラーにする。
+ * validRows は { cells: セルの配列, no: 見出しを1行目とした行番号 } の配列（先頭が見出し行）。
+ * IDが空の行はスキップして、その行番号を skippedRows に集めて返す（呼び出し側が警告を出す）。
+ * IDの重複はエラーにする。
  */
 function buildDataList(validRows, headers, idIndex) {
   const dataList = [];
+  const skippedRows = [];
   const seenIds = new Set();
   const headerLen = headers.length;
 
   for (let i = 1; i < validRows.length; i++) {
-    const row = validRows[i];
+    const { cells: row, no } = validRows[i];
     const rawId = row[idIndex];
-    if (rawId == null || rawId.trim() === '') continue;
+    if (rawId == null || rawId.trim() === '') {
+      skippedRows.push(no);
+      continue;
+    }
 
     const idValue = rawId.trim().toLowerCase();
     if (seenIds.has(idValue)) {
@@ -124,12 +131,22 @@ function buildDataList(validRows, headers, idIndex) {
     for (let j = 0; j < headerLen; j++) {
       const h = headers[j];
       if (!h) continue;
-      obj[h] = (j === idIndex) ? idValue : formatValue(row[j]);
+      // 見出しが "ID" など大文字でも、出力JSONのキーは小文字の id に統一する（各ページは item.id を参照するため）
+      obj[j === idIndex ? 'id' : h] = (j === idIndex) ? idValue : formatValue(row[j]);
     }
     dataList.push(obj);
   }
 
-  return dataList;
+  return { dataList, skippedRows };
+}
+
+// IDが空のため無視した行の警告文。行数が多い場合は、先頭の一部だけを並べる
+const MAX_SKIPPED_ROWS_SHOWN = 20;
+
+function formatSkippedRowsWarning(skippedRows) {
+  const shown = skippedRows.slice(0, MAX_SKIPPED_ROWS_SHOWN).join(', ');
+  const rest = skippedRows.length - MAX_SKIPPED_ROWS_SHOWN;
+  return `⚠ IDが空のため無視した行: ${shown}${rest > 0 ? ` …他${rest}行` : ''}（見出しを1行目とした行番号）`;
 }
 
 function processData() {
@@ -139,14 +156,20 @@ function processData() {
     if (!text.trim()) throw new Error('データが入力されていません');
 
     const rawData = parseTSV(text);
-    const validRows = rawData.filter(row => row.some(cell => cell && cell.trim() !== ''));
+    // 空行を除く。警告で「何行目か」を示せるよう、見出し行を1行目とした行番号（no）を付けておく
+    const isNotBlank = row => row.some(cell => cell && cell.trim() !== '');
+    const headerPos = rawData.findIndex(isNotBlank);
+    const validRows = rawData
+      .map((cells, i) => ({ cells, no: i - headerPos + 1 }))
+      .filter(row => row.no >= 1 && isNotBlank(row.cells));
     if (validRows.length < 2) throw new Error('有効なデータが存在しない、またはヘッダーしかありません');
 
-    const { headers, idIndex } = parseHeaders(validRows[0]);
-    const dataList = buildDataList(validRows, headers, idIndex);
+    const { headers, idIndex } = parseHeaders(validRows[0].cells);
+    const { dataList, skippedRows } = buildDataList(validRows, headers, idIndex);
 
     currentJson = dataList;
     DOM.outputJsonArea.value = JSON.stringify(currentJson, null, 2);
+    if (skippedRows.length > 0) DOM.warningMessage.textContent = formatSkippedRowsWarning(skippedRows);
   } catch (e) {
     DOM.errorMessage.textContent = e.message;
   }
@@ -194,6 +217,7 @@ async function processAndCopy() {
 
 function resetUI() {
   DOM.errorMessage.textContent = '';
+  DOM.warningMessage.textContent = '';
   DOM.outputJsonArea.value = '';
   currentJson = null;
 }
@@ -210,6 +234,7 @@ function resetForm() {
 function setupEventListeners() {
   DOM.inputArea.addEventListener('input', () => {
     DOM.errorMessage.textContent = '';
+    DOM.warningMessage.textContent = '';
   });
   DOM.processBtn.addEventListener('click', processAndCopy);
   DOM.resetBtn.addEventListener('click', resetForm);

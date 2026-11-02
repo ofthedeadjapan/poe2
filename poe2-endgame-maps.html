@@ -11,17 +11,7 @@
      PoE2 エンドゲームマップ専用スタイル (common.css 適用後の差分・独自部分)
      ========================================================================== */
 
-    /* 1. エラーメッセージ & 参照リンク */
-    .error-box {
-      color: #ef4444;
-      background: rgba(239, 68, 68, .1);
-      padding: 12px;
-      border: 1px solid #ef4444;
-      border-radius: var(--radius-sm);
-      margin-top: 12px;
-      font-weight: bold;
-    }
-
+    /* 1. 参照リンク */
     .reference-link-top {
       font-size: 14px;
       color: var(--text-muted);
@@ -282,19 +272,6 @@
       white-space: normal;
     }
 
-    .interleaved-pair {
-      display: flex;
-      flex-direction: column;
-      gap: 2px;
-    }
-
-     .cell-resist-wrapper {
-      width: 100%;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
     /* メモ欄内のリンク（[表示文字](URL)記法から生成される<a>タグ） */
     .memo-link {
       color: var(--accent-gold);
@@ -347,6 +324,11 @@
        （common.cssのth { white-space: nowrap; } をこのテーブルだけ上書き） */
     #endgame-maps-table th {
       white-space: normal;
+    }
+
+    /* 列幅の実測中だけ、絞り込みで隠れている行も表示扱いにする（.is-hiddenは!importantなので、IDで詳細度を上げて上書き） */
+    #endgame-maps-table-body.measure-all tr.is-hidden {
+      display: table-row !important;
     }
 
     /* 8. レスポンシブ (独自部分の補完) */

@@ -69,7 +69,6 @@
 
   --gold10: rgba(203, 166, 95, 0.1);
   --gold30: rgba(203, 166, 95, 0.3);
-  --gold50: rgba(203, 166, 95, 0.5);
 
   --btn-dropdown-width: 240px;
   /* --- 耐性ステータスカラー設定 --- */
@@ -88,6 +87,13 @@
  ========================================= */
 html {
   overflow-y: scroll;
+  scrollbar-gutter: stable; /* モーダル表示中にスクロールバーが消えても、横ズレしないよう幅を確保したままにする */
+}
+
+/* モーダル表示中の背面スクロール防止。bodyではなくhtmlに指定する必要がある
+   （htmlに overflow-y: scroll があると、bodyのoverflowはビューポートに効かないため） */
+html.is-modal-open {
+  overflow-y: hidden;
 }
 
 body {
@@ -245,6 +251,35 @@ h3 {
 
 .ml-auto {
   margin-left: auto !important;
+}
+
+/* 補助的な文字色（値のないセルの「-」など） */
+.text-muted {
+  color: var(--text-muted);
+}
+
+/* エラー表示ボックス（common.jsの renderErrorBox() が生成する要素） */
+.error-box {
+  color: #ef4444;
+  background: rgba(239, 68, 68, .1);
+  padding: 12px;
+  border: 1px solid #ef4444;
+  border-radius: var(--radius-sm);
+  margin-top: 12px;
+  font-weight: bold;
+}
+
+/* 視覚的には隠すがスクリーンリーダーには読ませる（テーブルのcaption・フォームのlabelなど用） */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
 }
 
 /* アニメーションを抑えたい設定のユーザーへの配慮 */
@@ -715,6 +750,15 @@ body.lang-en-only .lang-en {
  13. 767px以下 レスポンシブ共通
  ========================================= */
 @media (max-width: 767px) {
+  /* 左右の余白を詰めて、表やパネルの横幅を広く使う（PC: body 20px＋コンテナ 20px＝片側40px → 片側12px） */
+  body {
+    padding: 20px 0;
+  }
+
+  .page-container {
+    padding: 0 12px;
+  }
+
   .control-bar {
     flex-direction: column;
     align-items: stretch;

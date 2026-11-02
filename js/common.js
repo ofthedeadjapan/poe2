@@ -296,6 +296,11 @@ export function initImageServices() {
   ImageDOM.modalImg = document.getElementById(UI_CONFIG.MODAL_IMG_ID);
 }
 
+// ボス画像のパス（例: imgSrc='xesht' → images/bosses/xesht.webp）。ホバープレビューとモーダル表示で共通に使う
+export function getBossImagePath(imgSrc) {
+  return `images/bosses/${imgSrc}.webp`;
+}
+
 // ホバー時に画像をプレビュー表示するサービス（タッチデバイスでは無効）
 export const ImagePreviewService = {
   isTouchDevice: window.matchMedia('(hover: none)').matches,
@@ -396,7 +401,7 @@ export const ImageModalService = {
 
     img.onerror = () => {
       img.onerror = null;
-      img.src = 'img/no-image.png';
+      img.src = 'images/no-image.png';
     };
 
     if (img.getAttribute('src') !== imagePath) {
@@ -404,7 +409,9 @@ export const ImageModalService = {
     }
 
     modal.classList.add('show');
-    document.body.style.overflow = 'hidden';
+    // 背面のスクロールを止める。html側に指定する必要がある
+    // （common.cssで html に overflow-y: scroll を指定しているため、bodyのoverflowはビューポートに効かない）
+    document.documentElement.classList.add('is-modal-open');
   },
   close() {
     const { modal, modalImg: img } = ImageDOM;
@@ -413,7 +420,7 @@ export const ImageModalService = {
     clearTimeout(modalFadeTimer); // close()の連続呼び出しでタイマーが重複しないようにする
 
     modal.classList.remove('show');
-    document.body.style.overflow = '';
+    document.documentElement.classList.remove('is-modal-open');
 
     modalFadeTimer = setTimeout(() => {
       if (img) {
@@ -437,7 +444,7 @@ export function setupImagePreviewEvents() {
     const imgSrc = el.dataset.imgSrc;
     if (!imgSrc) return;
 
-    const imagePath = `images/bosses/${imgSrc}.webp`;
+    const imagePath = getBossImagePath(imgSrc);
     ImagePreviewService.show(imagePath, e.clientX, e.clientY);
   });
 
@@ -446,6 +453,32 @@ export function setupImagePreviewEvents() {
     if (!el) return;
     if (el.contains(e.relatedTarget)) return; // 移動先が同じ要素の内部（子要素）なら何もしない
     ImagePreviewService.hide();
+  });
+}
+
+// 両ページ共通の data-click アクション（モーダル画像の表示・非表示）。
+// 各ページのアクション表に ...COMMON_CLICK_ACTIONS として展開して使う
+export const COMMON_CLICK_ACTIONS = {
+  showModal: el => ImageModalService.show(getBossImagePath(el.dataset.imgSrc), el.textContent.trim() || 'ボス画像'),
+  closeModal: () => ImageModalService.close()
+};
+
+/**
+ * 画面全体のクリックをまとめて処理する（両ページ共通）。
+ * ・モーダルの背景（.modal-overlay）をクリックしたら閉じる
+ * ・ドロップダウンの開閉（handleDropdownClick）
+ * ・data-click="アクション名" を持つ要素をクリックしたら、ページごとのアクション表（actions）から
+ *   該当の処理を呼ぶ
+ */
+export function setupClickEvents(actions) {
+  document.addEventListener('click', e => {
+    if (e.target.classList.contains('modal-overlay')) {
+      ImageModalService.close();
+      return;
+    }
+    handleDropdownClick(e);
+    const el = e.target.closest('[data-click]');
+    if (el) actions[el.dataset.click]?.(el);
   });
 }
 
@@ -496,7 +529,14 @@ export const FETCH_TIMEOUT_MS = 10000; // データ取得のタイムアウト�
 export function fetchWithTimeout(url, timeoutMs = FETCH_TIMEOUT_MS) {
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), timeoutMs);
-  return fetch(url, { signal: controller.signal }).finally(() => clearTimeout(timer));
+  // fetch自体の失敗（通信エラー）のTypeErrorにだけ印を付ける。describeLoadError()が、
+  // 通信エラーと、データ形式不正などで起きる別のTypeErrorを区別するために使う
+  return fetch(url, { signal: controller.signal })
+    .catch(e => {
+      if (e instanceof TypeError) e.isNetworkError = true;
+      throw e;
+    })
+    .finally(() => clearTimeout(timer));
 }
 
 // loadData()で発生した例外から、ユーザー向けの説明文を組み立てる
@@ -504,7 +544,7 @@ export function describeLoadError(e) {
   if (e.name === 'AbortError') {
     return `通信がタイムアウトしました（${FETCH_TIMEOUT_MS / 1000}秒経過）。回線状況を確認して再読み込みしてください。`;
   }
-  if (e instanceof TypeError) {
+  if (e.isNetworkError) {
     return 'サーバーに接続できませんでした。回線状況を確認して再読み込みしてください。';
   }
   return e.message || '原因不明のエラーが発生しました。';

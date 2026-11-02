@@ -4,16 +4,14 @@ import {
   splitLines,
   initImageServices,
   StorageService,
-  ImageModalService,
-  handleDropdownClick,
-  applyFormatBodyClass,
+  COMMON_CLICK_ACTIONS,
+  setupClickEvents,
   createFormatController,
   createDiv,
   renderMultiLineCell,
   buildResistGrid,
   loadVersionedState,
   renderErrorBox,
-  createLangDiv,
   createLanguageContainer,
   createDebouncedSaver,
   setupPersistenceEvents,
@@ -165,6 +163,7 @@ const DOM = {
     this.fatalErrorMessage = document.getElementById('fatal-error-message');
   },
   showFatalError(message) {
+    this.campaignContainer?.replaceChildren(); // 「データを読み込み中...」の表示を消す
     const lines = Array.isArray(message) ? message : [message];
     renderErrorBox(this.fatalErrorMessage, lines);
   }
@@ -287,7 +286,6 @@ const BuffTableRenderer = {
     const tbody = buffTable.querySelector('tbody');
 
     buffs.forEach(buff => {
-      if (!buff.id) return;
       const tr = this.createRow(buff);
       tbody.append(tr);
     });
@@ -315,9 +313,10 @@ const BuffTableRenderer = {
     ViewStore.buffCheckboxes.set(buff.id, chk);
 
     tr.addEventListener('click', (e) => {
-      if (e.target.tagName !== 'INPUT' && e.target.tagName !== 'A') {
-        chk.click();
-      }
+      if (e.target.tagName === 'INPUT' || e.target.tagName === 'A') return;
+      // コピー目的などでテキストをドラッグ選択した直後のclickでは、チェックを切り替えない
+      if (window.getSelection().toString()) return;
+      chk.click();
     });
 
     chk.addEventListener('change', () => {
@@ -519,26 +518,13 @@ const ResetController = {
 // ==========================================
 
 const CLICK_ACTIONS = {
+  ...COMMON_CLICK_ACTIONS, // showModal / closeModal（common.js）
   toggleSection: el => ToggleService.toggleSection(el.closest('.act-section')),
-  showModal: el => ImageModalService.show(`images/bosses/${el.dataset.imgSrc}.webp`, el.textContent.trim() || 'ボス画像'),
-  closeModal: () => ImageModalService.close(),
   setFormat: el => FormatController.setFormat(el.dataset.format),
   openAll: () => ToggleService.toggleAll(true),
   closeAll: () => ToggleService.toggleAll(false),
   resetBuffs: () => ResetController.resetBuffs()
 };
-
-function setupClickEvents() {
-  document.addEventListener('click', e => {
-    if (e.target.classList.contains('modal-overlay')) {
-      ImageModalService.close();
-      return;
-    }
-    handleDropdownClick(e);
-    const el = e.target.closest('[data-click]');
-    if (el) CLICK_ACTIONS[el.dataset.click]?.(el);
-  });
-}
 
 function updateBackToTopVisibility() {
   if (!DOM.btnBackToTop) return;
@@ -564,7 +550,7 @@ function setupScrollEvents() {
 }
 
 function setupEventListeners() {
-  setupClickEvents();
+  setupClickEvents(CLICK_ACTIONS);
   setupImagePreviewEvents();
   setupScrollEvents();
   setupPersistenceEvents(PersistenceService);
@@ -605,9 +591,13 @@ const App = {
       const bossesData = await bossesRes.json();
       const buffsData = await buffsRes.json();
 
+      // 配列以外（{} など）を黙って空データ扱いにすると、何も表示されない原因に気づけないためエラーにする
+      if (!Array.isArray(bossesData)) throw new Error('"json/poe2-campaign-bosses.json" の形式が不正です（JSONが配列ではありません）。');
+      if (!Array.isArray(buffsData)) throw new Error('"json/poe2-campaign-buffs.json" の形式が不正です（JSONが配列ではありません）。');
+
       const combinedData = {
-        bosses: Array.isArray(bossesData) ? bossesData : [],
-        buffs: Array.isArray(buffsData) ? buffsData : []
+        bosses: bossesData,
+        buffs: buffsData
       };
 
       validateBuffIds(combinedData.buffs);
