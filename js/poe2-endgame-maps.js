@@ -30,8 +30,15 @@ const STORAGE_KEYS = {
   USER_STATE: 'poe2:userState'
 };
 
+// マークの定義。表の行ボタン・絞り込み欄・保存データの検証は、すべてここを元に作られる（マークの追加は1行でよい）。
+// ・key（skull など）は保存データ(localStorage)にそのまま使われる。消したり名前を変えたりすると、
+//   保存済みのマークが読み込み時に捨てられるため、変更しない。追加は末尾に足す（表示順が変わらない）
+// ・label は、絞り込み欄と表の行ボタンのツールチップに使う
+// ・個数は5個程度までを目安にする（アイコンの見分けやすさ・操作しやすさ）。マーク列は2列のグリッドで、
+//   4個を超えると行の高さが増えるため、それ以上に増やす場合は「＋」ボタンで選ぶ方式への変更を検討する
 const MARK_DEFINITIONS = {
-  skull: { icon: '💀', title: '💀' }
+  skull: { icon: '💀', label: '避けたいマップ' },
+  favorite: { icon: '⭐', label: '好みのマップ' }
 };
 
 const DUMMY_RESISTS = new Set([
@@ -337,7 +344,8 @@ const FilterService = {
   },
   matchesFilter(item, ctx) {
     return ctx.hasVisibleColumn &&
-      ctx.activeMarks.every(m => item.user.marks.has(m)) &&
+      // 選んだマークのどれか1つでも付いていればよい（マークが増えても使いやすいよう「全部付いている」は求めない）
+      (ctx.activeMarks.length === 0 || ctx.activeMarks.some(m => item.user.marks.has(m))) &&
       ctx.activeResists.every(r => item.cache.resistIndex.has(r)) &&
       SearchService.match(item, ctx);
   }
@@ -376,7 +384,7 @@ const DOM = {
   initCache() {
     const map = {
       searchInput: 'searchInput', searchCounter: 'search-counter',
-      resistGrid: 'resist-grid', markGrid: 'mark-grid',
+      resistGrid: 'resist-grid', markGrid: 'mark-grid', btnClearMarks: 'btn-clear-marks',
       btnSortText: 'btn-sort-text', btnColumnText: 'btn-column-text',
       btnFormatText: 'btn-format-text', tbody: 'endgame-maps-table-body',
       loadingRow: 'loading-row', loadingCell: 'loading-cell',
@@ -473,7 +481,7 @@ function buildMarkFilter() {
   Object.entries(MARK_DEFINITIONS).forEach(([key, def]) => {
     const btn = UIFactory.createFilterButton({
       dataset: { click: 'toggleMark', mark: key },
-      title: def.title,
+      title: def.label,
       iconType: 'text',
       iconValue: def.icon
     });
@@ -615,14 +623,16 @@ const CELL_RENDERERS = {
   mark: {
     getLineCount(item, def) { return 1; },
     render(td, item, def) {
-      const container = document.createDocumentFragment();
+      // 2列のグリッドに並べる（CSS: .mark-grid）。マークが増えると下の段へ折り返す
+      const container = document.createElement('div');
+      container.className = 'mark-grid';
       Object.entries(MARK_DEFINITIONS).forEach(([markKey, markDef]) => {
         const span = document.createElement('button');
         span.type = 'button';
         span.className = `mark-btn-table ${item.user.marks.has(markKey) ? 'active' : ''}`;
         Object.assign(span.dataset, { click: 'toggleRowMark', mapKey: item.id, markType: markKey });
         span.textContent = markDef.icon;
-        span.title = markDef.title;
+        span.title = markDef.label;
         container.append(span);
       });
       td.append(container);
@@ -919,6 +929,32 @@ const MarkController = {
 
     if (btnElement) TableRenderer.updateRowMarkUI(btnElement, marks.has(markType));
     if (AppState.filters.marks.has(markType)) RenderCoordinator.refreshAll();
+    this.updateClearButton();
+  },
+
+  // すべてのマップのマークを消去する。ユーザーが付けたデータを消す操作なので、確認ダイアログを出す。
+  // 保存データ側にだけ残っているマーク（データから消えたマップのIDなど）も、あわせて消える
+  clearAll() {
+    if (!this.hasAnyMarks()) return;
+    const icons = Object.values(MARK_DEFINITIONS).map(def => def.icon).join('・');
+    if (!window.confirm(`すべてのマップのマーク（${icons}）を消去します。\nこの操作は元に戻せません。よろしいですか？`)) return;
+
+    AppState.user.marks = {};
+    AppState.data.items.forEach(item => item.user.marks.clear());
+    PersistenceService.scheduleSave();
+
+    document.querySelectorAll('.mark-btn-table.active').forEach(btn => TableRenderer.updateRowMarkUI(btn, false));
+    this.updateClearButton();
+    if (AppState.filters.marks.size > 0) RenderCoordinator.refreshAll(); // マークで絞り込み中なら、表示を更新する
+  },
+
+  hasAnyMarks() {
+    return Object.keys(AppState.user.marks).length > 0;
+  },
+
+  // マークが1つもない時は、マーククリアボタンを押せなくする
+  updateClearButton() {
+    if (DOM.btnClearMarks) DOM.btnClearMarks.disabled = !this.hasAnyMarks();
   }
 };
 
@@ -992,6 +1028,7 @@ const CLICK_ACTIONS = {
   toggleResist: el => SearchController.toggleResist(el.dataset.resist),
   toggleMark: el => SearchController.toggleMark(el.dataset.mark),
   toggleRowMark: el => MarkController.toggleRowMark(el.dataset.mapKey, el.dataset.markType, el),
+  clearAllMarks: () => MarkController.clearAll(),
   setFormat: el => FormatController.setFormat(el.dataset.format)
 };
 
@@ -1064,7 +1101,10 @@ const App = {
       setupEventListeners();
       // 検索欄はデータの読み込みに成功してから有効にする
       // （読み込み中に入力すると「データが空です。」が一瞬表示されてしまうため）
-      if (await this.loadData()) initializeWanakana();
+      if (await this.loadData()) {
+        initializeWanakana();
+        MarkController.updateClearButton(); // マークが保存されている時だけ、マーククリアボタンを押せるようにする
+      }
     } catch (e) {
       console.error('Initialization Failed:', e);
       DOM.loadingRow?.classList.add('is-hidden');
