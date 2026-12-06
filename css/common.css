@@ -56,6 +56,10 @@
   --radius-sm: 8px;
   --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.5);
 
+  /* 高さ・余白（ここを変えると全ページに反映される） */
+  --control-height: 44px; /* ボタン・ドロップダウン・検索欄の高さ */
+  --section-space: 12px; /* ページ見出し・操作パネルの下の余白 */
+
   /* アニメーション */
   --transition-normal: 0.2s ease;
 
@@ -119,7 +123,7 @@ body {
 .page-header {
   border-bottom: 1px solid var(--border-color);
   padding-bottom: 10px;
-  margin-bottom: 30px;
+  margin-bottom: var(--section-space);
   width: 100%;
 }
 
@@ -163,6 +167,11 @@ body {
 /* メインコンテンツ部分 */
 .main-content {
   width: 100%;
+}
+
+/* 本文が見出し(h2)で始まるページも、見出し下の余白を他のページとそろえる */
+.main-content > h2:first-child {
+  margin-top: 0;
 }
 
 /* メインパネル */
@@ -302,7 +311,7 @@ h3 {
 .btn-action,
 .btn-dropdown,
 .btn-danger {
-  height: 44px;
+  height: var(--control-height);
   padding: 0 16px;
   border-radius: var(--radius-sm);
   font-size: 15px;
@@ -458,7 +467,7 @@ h3 {
   display: flex;
   flex-direction: column;
   gap: 16px;
-  margin-bottom: 30px;
+  margin-bottom: var(--section-space);
   background-color: var(--bg-panel);
   padding: 16px;
   border-radius: var(--radius-md);

@@ -74,7 +74,7 @@
 
     #searchInput {
       width: 100%;
-      height: 44px;
+      height: var(--control-height);
       padding: 10px 40px 10px 42px;
       font-size: 16px;
       border: 1px solid var(--border-color);
@@ -262,28 +262,19 @@
       opacity: .8;
     }
 
-    /* マーク列の説明文とマーククリアボタン。絞り込み行の直下に常時表示し、ボタンは右端（条件クリアの下）に置く */
-    .controls-note-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 8px 12px;
-    }
-
-    .controls-note {
-      flex: 1 1 280px;
-      margin: 0;
-      font-size: 13px;
-      color: var(--text-muted);
+    /* マーク列の説明文（ヘッダー右） */
+    .mark-note {
+      margin-right: 16px;
     }
 
     .btn-clear-marks {
-      flex: 0 0 auto;
-      margin-left: auto;
       height: 32px;
       padding: 0 14px;
       font-size: 13px;
+    }
+
+    .sp-only {
+      display: none;
     }
 
     /* マークが1つもない時は押せない（hoverの色の変化も止める） */
@@ -336,6 +327,21 @@
       padding-right: 6px;
     }
 
+    /* 見出しを「自分用／マーク」の2段にする（上下の余白を詰めて、PC幅では見出し行の高さを変えない） */
+    #endgame-maps-table th.col-mark {
+      padding-top: 4px;
+      padding-bottom: 4px;
+      text-align: center;
+    }
+
+    #endgame-maps-table th.col-mark::before {
+      content: '自分用';
+      display: block;
+      font-size: 11px;
+      line-height: 1.2;
+      color: var(--accent-gold);
+    }
+
     .mark-btn-table {
       font-size: 13px;
       user-select: none;
@@ -384,19 +390,6 @@
 
     /* 8. レスポンシブ (独自部分の補完) */
     @media (max-width: 767px) {
-      .control-bar {
-        flex-direction: column;
-        align-items: stretch;
-      }
-
-      .dropdown-container {
-        width: 100%;
-      }
-
-      .ml-auto {
-        margin-left: 0 !important;
-      }
-
       /* マーク列: スマホはタップしやすいよう、ボタンを大きくする（行の高さはこれまでと同じ） */
       .mark-grid {
         grid-template-columns: repeat(2, 32px);
@@ -443,24 +436,93 @@
         padding: 4px 6px;
       }
 
-      #btn-clear-filters {
+      /* ボタンを2列に並べる（高さは common.css のまま） */
+      .mark-note {
+        display: block;
+        margin-right: 0;
+        font-size: 13px; /* 幅360pxでも1行に収める */
+      }
+
+      .pc-only {
+        display: none;
+      }
+
+      .sp-only {
+        display: inline;
+      }
+
+      .controls-wrapper .control-bar {
+        display: grid;
+        align-items: center;
+      }
+
+      .controls-wrapper .btn-action,
+      .controls-wrapper .btn-dropdown {
+        padding: 0 8px;
+        font-size: 14px;
+      }
+
+      .view-bar {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      }
+
+      .view-bar .btn-dropdown {
+        grid-template-columns: 1fr auto;
+      }
+
+      .view-bar .btn-dropdown > span:first-child {
+        display: none;
+      }
+
+      .view-bar .dropdown-menu {
+        width: max-content;
+        min-width: 100%;
+      }
+
+      /* 右列のメニューは右端をそろえる */
+      .view-bar .dropdown-container:nth-child(2) .dropdown-menu {
+        left: auto;
+        right: 0;
+      }
+
+      .view-bar .btn-clear-marks {
         order: 1;
+        grid-column: 2;
+        justify-self: end;
       }
 
-      #resist-icon-dropdown {
-        order: 2;
+      .filter-bar {
+        grid-template-columns: minmax(0, 1fr) auto;
       }
 
-      #mark-grid {
-        order: 3;
+      #resist-icon-dropdown { order: 1; }
+      #mark-grid { order: 2; }
+      #search-wrap { order: 3; grid-column: 1 / -1; }
+      #search-counter { order: 4; }
+      #btn-clear-filters { order: 5; }
+    }
+
+    /* ===== 見出し行を画面上部に固定（表が横スクロールしない幅だけ） ===== */
+    @media (min-width: 1100px) {
+      .table-wrapper {
+        overflow: clip;
       }
 
-      #search-wrap {
-        order: 4;
+      #endgame-maps-table th {
+        position: sticky;
+        top: 0;
+        z-index: 10;
       }
 
-      #search-counter {
-        order: 5;
+      /* border-collapse の下線は固定した見出しに追従しないので、同じ位置に線を重ねる */
+      #endgame-maps-table th::after {
+        content: '';
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: -2px;
+        height: 2px;
+        background: var(--accent-gold);
       }
     }
   </style>
@@ -479,6 +541,7 @@
       <div class="title-flex-row">
         <h1>PoE2 エンドゲームマップ</h1>
         <div class="reference-link-top">
+          <span class="mark-note">※マークは自分にだけ見えます・各マップの目印用（このブラウザに保存）</span>
           参考データ: <a href="https://poe2db.tw/jp/Waystones#EndGameMaps" target="_blank" rel="noopener noreferrer">PoE2DB
             (Waystones)</a>
         </div>
@@ -487,11 +550,11 @@
     </header>
     <main class="main-content">
       <div class="controls-wrapper">
-        <div class="control-bar">
+        <div class="control-bar view-bar">
           <div class="dropdown-container dropdown">
             <button type="button" class="btn-dropdown" aria-expanded="false">
               <span>◈</span>
-              <span class="btn-dropdown-content">マップ名ソート：<span id="btn-sort-text">初期</span></span>
+              <span class="btn-dropdown-content"><span class="pc-only">マップ名</span>ソート：<span id="btn-sort-text">初期</span></span>
               <span>▼</span>
             </button>
             <div class="dropdown-menu dropdown-content">
@@ -515,7 +578,7 @@
           <div class="dropdown-container dropdown">
             <button type="button" class="btn-dropdown" aria-expanded="false">
               <span>◈</span>
-              <span class="btn-dropdown-content">マップ・ボス名：<span id="btn-format-text">日＋英</span></span>
+              <span class="btn-dropdown-content"><span class="pc-only">マップ・ボス名</span><span class="sp-only">表記</span>：<span id="btn-format-text">日＋英</span></span>
               <span>▼</span>
             </button>
             <div class="dropdown-menu dropdown-content">
@@ -545,10 +608,13 @@
               <div class="dropdown-divider"></div>
             </div>
           </div>
+          <div class="separator-weak"></div>
+          <button type="button" class="btn-action btn-clear-marks" id="btn-clear-marks"
+            data-click="clearAllMarks" disabled>✖ マーククリア</button>
           <button type="button" class="btn-action ml-auto" data-click="resetView">↺ 表示初期化</button>
         </div>
         <div class="separator-horizontal"></div>
-        <div class="control-bar">
+        <div class="control-bar filter-bar">
           <div class="search-wrapper" id="search-wrap">
             <span class="search-icon">🔍</span>
             <input type="text" id="searchInput" placeholder="読み込み中..." disabled autocomplete="off">
@@ -573,11 +639,6 @@
           <button type="button" class="btn-action ml-auto" id="btn-clear-filters"
             data-click="clearAllFilters">✖
             条件クリア</button>
-        </div>
-        <div class="controls-note-row">
-          <p class="controls-note">※マーク列＝各マップの目印として活用する列（ローカルでのみ表示・保存）</p>
-          <button type="button" class="btn-action btn-clear-marks" id="btn-clear-marks"
-            data-click="clearAllMarks" disabled>✖ マーククリア</button>
         </div>
       </div>
       <div class="table-wrapper">
