@@ -3578,13 +3578,13 @@
     "ボス英": "Remius, Auria's Chosen Son",
     "耐性アイコン": "",
     "元ボスアクト": "",
-    "元ボスエリア日": "",
-    "元ボスエリア英": "",
-    "元ボス名日": "",
-    "元ボス名英": "",
+    "元ボスエリア日": "永遠なる万神殿",
+    "元ボスエリア英": "Eternal Pantheon",
+    "元ボス名日": "オーリア最後の弟子、ファノス",
+    "元ボス名英": "Phanos, Last Disciple of Auria",
     "元ボス特徴": "",
     "メモ": "",
-    "bossimage": ""
+    "bossimage": "phanos-last-disciple-of-auria"
   },
   {
     "id": "mapchateau",
