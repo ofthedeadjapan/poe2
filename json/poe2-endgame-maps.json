@@ -3934,14 +3934,14 @@
     "ボス日": "忌まわしき冒涜",
     "ボス英": "The Heinous Violation",
     "耐性アイコン": "ArmourStrong,FireWeak,Cold",
-    "元ボスアクト": "",
-    "元ボスエリア日": "",
-    "元ボスエリア英": "",
-    "元ボス名日": "",
-    "元ボス名英": "",
-    "元ボス特徴": "",
+    "元ボスアクト": "５",
+    "元ボスエリア日": "パトロンプラザ",
+    "元ボスエリア英": "Plaza of Patrons",
+    "元ボス名日": "冒涜の巨像",
+    "元ボス名英": "The Profane Colossus",
+    "元ボス特徴": "石像を乗せたカメ？カニ？",
     "メモ": "",
-    "bossimage": ""
+    "bossimage": "the-profane-colossus"
   },
   {
     "id": "mapmausoleum",
