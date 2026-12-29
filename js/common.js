@@ -55,9 +55,10 @@ export function formatMultilineHTML(value, empty = '-') {
   return escapeHTML(text).replace(/\n/g, '<br>');
 }
 
+// セル内の改行で区切られた値を配列にする。何行目かが「何体目か」を表すため、先頭の空行は残す
 export function splitLines(value) {
   if (value == null) return [];
-  const text = String(value).trim();
+  const text = String(value).trimEnd();
   if (!text) return [];
   return text.split('\n').map(v => v.trim());
 }
@@ -177,32 +178,17 @@ export function loadVersionedState(key, currentVersion, createDefaults) {
   };
 }
 
-// 保存処理をdelayミリ秒デバウンスするサービスを生成するファクトリ関数。
-// campaign.js / endgame-maps.js 共通のPersistenceServiceパターンを解消するための共通化
-export function createDebouncedSaver(saveFn, delay = 300) {
-  let timer = null;
-
-  function flush() {
-    if (!timer) return; // 保留中の保存がない時はsaveFn()を呼ばない（無駄な書き込みを避ける）
-    clearTimeout(timer);
-    timer = null;
-    saveFn();
-  }
-
-  function scheduleSave() {
-    clearTimeout(timer);
-    timer = setTimeout(flush, delay);
-  }
-
-  return { scheduleSave, flush };
-}
-
-// タブが非表示・離脱される直前に、デバウンス中の保存を即座にflushする
-export function setupPersistenceEvents(persistenceService) {
-  document.addEventListener('visibilitychange', () => {
-    if (document.visibilityState === 'hidden') persistenceService.flush();
+/**
+ * 保存内容が別のタブで変わった時と、「戻る」で古い画面がそのまま復元された時に sync() を呼ぶ。
+ * 古い状態のまま保存して、別の画面で付けたマークやチェックを上書きしないため。
+ */
+export function setupStorageSync(key, sync) {
+  window.addEventListener('storage', e => {
+    if (e.key === key) sync();
   });
-  window.addEventListener('pagehide', () => persistenceService.flush());
+  window.addEventListener('pageshow', e => {
+    if (e.persisted) sync();
+  });
 }
 
 // ==========================================================================
@@ -218,7 +204,7 @@ export function setupPersistenceEvents(persistenceService) {
  */
 export function handleDropdownClick(e) {
   const dropdownBtn = e.target.closest('.btn-dropdown');
-  if (e.target.closest('.dropdown-content')) return;
+  if (e.target.closest('.dropdown-content')) return; // メニュー内のクリックでは開いたままにする
 
   let wasOpen = false;
   if (dropdownBtn) {
@@ -258,15 +244,15 @@ export const FORMAT_LABELS = {
  * 言語表示形式（フォーマット）切り替えコントローラーを生成するファクトリ関数。
  * campaign.js / endgame-maps.js の重複実装を解消するための共通化。
  * @param {{ user: { format?: string } }} appState - .user.format を持つ状態オブジェクト（本体を渡す。呼び出し時点ではuserが未初期化でもよい）
- * @param {{ scheduleSave: () => void }} persistenceService - scheduleSave()を持つ保存サービス
+ * @param {() => void} save - 状態を保存する関数
  * @param {{ btnFormatText?: HTMLElement }} dom - btnFormatTextプロパティを持つDOMキャッシュ
  */
-export function createFormatController(appState, persistenceService, dom) {
+export function createFormatController(appState, save, dom) {
   return {
     setFormat(mode) {
       if (appState.user.format === mode) return;
       appState.user.format = mode;
-      persistenceService.scheduleSave();
+      save();
       this.updateUI();
     },
     updateUI() {
@@ -294,6 +280,11 @@ export function initImageServices() {
   ImageDOM.previewImg = document.getElementById(UI_CONFIG.PREVIEW_IMG_ID);
   ImageDOM.modal = document.getElementById(UI_CONFIG.MODAL_ID);
   ImageDOM.modalImg = document.getElementById(UI_CONFIG.MODAL_IMG_ID);
+
+  // モーダルを開いたまま再読み込みした場合に残る履歴の印を消す
+  if (history.state?.imageModal) history.replaceState(null, '');
+  // 「戻る」操作では、ページを移動せずにモーダルを閉じる
+  window.addEventListener('popstate', () => ImageModalService.hide());
 }
 
 // ボス画像のパス（例: imgSrc='xesht' → images/bosses/xesht.webp）。ホバープレビューとモーダル表示で共通に使う
@@ -305,9 +296,10 @@ export function getBossImagePath(imgSrc) {
 export const ImagePreviewService = {
   isTouchDevice: window.matchMedia('(hover: none)').matches,
   currentSrc: '',
+  anchor: null, // ホバー中のボス名の要素（表示位置の基準）
   hideTimeout: null,
 
-  show(imagePath, startX, startY) {
+  show(imagePath, anchor) {
     const { preview, previewImg: img } = ImageDOM;
     if (this.isTouchDevice || !preview || !img || !imagePath) return;
 
@@ -315,12 +307,16 @@ export const ImagePreviewService = {
       clearTimeout(this.hideTimeout);
       this.hideTimeout = null;
     }
+    this.anchor = anchor;
+
+    const reveal = () => {
+      preview.classList.remove('is-hidden');
+      this.setPosition();
+      requestAnimationFrame(() => preview.classList.add('show'));
+    };
 
     if (this.currentSrc === imagePath) {
-      preview.classList.remove('is-hidden');
-      const rect = preview.getBoundingClientRect();
-      this.setPosition(startX, startY, rect.width, rect.height);
-      requestAnimationFrame(() => preview.classList.add('show'));
+      if (img.complete && img.naturalWidth) reveal(); // 読み込み中なら onload に任せる
       return;
     }
 
@@ -334,32 +330,37 @@ export const ImagePreviewService = {
     };
 
     img.onload = () => {
-      if (this.currentSrc === imagePath) {
-        preview.classList.remove('is-hidden');
-        const rect = preview.getBoundingClientRect();
-        this.setPosition(startX, startY, rect.width, rect.height);
-        requestAnimationFrame(() => preview.classList.add('show'));
-      }
+      if (this.currentSrc === imagePath) reveal();
     };
 
     img.src = imagePath;
   },
 
-  setPosition(x, y, width, height) {
+  // ボス名の列の右隣に、ホバー中の名前と上下の中央をそろえて出す（列に被らないのでボス名が隠れない）
+  setPosition() {
     const { preview } = ImageDOM;
-    if (!preview || !width || !height) return;
+    if (!preview || !this.anchor) return;
 
-    const offset = 15;
-    const padding = 10;
-    let left = x + offset;
-    let top = y + offset;
+    const gap = 8;
+    const margin = 10;
+    const { clientWidth, clientHeight } = document.documentElement;
 
-    if (left + width > window.innerWidth - padding) {
-      left = Math.max(padding, x - width - offset);
+    // 置き場所で大きさが変わらないように、左上に置いてから測る
+    preview.style.left = '0px';
+    preview.style.top = '0px';
+    const { width, height } = preview.getBoundingClientRect();
+
+    const column = (this.anchor.closest('td') ?? this.anchor).getBoundingClientRect();
+    const name = (this.anchor.closest('.cell-item') ?? this.anchor).getBoundingClientRect();
+
+    let left = column.right + gap;
+    if (left + width > clientWidth - margin) {
+      // 右に入らなければ列の左隣。左にも入らなければ画面の右端に寄せる（この場合は名前に重なる）
+      const leftSide = column.left - gap - width;
+      left = leftSide >= margin ? leftSide : Math.max(margin, clientWidth - width - margin);
     }
-    if (top + height > window.innerHeight - padding) {
-      top = Math.max(padding, y - height - offset);
-    }
+    const centered = name.top + name.height / 2 - height / 2;
+    const top = Math.max(margin, Math.min(centered, clientHeight - height - margin));
 
     preview.style.left = `${left}px`;
     preview.style.top = `${top}px`;
@@ -388,14 +389,14 @@ export const ImagePreviewService = {
 };
 
 // クリックで画像を拡大表示するモーダルサービス。
-let modalFadeTimer = null; // close()のフェードアウト後処理を管理し、show()での再オープン時にキャンセルできるようにする
+let modalFadeTimer = null; // hide()のフェードアウト後処理を管理し、show()での再オープン時にキャンセルできるようにする
 
 export const ImageModalService = {
   show(imagePath, altText = '画像') {
     const { modal, modalImg: img } = ImageDOM;
     if (!modal || !img) return;
 
-    clearTimeout(modalFadeTimer); // 直前のclose()による遅延src削除が残っていればキャンセル
+    clearTimeout(modalFadeTimer); // 直前のhide()による遅延src削除が残っていればキャンセル
 
     img.alt = altText;
 
@@ -412,12 +413,21 @@ export const ImageModalService = {
     // 背面のスクロールを止める。html側に指定する必要がある
     // （common.cssで html に overflow-y: scroll を指定しているため、bodyのoverflowはビューポートに効かない）
     document.documentElement.classList.add('is-modal-open');
+
+    // 「戻る」で閉じられるように、履歴を1つ足す
+    if (!history.state?.imageModal) history.pushState({ imageModal: true }, '');
   },
+  // ✕や背景で閉じる時。開く時に足した履歴も取り除く
   close() {
+    if (!ImageDOM.modal?.classList.contains('show')) return; // 連打で履歴を2つ戻らないように
+    this.hide();
+    if (history.state?.imageModal) history.back();
+  },
+  hide() {
     const { modal, modalImg: img } = ImageDOM;
     if (!modal) return;
 
-    clearTimeout(modalFadeTimer); // close()の連続呼び出しでタイマーが重複しないようにする
+    clearTimeout(modalFadeTimer); // 連続で呼ばれてもタイマーが重複しないようにする
 
     modal.classList.remove('show');
     document.documentElement.classList.remove('is-modal-open');
@@ -445,7 +455,7 @@ export function setupImagePreviewEvents() {
     if (!imgSrc) return;
 
     const imagePath = getBossImagePath(imgSrc);
-    ImagePreviewService.show(imagePath, e.clientX, e.clientY);
+    ImagePreviewService.show(imagePath, el);
   });
 
   document.addEventListener('pointerout', e => {
@@ -492,21 +502,31 @@ export function getResistIconPath(type, strength = 'normal') {
   return `images/icon-enemies/${type.toLowerCase()}${suffix}.webp`;
 }
 
-// 耐性テキスト（例: "FireStrong ColdWeak"）から6タイプ分の耐性グリッド(.resist-grid)のDOMを組み立てる
+// 耐性テキスト（例: "FireStrong ColdWeak"）に含まれる耐性を読み取る。アイコン表示と絞り込みで同じ判定を使う
+export function parseResists(resistText) {
+  return RESIST_TYPES.flatMap(type => {
+    const match = resistText.match(RESIST_REGEXES[type]);
+    if (!match) return [];
+    return [{ type, strength: match[1] ? match[1].toLowerCase() : 'normal', label: match[0] }];
+  });
+}
+
+// 耐性テキストから6タイプ分の耐性グリッド(.resist-grid)のDOMを組み立てる
 export function buildResistGrid(resistText) {
   const grid = createDiv('resist-grid');
+  const found = new Map(parseResists(resistText).map(resist => [resist.type, resist]));
   RESIST_TYPES.forEach(type => {
     const slot = createDiv('resist-slot');
-    const match = resistText.match(RESIST_REGEXES[type]);
+    const resist = found.get(type);
 
-    if (match) {
-      const strength = match[1] ? match[1].toLowerCase() : 'normal';
+    if (resist) {
+      const { strength, label } = resist;
       slot.classList.add(`is-${strength}`);
 
       const img = document.createElement('img');
       img.src = getResistIconPath(type, strength);
       img.className = 'resist-icon';
-      img.title = match[0];
+      img.title = label;
       img.loading = 'lazy'; // 折りたたみ中の行も含め全行分生成されるため、初期表示コストを抑える
       img.onerror = () => { img.style.display = 'none'; };
 
@@ -531,7 +551,8 @@ export function fetchWithTimeout(url, timeoutMs = FETCH_TIMEOUT_MS) {
   const timer = setTimeout(() => controller.abort(), timeoutMs);
   // fetch自体の失敗（通信エラー）のTypeErrorにだけ印を付ける。describeLoadError()が、
   // 通信エラーと、データ形式不正などで起きる別のTypeErrorを区別するために使う
-  return fetch(url, { signal: controller.signal })
+  // cache: 'no-cache' … 更新したJSONがすぐ反映されるように、毎回サーバーに確認する（変更がなければキャッシュを使う）
+  return fetch(url, { signal: controller.signal, cache: 'no-cache' })
     .catch(e => {
       if (e instanceof TypeError) e.isNetworkError = true;
       throw e;

@@ -35,7 +35,7 @@
     "ボス英語": "The Devourer",
     "耐性アイコン": "Armour",
     "攻撃属性（物理以外）": "物理6、混沌4",
-    "メモ": "腐食領域",
+    "メモ": "",
     "bossimage": "the-devourer"
   },
   {
@@ -74,7 +74,7 @@
     "ボス英語": "The Rotten Druid",
     "耐性アイコン": "",
     "攻撃属性（物理以外）": "混沌",
-    "メモ": "",
+    "メモ": "デバフ立ち込める胞子",
     "bossimage": "the-rotten-druid"
   },
   {
@@ -87,7 +87,7 @@
     "ボス英語": "Lachlann of Endless Lament",
     "耐性アイコン": "ArmourStrong",
     "攻撃属性（物理以外）": "冷気",
-    "メモ": "一度しか倒せないボス",
+    "メモ": "",
     "bossimage": "lachlann-of-endless-lament"
   },
   {
@@ -139,7 +139,7 @@
     "ボス英語": "The King in the Mists\nThe King in the Mists",
     "耐性アイコン": "Armour,Evasion,Chaos\nArmourStrong,Chaos",
     "攻撃属性（物理以外）": "混沌",
-    "メモ": "デバフ：押し寄せる影",
+    "メモ": "デバフ：押し寄せる影\n-",
     "bossimage": "the-king-in-the-mists-humanoid\nthe-king-in-the-mists-demon"
   },
   {
@@ -267,8 +267,8 @@
     "エリア英語": "The Bone Pits",
     "ボス日本語": "古代の戦象、エクバブ\n死の王、イクタブ",
     "ボス英語": "Ekbab, Ancient Steed\nIktab, the Deathlord",
-    "耐性アイコン": "Lightning",
-    "攻撃属性（物理以外）": "火,冷気,雷",
+    "耐性アイコン": "\nLightning",
+    "攻撃属性（物理以外）": "\n火,冷気,雷",
     "メモ": "攻略順でレベル変化エリア",
     "bossimage": "ekbab-ancient-steed\niktab-the-deathlord"
   },
@@ -504,7 +504,7 @@
     "耐性アイコン": "",
     "攻撃属性（物理以外）": "出血",
     "メモ": "攻略順でレベル変化エリア",
-    "bossimage": ""
+    "bossimage": "omniphobia-fear-manifest"
   },
   {
     "id": "boss_a4_005",
@@ -551,7 +551,7 @@
     "モンスターレベル": 47,
     "エリア日本語": "監禁独房",
     "エリア英語": "Solitary Confinement",
-    "ボス日本語": "プリズナー",
+    "ボス日本語": "囚人",
     "ボス英語": "The Prisoner",
     "耐性アイコン": "ArmourStrong,Cold",
     "攻撃属性（物理以外）": "冷気",
@@ -606,7 +606,7 @@
     "ボス日本語": "族長、タヴァカイ\n堕ちたタヴァカイ\n蝕まれたタヴァカイ",
     "ボス英語": "Tavakai, the Chieftain\nTavakai, the Fallen\nTavakai, the Consumed",
     "耐性アイコン": "ArmourStrong,Fire\nArmourStrong\nArmourStrong",
-    "攻撃属性（物理以外）": "火,雷\n火,冷気,雷",
+    "攻撃属性（物理以外）": "\n火,雷\n火,冷気,雷",
     "メモ": "",
     "bossimage": "tavakai-the-chieftain\ntavakai-the-fallen\ntavakai-the-consumed"
   },
@@ -702,19 +702,6 @@
     "bossimage": "heart-of-the-blight\nblighted-revulsion"
   },
   {
-    "id": "boss_a5_008",
-    "アクト": 5,
-    "モンスターレベル": 59,
-    "エリア日本語": "快楽の巣窟",
-    "エリア英語": "Den of Pleasure",
-    "ボス日本語": "芸人、アルマンド",
-    "ボス英語": "Armando, the Showman",
-    "耐性アイコン": "Fire",
-    "攻撃属性（物理以外）": "火",
-    "メモ": "",
-    "bossimage": "armando-the-showman"
-  },
-  {
     "id": "boss_a5_009",
     "アクト": 5,
     "モンスターレベル": 58,
@@ -726,6 +713,19 @@
     "攻撃属性（物理以外）": "出血",
     "メモ": "周りに飛ばす赤い針危険",
     "bossimage": "siro-the-tortured-beast"
+  },
+  {
+    "id": "boss_a5_008",
+    "アクト": 5,
+    "モンスターレベル": 59,
+    "エリア日本語": "快楽の巣窟",
+    "エリア英語": "Den of Pleasure",
+    "ボス日本語": "芸人、アルマンド",
+    "ボス英語": "Armando, the Showman",
+    "耐性アイコン": "Fire",
+    "攻撃属性（物理以外）": "火",
+    "メモ": "",
+    "bossimage": "armando-the-showman"
   },
   {
     "id": "boss_a5_010",
@@ -860,20 +860,20 @@
   {
     "id": "boss_sekhemas_002",
     "アクト": "",
-    "モンスターレベル": "",
+    "モンスターレベル": 46,
     "エリア日本語": "セケマの試練",
     "エリア英語": "Trial of the Sekhemas",
     "ボス日本語": "燃えさかる川のハディ\n凍った泉のラフィク",
     "ボス英語": "Hadi of the Flaming River\nRafiq of the Frozen Spring",
     "耐性アイコン": "ArmourStrong,FireStrong,Coldweak\nArmourStrong,FireWeak,ColdStrong",
-    "攻撃属性（物理以外）": "火\n氷",
-    "メモ": "二体の石像、拳と棍棒",
-    "bossimage": "hadi-of-the-flaming-river\nrafiq-of-the-frozen-spring"
+    "攻撃属性（物理以外）": "火\n冷気",
+    "メモ": "二体の像、火と冷気、拳と棍棒",
+    "bossimage": "stenor-the-dusk-bringer\ntrivian-the-dawn-caller"
   },
   {
     "id": "boss_sekhemas_003",
     "アクト": "",
-    "モンスターレベル": 63,
+    "モンスターレベル": 62,
     "エリア日本語": "セケマの試練",
     "エリア英語": "Trial of the Sekhemas",
     "ボス日本語": "砂漠の母、アシャー",
@@ -921,5 +921,135 @@
     "攻撃属性（物理以外）": "雷",
     "メモ": "",
     "bossimage": "bahlak-the-sky-seer"
+  },
+  {
+    "id": "c01_001",
+    "アクト": "コンカラーズ",
+    "モンスターレベル": 8,
+    "エリア日本語": "深紅の墓地",
+    "エリア英語": "Crimson Cemetery",
+    "ボス日本語": "黄昏をもたらす者、ステノル\n暁を呼ぶ者、トリヴィアン",
+    "ボス英語": "Stenor, the Dusk Bringer\nTrivian, the Dawn Caller",
+    "耐性アイコン": "",
+    "攻撃属性（物理以外）": "冷気\n炎",
+    "メモ": "二体の像、火と冷気、拳と棍棒",
+    "bossimage": "stenor-the-dusk-bringer\ntrivian-the-dawn-caller"
+  },
+  {
+    "id": "c01_002",
+    "アクト": "コンカラーズ",
+    "モンスターレベル": 15,
+    "エリア日本語": "オガムの牢獄",
+    "エリア英語": "Ogham Prison",
+    "ボス日本語": "邪悪な看守、モリカー",
+    "ボス英語": "Moricar, the Fell Warden",
+    "耐性アイコン": "",
+    "攻撃属性（物理以外）": "冷気",
+    "メモ": "冷気、地面から針、鐘衝撃波",
+    "bossimage": "oswin-the-dread-warden"
+  },
+  {
+    "id": "c01_003",
+    "アクト": "コンカラーズ",
+    "モンスターレベル": 23,
+    "エリア日本語": "要塞化された門",
+    "エリア英語": "Fortified Gate",
+    "ボス日本語": "邪悪な炎、ヴォルナス",
+    "ボス英語": "Vornas, the Fell Flame",
+    "耐性アイコン": "",
+    "攻撃属性（物理以外）": "",
+    "メモ": "門から出現、炎を纏った獣",
+    "bossimage": "vornas-the-fell-flame"
+  },
+  {
+    "id": "c01_004",
+    "アクト": "コンカラーズ",
+    "モンスターレベル": 24,
+    "エリア日本語": "サーペント族の砦",
+    "エリア英語": "Serpent Clan Stronghold",
+    "ボス日本語": "コブラの王、エルザラ",
+    "ボス英語": "Elzarah, the Cobra Lord",
+    "耐性アイコン": "",
+    "攻撃属性（物理以外）": "",
+    "メモ": "砂嵐、地面から手",
+    "bossimage": "elzarah-the-cobra-lord"
+  },
+  {
+    "id": "c01_005",
+    "アクト": "コンカラーズ",
+    "モンスターレベル": 32,
+    "エリア日本語": "干上がった貯水池",
+    "エリア英語": "Arid Reservoir",
+    "ボス日本語": "ファリドゥンの王子、アズマディ",
+    "ボス英語": "Azmadi, the Faridun Prince",
+    "耐性アイコン": "",
+    "攻撃属性（物理以外）": "",
+    "メモ": "王子",
+    "bossimage": "azmadi-the-faridun-prince"
+  },
+  {
+    "id": "c01_006",
+    "アクト": "コンカラーズ",
+    "モンスターレベル": 38,
+    "エリア日本語": "アザクの村",
+    "エリア英語": "Azak Village",
+    "ボス日本語": "血を啜る者、イクスリツィ\n肉を引き裂く者、ジカツィ",
+    "ボス英語": "Ixlitzi, the Blood Drinker\nJikatzi, the Flesh Tearer",
+    "耐性アイコン": "EvasionStrong,Cold\nEvasion,Cold",
+    "攻撃属性（物理以外）": "",
+    "メモ": "シーズン要素ボス\n出血司祭二人組",
+    "bossimage": "ixlitzi-the-blood-drinker\njikatzi-the-flesh-tearer"
+  },
+  {
+    "id": "c01_007",
+    "アクト": "コンカラーズ",
+    "モンスターレベル": 40,
+    "エリア日本語": "不穏な儀式場",
+    "エリア英語": "Menacing Ritual Site",
+    "ボス日本語": "凍てつく鉤爪、ラッカー",
+    "ボス英語": "Rakkar, the Frozen Talon",
+    "耐性アイコン": "",
+    "攻撃属性（物理以外）": "",
+    "メモ": "冷気鳥、雪玉転がし、自分で凍結のあと、地面からトゲトゲ",
+    "bossimage": "rakkar-the-frozen-talon"
+  },
+  {
+    "id": "c01_008",
+    "アクト": "コンカラーズ",
+    "モンスターレベル": 44,
+    "エリア日本語": "不吉な村",
+    "エリア英語": "Foreboding Village",
+    "ボス日本語": "放浪の槍、リサラ",
+    "ボス英語": "Lythara, the Wayward Spear",
+    "耐性アイコン": "",
+    "攻撃属性（物理以外）": "",
+    "メモ": "ヴァイパーの亜種",
+    "bossimage": "lythara-the-wayward-spear"
+  },
+  {
+    "id": "c01_009",
+    "アクト": "コンカラーズ",
+    "モンスターレベル": 47,
+    "エリア日本語": "キンの部族の獣舎",
+    "エリア英語": "Kinfolk Bestiary",
+    "ボス日本語": "砂漠の狩人、ギルガキレ",
+    "ボス英語": "Gilgakire, the Sand Stalker",
+    "耐性アイコン": "ArmourStrong,Fire,ColdWeak,Lightning",
+    "攻撃属性（物理以外）": "",
+    "メモ": "サソリ",
+    "bossimage": "gilgakire-the-sand-stalker"
+  },
+  {
+    "id": "c01_010",
+    "アクト": "コンカラーズ",
+    "モンスターレベル": 47,
+    "エリア日本語": "ロストメンの儀式場",
+    "エリア英語": "Lost Men Ritual Site",
+    "ボス日本語": "骨の術師、テク・ボル・ググ",
+    "ボス英語": "Tek Bor Gug, the Bonemancer",
+    "耐性アイコン": "",
+    "攻撃属性（物理以外）": "",
+    "メモ": "",
+    "bossimage": "tek-bor-gug-the-bonemancer"
   }
 ]

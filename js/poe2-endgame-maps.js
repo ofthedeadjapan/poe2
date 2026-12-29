@@ -6,15 +6,16 @@ import {
   setupClickEvents,
   renderMultiLineCell,
   buildResistGrid,
+  parseResists,
   getResistIconPath,
   createFormatController,
   escapeHTML,
+  formatMultilineHTML,
   splitLines,
   loadVersionedState,
   renderErrorBox,
   createLanguageContainer,
-  createDebouncedSaver,
-  setupPersistenceEvents,
+  setupStorageSync,
   setupImagePreviewEvents,
   fetchWithTimeout,
   describeLoadError,
@@ -115,7 +116,7 @@ const markCol = () => ({
 const bilingualKeys = base => [`${base}日`, `${base}英`];
 
 const COLUMN_DEFINITIONS = [
-  interleavedCol('マップ', bilingualKeys('マップ')),
+  { ...interleavedCol('マップ', bilingualKeys('マップ')), sticky: true }, // 横スクロールする幅では左に固定
   interleavedMultilineCol('ボス', [...bilingualKeys('ボス'), 'bossimage']),
   resistCol(),
   actAreaCol(),
@@ -140,8 +141,8 @@ const MIN_COLUMN_WIDTHS = {
 };
 
 const createSorter = (key, collator, isDesc = false) => (a, b) => {
-  const valA = a.data[key] || '';
-  const valB = b.data[key] || '';
+  const valA = String(a.data[key] || '').trim();
+  const valB = String(b.data[key] || '').trim();
   const cmp = isDesc ? collator.compare(valB, valA) : collator.compare(valA, valB);
   return cmp || (a.cache.defaultOrder - b.cache.defaultOrder);
 };
@@ -173,12 +174,25 @@ function createCell(className = '') {
   return td;
 }
 
+// 「1章 古い集落」「Act 1 Old Village」の形にする。表示と検索で同じ文字列を使う
+function formatActArea(data) {
+  const act = String(data[FIELDS.ACT] || '').trim();
+  const actNum = act.replace(/[０-９]/g, s => String.fromCharCode(s.charCodeAt(0) - 0xFEE0));
+  const areaJa = String(data[FIELDS.AREA_JA] || '').trim();
+  const areaEn = String(data[FIELDS.AREA_EN] || '').trim();
+
+  return {
+    ja: [act && `${act}章`, areaJa].filter(Boolean).join(' '),
+    en: [actNum && `Act ${actNum}`, areaEn].filter(Boolean).join(' ')
+  };
+}
+
 // ==========================================
 // 3. ストレージ・状態管理 (Storage & State)
 // ==========================================
 
 const AppState = {
-  data: { items: [], itemMap: new Map() },
+  data: { items: [], itemMap: new Map(), loaded: false },
   filters: { text: '', resists: new Set(), marks: new Set() },
   stats: { visibleCount: 0, hasVisibleColumn: true },
   user: null
@@ -188,6 +202,7 @@ const DataStore = {
   setItems(items) {
     AppState.data.items = items;
     AppState.data.itemMap = new Map(items.map(item => [item.id, item]));
+    AppState.data.loaded = true;
   },
   getById(id) {
     return AppState.data.itemMap.get(id);
@@ -195,7 +210,7 @@ const DataStore = {
 };
 
 const ViewStore = {
-  rows: new Map(),
+  groups: new Map(), // マップID → そのマップの tbody
   columns: new Map(),
   headers: new Map(),
   columnMenuItems: new Map(),
@@ -219,14 +234,16 @@ const UserStateService = {
     const saved = loadVersionedState(STORAGE_KEYS.USER_STATE, STORAGE_VERSION, () => ({
       marks: {},
       columns: this.createDefaultColumns(),
-      format: 'ja-en'
+      format: 'ja-en',
+      sort: 'default'
     }));
 
     return {
       version: STORAGE_VERSION,
       marks: this.validateMarks(saved.marks),
       columns: this.normalizeColumns(saved.columns),
-      format: typeof saved.format === 'string' ? saved.format : 'ja-en'
+      format: typeof saved.format === 'string' ? saved.format : 'ja-en',
+      sort: Object.hasOwn(SORTERS, saved.sort) ? saved.sort : 'default'
     };
   },
   validateMarks(rawMarks = {}) {
@@ -245,18 +262,21 @@ const UserStateService = {
   }
 }
 
-const PersistenceService = createDebouncedSaver(() => UserStateService.save());
-
 // ==========================================
 // 4. サービス・ロジック (Services & Processors)
 // ==========================================
 
 const ItemFactory = {
   createSearchIndex(item, searchIndexKeys) {
-    return searchIndexKeys.map(k => normalizeText(item[k])).filter(Boolean).join('\t');
+    const { ja, en } = formatActArea(item); // 画面に出る「1章」「Act 1」でも検索できるようにする
+    return [...searchIndexKeys.map(k => item[k]), ja, en].map(v => normalizeText(v)).filter(Boolean).join('\t');
   },
+  // 絞り込みのキー（data-resist）は 'Fire' / 'FireWeak' / 'FireStrong' の形。アイコン表示と同じ判定で作る
   createResistIndex(item) {
-    return new Set(String(item[FIELDS.RESIST] || '-').replace(/\r\n/g, '\n').split(/[\n,]+/).map(r => r.trim()).filter(r => r && r !== '-'));
+    const suffixes = { normal: '', weak: 'Weak', strong: 'Strong' };
+    return new Set(splitLines(item[FIELDS.RESIST]).flatMap(line =>
+      parseResists(line).map(({ type, strength }) => type + suffixes[strength])
+    ));
   },
   createEnhancedItem(item, idx, searchIndexKeys) {
     return {
@@ -386,7 +406,7 @@ const DOM = {
       searchInput: 'searchInput', searchCounter: 'search-counter',
       resistGrid: 'resist-grid', markGrid: 'mark-grid', btnClearMarks: 'btn-clear-marks',
       btnSortText: 'btn-sort-text', btnColumnText: 'btn-column-text',
-      btnFormatText: 'btn-format-text', tbody: 'endgame-maps-table-body',
+      btnFormatText: 'btn-format-text', table: 'endgame-maps-table', messageBody: 'endgame-maps-table-message',
       loadingRow: 'loading-row', loadingCell: 'loading-cell',
       noResultRow: 'no-result-row', noResultCell: 'no-result-cell',
       msgEmptyData: 'msg-empty-data', msgNoColumn: 'msg-no-column', msgNoMatch: 'msg-no-match',
@@ -438,6 +458,7 @@ function buildTableHeader() {
   COLUMN_DEFINITIONS.forEach(def => {
     const th = document.createElement('th');
     th.className = `col-${def.className}`;
+    if (def.sticky) th.classList.add('is-sticky-col');
     th.textContent = def.label;
     headerRow.append(th);
     ViewStore.headers.set(def.id, th);
@@ -524,7 +545,7 @@ const CELL_RENDERERS = {
   text: {
     getLineCount(item, def) { return 1; },
     render(td, item, def) {
-      td.textContent = item.data[def.id] || '';
+      td.innerHTML = formatMultilineHTML(item.data[def.id], '');
     }
   },
   textMultiline: {
@@ -546,6 +567,7 @@ const CELL_RENDERERS = {
     }
   },
   interleavedMultiline: {
+    perLine: true, // ボス1体ごとに行を分ける
     getLineCount(item, def) {
       let max = 1;
       def.keys.forEach(k => {
@@ -553,21 +575,21 @@ const CELL_RENDERERS = {
       });
       return max;
     },
-    render(td, item, def, maxLines) {
+    render(td, item, def, { line, rowCount }) {
       const jaLines = splitLines(item.data[def.keys[0]]);
       const enLines = splitLines(item.data[def.keys[1]]);
       const imgLines = def.keys[2] ? splitLines(item.data[def.keys[2]]) : [];
 
       const isAllEmpty = jaLines.every(l => !l) && enLines.every(l => !l);
-      if (isAllEmpty && maxLines === 1) {
+      if (isAllEmpty && rowCount === 1) {
         td.textContent = '-';
         return;
       }
 
-      renderMultiLineCell(td, maxLines, (itemWrapper, i) => {
-        const jaText = jaLines[i] || '';
-        const enText = enLines[i] || '';
-        const imgSrc = imgLines[i] || '';
+      renderMultiLineCell(td, 1, itemWrapper => {
+        const jaText = jaLines[line] || '';
+        const enText = enLines[line] || '';
+        const imgSrc = imgLines[line] || '';
 
         if (!jaText && !enText) {
           itemWrapper.innerHTML = '<span class="text-muted">-</span>';
@@ -578,18 +600,19 @@ const CELL_RENDERERS = {
     }
   },
   resistIcon: {
+    perLine: true,
     getLineCount(item, def) {
       return splitLines(item.data[FIELDS.RESIST]).length || 1;
     },
-    render(td, item, def, maxLines) {
+    render(td, item, def, { line, rowCount }) {
       const resistLines = splitLines(item.data[FIELDS.RESIST]);
-      if (resistLines.length === 0 && maxLines === 1) {
+      if (resistLines.length === 0 && rowCount === 1) {
         td.textContent = '-';
         return;
       }
 
-      renderMultiLineCell(td, maxLines, (itemWrapper, i) => {
-        const resistText = resistLines[i] || '';
+      renderMultiLineCell(td, 1, itemWrapper => {
+        const resistText = resistLines[line] || '';
         if (!resistText) {
           itemWrapper.innerHTML = '<span class="text-muted">-</span>';
           return;
@@ -603,21 +626,13 @@ const CELL_RENDERERS = {
       return 1;
     },
     render(td, item, def) {
-      const actRaw = String(item.data[FIELDS.ACT] || '');
-      const actNum = actRaw.replace(/[０-９]/g, s => String.fromCharCode(s.charCodeAt(0) - 0xFEE0));
-
-      const areaJa = item.data[FIELDS.AREA_JA] || '';
-      const areaEn = item.data[FIELDS.AREA_EN] || '';
-
-      const combinedJa = [actRaw ? `${actRaw}章` : '', areaJa].filter(Boolean).join(' ');
-      const combinedEn = [actNum ? `Act ${actNum}` : '', areaEn].filter(Boolean).join(' ');
-
-      if (!combinedJa && !combinedEn) {
+      const { ja, en } = formatActArea(item.data);
+      if (!ja && !en) {
         td.textContent = '-';
         return;
       }
 
-      td.append(createLanguageContainer(combinedJa, combinedEn));
+      td.append(createLanguageContainer(ja, en));
     }
   },
   mark: {
@@ -642,17 +657,13 @@ const CELL_RENDERERS = {
 
 // --- TableRenderer (テーブル全体のレンダリング制御) ---
 
-function updateTableStripes(tbody) {
+// 表示中のマップごとに縞模様を付ける（groups は画面の並び順）
+function updateTableStripes(groups) {
   let visibleIndex = 0;
 
-  for (const tr of tbody.rows) {
-    if (tr.classList.contains("is-hidden")) {
-      tr.classList.remove("row-even");
-      continue;
-    }
-
-    tr.classList.toggle("row-even", visibleIndex % 2 === 1);
-    visibleIndex++;
+  for (const group of groups) {
+    const isEven = !group.classList.contains('is-hidden') && visibleIndex++ % 2 === 1;
+    for (const tr of group.rows) tr.classList.toggle('row-even', isEven);
   }
 }
 
@@ -665,7 +676,7 @@ const TableRenderer = {
   buildColGroup() {
     if (!this.colgroup) {
       this.colgroup = document.createElement('colgroup');
-      this.table = DOM.tbody.closest('table');
+      this.table = DOM.table;
       if (this.table) this.table.prepend(this.colgroup);
     } else {
       this.colgroup.innerHTML = '';
@@ -685,8 +696,8 @@ const TableRenderer = {
     this.cols.forEach(col => { col.style.width = ''; });
     // 絞り込みで非表示の行（display: none）は列幅の計算に入らないため、絞り込み中に測ると
     // その時の表示内容だけで幅が決まってしまう。実測の間だけ全行を表示扱いにする
-    // （CSS: #endgame-maps-table-body.measure-all tr.is-hidden）
-    DOM.tbody.classList.add('measure-all');
+    // （CSS: #endgame-maps-table.measure-all tbody.map-group.is-hidden）
+    this.table?.classList.add('measure-all');
     try {
       COLUMN_DEFINITIONS.forEach(def => {
         const th = ViewStore.headers.get(def.id);
@@ -696,7 +707,7 @@ const TableRenderer = {
         }
       });
     } finally {
-      DOM.tbody.classList.remove('measure-all');
+      this.table?.classList.remove('measure-all');
     }
   },
 
@@ -783,34 +794,43 @@ const TableRenderer = {
     this.applyColumnWidths();
   },
 
+  // 1マップ = 1つの tbody。ボスが複数いるマップは1体ごとに行を分け、
+  // perLine の列（ボス・耐性など）は行ごとに、それ以外の列は rowSpan で1つにまとめる
   buildTable() {
-    ViewStore.rows.clear();
+    ViewStore.groups.clear();
     ViewStore.columns.clear();
     COLUMN_DEFINITIONS.forEach(def => { ViewStore.columns.set(def.id, []); });
 
     const fragment = document.createDocumentFragment();
 
     AppState.data.items.forEach(item => {
-      const tr = document.createElement('tr');
-      ViewStore.rows.set(item.id, tr);
+      const group = document.createElement('tbody');
+      group.className = 'map-group js-striped';
+      ViewStore.groups.set(item.id, group);
 
-      let maxRowLines = 1;
-      COLUMN_DEFINITIONS.forEach(def => {
-        const renderer = CELL_RENDERERS[def.type];
-        maxRowLines = Math.max(maxRowLines, renderer.getLineCount(item, def));
-      });
+      const rowCount = Math.max(...COLUMN_DEFINITIONS.map(
+        def => CELL_RENDERERS[def.type].getLineCount(item, def)
+      ));
 
-      COLUMN_DEFINITIONS.forEach(def => {
-        const td = createCell(`col-${def.className}`);
-        const renderer = CELL_RENDERERS[def.type];
-        renderer.render(td, item, def, maxRowLines);
-        ViewStore.columns.get(def.id).push(td);
-        tr.append(td);
-      });
-      fragment.append(tr);
+      for (let line = 0; line < rowCount; line++) {
+        const tr = document.createElement('tr');
+        COLUMN_DEFINITIONS.forEach(def => {
+          const renderer = CELL_RENDERERS[def.type];
+          if (line > 0 && !renderer.perLine) return;
+
+          const td = createCell(`col-${def.className}`);
+          if (def.sticky) td.classList.add('is-sticky-col');
+          if (!renderer.perLine) td.rowSpan = rowCount;
+          renderer.render(td, item, def, { line, rowCount });
+          ViewStore.columns.get(def.id).push(td);
+          tr.append(td);
+        });
+        group.append(tr);
+      }
+      fragment.append(group);
     });
 
-    DOM.tbody.replaceChildren(fragment);
+    DOM.messageBody.before(fragment);
   },
 
   updateTableState() {
@@ -818,24 +838,21 @@ const TableRenderer = {
       const isVisible = item.view.visible;
 
       if (item.view.lastVisible !== isVisible) {
-        const tr = ViewStore.rows.get(item.id);
-        if (tr) {
-          tr.classList.toggle('is-hidden', !isVisible);
-        }
+        ViewStore.groups.get(item.id)?.classList.toggle('is-hidden', !isVisible);
         item.view.lastVisible = isVisible;
       }
     });
 
-    updateTableStripes(DOM.tbody);
+    updateTableStripes(AppState.data.items.map(item => ViewStore.groups.get(item.id)));
   },
 
   reorderRows() {
     const fragment = document.createDocumentFragment();
     AppState.data.items.forEach(item => {
-      const tr = ViewStore.rows.get(item.id);
-      if (tr) fragment.append(tr);
+      const group = ViewStore.groups.get(item.id);
+      if (group) fragment.append(group);
     });
-    DOM.tbody.replaceChildren(fragment);
+    DOM.messageBody.before(fragment);
   },
 
   updateRowMarkUI(btnElement, isActive) {
@@ -884,6 +901,8 @@ const FilterUIRenderer = {
 
 const FooterRenderer = {
   updateFooter() {
+    // 読み込み中・読み込み失敗の時は、件数や「データが空です」を出さない
+    if (!AppState.data.loaded) return;
     DOM.searchCounter.textContent = `検索結果: ${AppState.stats.visibleCount}件 / 全${AppState.data.items.length}件`;
     if (!DOM.noResultRow) return;
 
@@ -914,7 +933,7 @@ const FooterRenderer = {
 // ==========================================
 
 // FormatController: common.js のファクトリで生成（campaign.js/endgame-maps.js共通ロジック）
-const FormatController = createFormatController(AppState, PersistenceService, DOM);
+const FormatController = createFormatController(AppState, () => UserStateService.save(), DOM);
 
 const MarkController = {
   toggleRowMark(itemId, markType, btnElement) {
@@ -925,7 +944,7 @@ const MarkController = {
     marks.has(markType) ? marks.delete(markType) : marks.add(markType);
     AppState.user.marks[itemId] = [...marks];
     if (marks.size === 0) delete AppState.user.marks[itemId];
-    PersistenceService.scheduleSave();
+    UserStateService.save();
 
     if (btnElement) TableRenderer.updateRowMarkUI(btnElement, marks.has(markType));
     if (AppState.filters.marks.has(markType)) RenderCoordinator.refreshAll();
@@ -941,7 +960,7 @@ const MarkController = {
 
     AppState.user.marks = {};
     AppState.data.items.forEach(item => item.user.marks.clear());
-    PersistenceService.scheduleSave();
+    UserStateService.save();
 
     document.querySelectorAll('.mark-btn-table.active').forEach(btn => TableRenderer.updateRowMarkUI(btn, false));
     this.updateClearButton();
@@ -961,31 +980,41 @@ const MarkController = {
 const ColumnController = {
   toggleVisibility(columnId) {
     AppState.user.columns[columnId] = !AppState.user.columns[columnId];
-    PersistenceService.scheduleSave();
+    UserStateService.save();
     RenderCoordinator.refreshColumns();
   },
   setAllVisibility(visible) {
     Object.keys(AppState.user.columns).forEach(k => AppState.user.columns[k] = visible);
-    PersistenceService.scheduleSave();
+    UserStateService.save();
     RenderCoordinator.refreshColumns();
   }
 };
 
 const SortController = {
-  apply(mode, textName) {
+  // ボタンの文言とメニューの選択中表示を、保存してある並び順に合わせる
+  updateUI() {
+    const mode = AppState.user.sort;
     ViewStore.sortItems.forEach((item, key) => {
-      const isMatch = key === mode;
-      item.classList.toggle('is-active', isMatch);
+      item.classList.toggle('is-active', key === mode);
     });
-    if (textName) DOM.btnSortText.innerText = textName;
-    if (SORTERS[mode]) AppState.data.items.sort(SORTERS[mode]);
+    const active = ViewStore.sortItems.get(mode);
+    if (active) DOM.btnSortText.innerText = active.dataset.sortName;
+  },
+  sortData() {
+    AppState.data.items.sort(SORTERS[AppState.user.sort]);
+  },
+  apply(mode) {
+    AppState.user.sort = mode;
+    UserStateService.save();
+    this.updateUI();
+    this.sortData();
     RenderCoordinator.refreshSort();
   }
 };
 
 const SearchController = {
   _toggleFilterSet(setObj, value) { setObj.has(value) ? setObj.delete(value) : setObj.add(value); },
-  updateText(rawText) { AppState.filters.text = rawText; RenderCoordinator.refreshAll(); },
+  updateText(rawText) { AppState.filters.text = rawText.trim(); RenderCoordinator.refreshAll(); },
   clearText(skipFilter = false) {
     DOM.searchInput.value = '';
     AppState.filters.text = '';
@@ -1003,11 +1032,11 @@ const SearchController = {
 
 const AppController = {
   resetView() {
-    SortController.apply('default', '初期');
+    SortController.apply('default');
     FormatController.setFormat('ja-en');
     const defaults = UserStateService.createDefaultColumns();
     Object.keys(AppState.user.columns).forEach(k => AppState.user.columns[k] = defaults[k]);
-    PersistenceService.scheduleSave();
+    UserStateService.save();
     RenderCoordinator.refreshColumns();
     SearchController.clearAllFilters();
   }
@@ -1022,7 +1051,7 @@ const CLICK_ACTIONS = {
   resetView: () => AppController.resetView(),
   clearAllFilters: () => SearchController.clearAllFilters(),
   clearSearchText: () => SearchController.clearText(),
-  sort: el => SortController.apply(el.dataset.sort, el.dataset.sortName),
+  sort: el => SortController.apply(el.dataset.sort),
   toggleColumn: el => ColumnController.toggleVisibility(el.dataset.column),
   setAllColumns: el => ColumnController.setAllVisibility(el.dataset.visible === 'true'),
   toggleResist: el => SearchController.toggleResist(el.dataset.resist),
@@ -1066,12 +1095,26 @@ function setupResizeEvents() {
   });
 }
 
+// 別のタブで付け外ししたマークを取り込む。並べ替え・表示列などの見た目はタブごとのまま
+function syncFromStorage() {
+  AppState.user.marks = UserStateService.load().marks;
+  if (!AppState.data.loaded) return; // 読み込み後に作る行には、上の marks が使われる
+
+  AppState.data.items.forEach(item => { item.user.marks = new Set(AppState.user.marks[item.id] || []); });
+  document.querySelectorAll('.mark-btn-table').forEach(btn => {
+    const isActive = Boolean(DataStore.getById(btn.dataset.mapKey)?.user.marks.has(btn.dataset.markType));
+    TableRenderer.updateRowMarkUI(btn, isActive);
+  });
+  MarkController.updateClearButton();
+  if (AppState.filters.marks.size > 0) RenderCoordinator.refreshAll();
+}
+
 function setupEventListeners() {
   setupSearchEvents();
   setupKeyboardEvents();
   setupClickEvents(CLICK_ACTIONS);
   setupImagePreviewEvents();
-  setupPersistenceEvents(PersistenceService);
+  setupStorageSync(STORAGE_KEYS.USER_STATE, syncFromStorage);
   setupResizeEvents();
 }
 
@@ -1098,6 +1141,7 @@ const App = {
       AppState.user = UserStateService.load();
       FormatController.updateUI();
       setupDynamicUI();
+      SortController.updateUI(); // メニュー項目の登録（setupDynamicUI）より後に呼ぶ
       setupEventListeners();
       // 検索欄はデータの読み込みに成功してから有効にする
       // （読み込み中に入力すると「データが空です。」が一瞬表示されてしまうため）
@@ -1144,6 +1188,7 @@ const App = {
     });
     DOM.loadingRow?.classList.add('is-hidden');
     DataStore.setItems(ItemFactory.buildItems(data));
+    SortController.sortData(); // 保存してある並び順で表を作る
     TableRenderer.buildColGroup();
     TableRenderer.buildTable();
     TableRenderer.measureNaturalWidths();

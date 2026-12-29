@@ -556,7 +556,7 @@
     "元ボスエリア英": "Mausoleum of the Praetor",
     "元ボス名日": "永遠なる法務官、ドレイヴン",
     "元ボス名英": "Draven, the Eternal Praetor",
-    "元ボス特徴": "墓場での夫ボス",
+    "元ボス特徴": "墓地、法務官、夫",
     "メモ": "",
     "bossimage": "draven-the-eternal-praetor"
   },
@@ -913,7 +913,7 @@
     "元ボスエリア英": "Tomb of the Consort",
     "元ボス名日": "法務官の妻、アシニア",
     "元ボス名英": "Asinia, the Praetor's Consort",
-    "元ボス特徴": "墓所の婦人ボス",
+    "元ボス特徴": "墓所、法務官の妻",
     "メモ": "",
     "bossimage": "asinia-the-praetors-consort"
   },
@@ -1470,13 +1470,13 @@
     "ボス英": "Ytzara, Blood Oracle\nMaztli, Flesh-Shaper",
     "耐性アイコン": "EvasionStrong,Cold\nEvasion,Cold",
     "元ボスアクト": "",
-    "元ボスエリア日": "",
-    "元ボスエリア英": "",
-    "元ボス名日": "血の巫女、ゼリナ\n血の司祭、ゾリン",
-    "元ボス名英": "Zelina, Blood Priestess\nZolin, Blood Priest",
+    "元ボスエリア日": "アザクの村",
+    "元ボスエリア英": "Azak Village",
+    "元ボス名日": "血を啜る者、イクスリツィ\n肉を引き裂く者、ジカツィ",
+    "元ボス名英": "Ixlitzi, the Blood Drinker\nJikatzi, the Flesh Tearer",
     "元ボス特徴": "",
     "メモ": "リネージュサポート\n・アタルイの血抜き\n・パクアテの契約\n・タカティの怒り",
-    "bossimage": "zelina-blood-priestess\nzolin-blood-priest"
+    "bossimage": "Ixlitzi, the Blood Drinker\nJikatzi, the Flesh Tearer"
   },
   {
     "id": "mapsevenwaters",
@@ -2971,7 +2971,7 @@
     "元ボス名日": "",
     "元ボス名英": "",
     "元ボス特徴": "",
-    "メモ": "",
+    "メモ": "コンカラーズマップ",
     "bossimage": ""
   },
   {
@@ -2988,25 +2988,25 @@
     "元ボス名日": "",
     "元ボス名英": "",
     "元ボス特徴": "",
-    "メモ": "",
+    "メモ": "コンカラーズマップ",
     "bossimage": ""
   },
   {
     "id": "conquerors_noblecemetery_endgame",
     "よみがな": "きぞくのねくろぽりす",
     "マップ日": "貴族のネクロポリス",
-    "マップ英": "Noble Necropolis",
+    "マップ英": "\nNoble Necropolis",
     "ボス日": "汚された誓いのシグベルト\n打ち砕かれた信条のゴッドウィン",
     "ボス英": "Sigbert of the Sullied Oath\nGodwin of the Shattered Creed",
     "耐性アイコン": "ArmourStrong,FireStrong,Coldweak\nArmourStrong,FireWeak,ColdStrong",
-    "元ボスアクト": "",
-    "元ボスエリア日": "セケマの試練",
-    "元ボスエリア英": "Trial of the Sekhemas",
+    "元ボスアクト": "１",
+    "元ボスエリア日": "深紅の墓地",
+    "元ボスエリア英": "Crimson Cemetery",
     "元ボス名日": "黄昏をもたらす者、ステノル\n暁を呼ぶ者、トリヴィアン",
-    "元ボス名英": "Sigbert of the Sullied Oath\nGodwin of the Shattered Creed",
+    "元ボス名英": "Stenor, the Dusk Bringer\nTrivian, the Dawn Caller",
     "元ボス特徴": "２体の石像、火と冷気",
-    "メモ": "",
-    "bossimage": "hadi-of-the-flaming-river\nrafiq-of-the-frozen-spring"
+    "メモ": "コンカラーズマップ",
+    "bossimage": "stenor-the-dusk-bringer\ntrivian-the-dawn-caller"
   },
   {
     "id": "conquerors_prison_endgame",
@@ -3016,13 +3016,13 @@
     "ボス日": "恐怖の看守、オズウィン",
     "ボス英": "Oswin, the Dread Warden",
     "耐性アイコン": "ArmourStrong,Fire,ColdStrong",
-    "元ボスアクト": "",
-    "元ボスエリア日": "",
-    "元ボスエリア英": "",
-    "元ボス名日": "恐怖の看守、オスウィン",
-    "元ボス名英": "Oswin, the Dread Warden",
+    "元ボスアクト": "１",
+    "元ボスエリア日": "オガムの牢獄",
+    "元ボスエリア英": "Ogham Prison",
+    "元ボス名日": "邪悪な看守、モリカー",
+    "元ボス名英": "Moricar, the Fell Warden",
     "元ボス特徴": "冷気、地面から針",
-    "メモ": "",
+    "メモ": "コンカラーズマップ",
     "bossimage": "oswin-the-dread-warden"
   },
   {
@@ -3039,7 +3039,7 @@
     "元ボス名日": "",
     "元ボス名英": "",
     "元ボス特徴": "",
-    "メモ": "",
+    "メモ": "コンカラーズマップ",
     "bossimage": ""
   },
   {
@@ -3056,7 +3056,7 @@
     "元ボス名日": "",
     "元ボス名英": "",
     "元ボス特徴": "",
-    "メモ": "",
+    "メモ": "コンカラーズマップ",
     "bossimage": ""
   },
   {
@@ -3073,7 +3073,7 @@
     "元ボス名日": "",
     "元ボス名英": "",
     "元ボス特徴": "",
-    "メモ": "",
+    "メモ": "コンカラーズマップ",
     "bossimage": ""
   },
   {
@@ -3090,7 +3090,7 @@
     "元ボス名日": "ファリドゥンの王子、アズマディ",
     "元ボス名英": "Azmadi, the Faridun Prince",
     "元ボス特徴": "王子",
-    "メモ": "",
+    "メモ": "コンカラーズマップ",
     "bossimage": "azmadi-the-faridun-prince"
   },
   {
@@ -3107,7 +3107,7 @@
     "元ボス名日": "コブラの王、エルザラ",
     "元ボス名英": "Elzarah, the Cobra Lord",
     "元ボス特徴": "砂嵐、地面から手、竜巻",
-    "メモ": "",
+    "メモ": "コンカラーズマップ",
     "bossimage": "elzarah-the-cobra-lord"
   },
   {
@@ -3124,7 +3124,7 @@
     "元ボス名日": "邪悪な炎、ヴォルナス",
     "元ボス名英": "Vornas, the Fell Flame",
     "元ボス特徴": "門から出現の炎を纏った獣",
-    "メモ": "",
+    "メモ": "コンカラーズマップ",
     "bossimage": "vornas-the-fell-flame"
   },
   {
@@ -3136,13 +3136,13 @@
     "ボス英": "Amatili, the Blood Boiler\nApokito, the Skin Flayer",
     "耐性アイコン": "EvasionStrong,Cold\nEvaskon,Cold",
     "元ボスアクト": "",
-    "元ボスエリア日": "",
-    "元ボスエリア英": "",
-    "元ボス名日": "血の巫女、ゼリナ\n血の司祭、ゾリン",
-    "元ボス名英": "Zelina, Blood Priestess\nZolin, Blood Priest",
+    "元ボスエリア日": "アザクの村",
+    "元ボスエリア英": "Azak Village",
+    "元ボス名日": "血を啜る者、イクスリツィ\n肉を引き裂く者、ジカツィ",
+    "元ボス名英": "Ixlitzi, the Blood Drinker\nJikatzi, the Flesh Tearer",
     "元ボス特徴": "",
-    "メモ": "",
-    "bossimage": "zelina-blood-priestess\nzolin-blood-priest"
+    "メモ": "コンカラーズマップ",
+    "bossimage": "Ixlitzi, the Blood Drinker\nJikatzi, the Flesh Tearer"
   },
   {
     "id": "conquerors_ziggurat_endgame",
@@ -3158,7 +3158,7 @@
     "元ボス名日": "",
     "元ボス名英": "",
     "元ボス特徴": "",
-    "メモ": "",
+    "メモ": "コンカラーズマップ",
     "bossimage": ""
   },
   {
@@ -3175,7 +3175,7 @@
     "元ボス名日": "凍てつく鉤爪、ラッカー",
     "元ボス名英": "Rakkar, the Frozen Talon",
     "元ボス特徴": "鳥、雪玉転がし、自分で凍結のあと、地面からトゲトゲ",
-    "メモ": "",
+    "メモ": "コンカラーズマップ",
     "bossimage": "rakkar-the-frozen-talon"
   },
   {
@@ -3192,7 +3192,7 @@
     "元ボス名日": "放浪の槍、リサラ",
     "元ボス名英": "Lythara, the Wayward Spear",
     "元ボス特徴": "ヴァイパー・ナプアツィ　バージョン２\n雷の渦",
-    "メモ": "",
+    "メモ": "コンカラーズマップ",
     "bossimage": "lythara-the-wayward-spear"
   },
   {
@@ -3209,7 +3209,7 @@
     "元ボス名日": "砂漠の母、アシャー",
     "元ボス名英": "Ashar, the Sand Mother",
     "元ボス特徴": "サソリ",
-    "メモ": "",
+    "メモ": "コンカラーズマップ",
     "bossimage": "ashar-the-sand-mother"
   },
   {
@@ -3226,7 +3226,7 @@
     "元ボス名日": "新ボス",
     "元ボス名英": "",
     "元ボス特徴": "",
-    "メモ": "",
+    "メモ": "コンカラーズマップ",
     "bossimage": ""
   },
   {
@@ -3243,7 +3243,7 @@
     "元ボス名日": "",
     "元ボス名英": "",
     "元ボス特徴": "",
-    "メモ": "",
+    "メモ": "コンカラーズマップ",
     "bossimage": ""
   },
   {
@@ -3260,7 +3260,7 @@
     "元ボス名日": "",
     "元ボス名英": "",
     "元ボス特徴": "",
-    "メモ": "",
+    "メモ": "コンカラーズマップ",
     "bossimage": ""
   },
   {
@@ -3277,7 +3277,7 @@
     "元ボス名日": "",
     "元ボス名英": "",
     "元ボス特徴": "",
-    "メモ": "",
+    "メモ": "コンカラーズマップ",
     "bossimage": ""
   },
   {
@@ -3294,7 +3294,7 @@
     "元ボス名日": "新ボス",
     "元ボス名英": "",
     "元ボス特徴": "",
-    "メモ": "囚人の骨格\n鍵は灯台の入り口",
+    "メモ": "コンカラーズマップ\n囚人の骨格\n鍵は灯台の入り口",
     "bossimage": "avalius-the-faithless"
   },
   {
@@ -3311,7 +3311,7 @@
     "元ボス名日": "新ボス",
     "元ボス名英": "",
     "元ボス特徴": "",
-    "メモ": "処刑人の骨格",
+    "メモ": "コンカラーズマップ\n処刑人の骨格",
     "bossimage": "treacherous-dig-site"
   },
   {
@@ -3328,7 +3328,7 @@
     "元ボス名日": "新ボス",
     "元ボス名英": "",
     "元ボス特徴": "",
-    "メモ": "ラクランの骨格、雷",
+    "メモ": "コンカラーズマップ\nラクランの骨格、雷",
     "bossimage": "paron-the-suffering"
   },
   {
@@ -3345,7 +3345,7 @@
     "元ボス名日": "Oriana's Dream",
     "元ボス名英": "砕けしオリアナ",
     "元ボス特徴": "Oriana, the Fractured",
-    "メモ": "危険、回転する何か、ボーンストームみたいな技",
+    "メモ": "コンカラーズマップ\n危険、回転する何か、ボーンストームみたいな技",
     "bossimage": "oriana-the-fractured"
   },
   {
@@ -3362,7 +3362,7 @@
     "元ボス名日": "Asala's Dream",
     "元ボス名英": "神性のセケマ、アサラ",
     "元ボス特徴": "Asala, the Divine Sekhema",
-    "メモ": "",
+    "メモ": "コンカラーズマップ",
     "bossimage": "asala-the-divine-sekhema"
   },
   {
@@ -3379,7 +3379,7 @@
     "元ボス名日": "Tavakai's Dream",
     "元ボス名英": "ナクラマコイ、タヴァカイ",
     "元ボス特徴": "Tavakai, the Ngakuramakoi",
-    "メモ": "",
+    "メモ": "コンカラーズマップ",
     "bossimage": "tavakai-the-ngakuramakoi"
   },
   {
@@ -3396,7 +3396,7 @@
     "元ボス名日": "",
     "元ボス名英": "",
     "元ボス特徴": "",
-    "メモ": "",
+    "メモ": "コンカラーズマップ",
     "bossimage": ""
   },
   {
@@ -3413,7 +3413,7 @@
     "元ボス名日": "腐乱した粉屋",
     "元ボス名英": "The Bloated Miller",
     "元ボス特徴": "粉屋",
-    "メモ": "",
+    "メモ": "コンカラーズマップ",
     "bossimage": "the-bloated-miller"
   },
   {
@@ -3430,7 +3430,7 @@
     "元ボス名日": "",
     "元ボス名英": "",
     "元ボス特徴": "",
-    "メモ": "",
+    "メモ": "コンカラーズマップ",
     "bossimage": ""
   },
   {
@@ -3447,7 +3447,7 @@
     "元ボス名日": "",
     "元ボス名英": "",
     "元ボス特徴": "",
-    "メモ": "",
+    "メモ": "コンカラーズマップ",
     "bossimage": ""
   },
   {
@@ -3625,17 +3625,17 @@
     "よみがな": "かたこんべ",
     "マップ日": "カタコンベ",
     "マップ英": "Catacombs",
-    "ボス日": "ブライトの核\n蹂躙するブライトフィーンド",
-    "ボス英": "Core of the Blight\nRavaging Blightfiend",
-    "耐性アイコン": "-\n-",
+    "ボス日": "蹂躙するブライトフィーンド",
+    "ボス英": "Ravaging Blightfiend",
+    "耐性アイコン": "-",
     "元ボスアクト": "５",
     "元ボスエリア日": "感染した納骨堂",
     "元ボスエリア英": "Blighted Crypt",
-    "元ボス名日": "ブライトの心臓\nブライトの嫌悪",
-    "元ボス名英": "Heart of the Blight\nBlighted Revulsion",
+    "元ボス名日": "ブライトの嫌悪",
+    "元ボス名英": "Blighted Revulsion",
     "元ボス特徴": "",
-    "メモ": "核本体には攻撃が当たらない、根をつたって歩く敵を撃破でダメージ、放置で回復\n心臓のライフ３割程度で蹂躙する～が出現",
-    "bossimage": "heart-of-the-blight\nblighted-revulsion"
+    "メモ": "",
+    "bossimage": "blighted-revulsion"
   },
   {
     "id": "mapcloister",
@@ -3753,7 +3753,7 @@
     "元ボス名日": "",
     "元ボス名英": "",
     "元ボス特徴": "",
-    "メモ": "",
+    "メモ": "多分頭ハンマー、周り鐘？",
     "bossimage": ""
   },
   {

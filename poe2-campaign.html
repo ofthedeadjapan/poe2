@@ -11,16 +11,6 @@
  キャンペーンページ固有スタイル
  ========================================================================== */
 
-    .error-box {
-      color: #ef4444;
-      background: rgba(239, 68, 68, .1);
-      padding: 12px;
-      border: 1px solid #ef4444;
-      border-radius: var(--radius-sm);
-      margin-top: 12px;
-      font-weight: bold;
-    }
-
     .act-nav-row {
       display: flex;
       flex-wrap: wrap;
@@ -49,7 +39,6 @@
       gap: 8px;
     }
 
-    /* 【修正後】以下のプロパティに display, align-items, justify-content, line-height を追加します */
     .act-nav-link {
       background-color: var(--black10);
       border: 1px solid var(--border-color);
@@ -109,6 +98,7 @@
       padding: 0;
       font-size: 18px;
       line-height: 1.2;
+      border-bottom: 0; /* common.css の h2 の破線は付けない */
     }
 
     .toggle-icon-text {
@@ -245,6 +235,24 @@
       visibility: hidden;
       pointer-events: none;
       transform: translateY(10px);
+    }
+
+    /* ボス一覧は 1エリア = 1つの tbody（ボスが複数いるエリアは行が分かれる）。縞模様とホバーはエリア単位 */
+    .boss-table tbody:nth-of-type(even) tr {
+      background-color: var(--bg-tr-even);
+    }
+
+    .boss-table tbody:hover tr {
+      background-color: var(--bg-tr-hover);
+    }
+
+    /* 同じエリア内のボス同士の境目は点線にする */
+    .boss-table tr:not(:last-child)>td:not([rowspan]) {
+      border-bottom-style: dashed;
+    }
+
+    .boss-table tr+tr>td {
+      border-top-style: dashed;
     }
 
     .col-buff-check {

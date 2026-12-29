@@ -23,29 +23,31 @@ let copyTimer = null;
 
 /**
  * タブ区切りテキストを2次元配列に変換する。
- * ダブルクォートで囲まれたセル内のタブ・改行・エスケープされた""を扱える。
+ * スプレッドシートは、タブや改行を含むセルを "..." で囲んでコピーする（中の " は "" になる）。
+ * そこで「" で始まり、対になる " の直後がタブ・改行・末尾」のセルだけを囲まれたセルとみなし、
+ * それ以外の " は普通の文字として残す。
  */
 function parseTSV(text) {
+  const CELL = /"((?:[^"]|"")*)"(?=\t|\r|\n|$)|[^\t\r\n]*/y; // 囲まれたセル | そのままのセル
   const rows = [];
-  let row = [], cell = '', inQuotes = false;
+  let row = [], i = 0;
 
-  for (let i = 0; i < text.length; i++) {
-    const char = text[i], nextChar = text[i + 1];
+  while (i < text.length) {
+    CELL.lastIndex = i;
+    const match = CELL.exec(text);
+    row.push(match[1] === undefined ? match[0] : match[1].replace(/""/g, '"'));
+    i = CELL.lastIndex;
 
-    if (char === '"') {
-      if (inQuotes && nextChar === '"') { cell += '"'; i++; }
-      else { inQuotes = !inQuotes; }
-    } else if (char === '\t' && !inQuotes) {
-      row.push(cell); cell = '';
-    } else if ((char === '\n' || char === '\r') && !inQuotes) {
-      if (char === '\r' && nextChar === '\n') i++;
-      row.push(cell); rows.push(row); row = []; cell = '';
+    if (text[i] === '\t') {
+      i++;
+      if (i === text.length) row.push(''); // 末尾がタブ＝最後のセルは空
     } else {
-      cell += char;
+      i += text.startsWith('\r\n', i) ? 2 : 1;
+      rows.push(row);
+      row = [];
     }
   }
-  if (cell !== '' || row.length > 0) { row.push(cell); rows.push(row); }
-  if (inQuotes) throw new Error('引用符（"）が閉じられていません。');
+  if (row.length > 0) rows.push(row);
 
   return rows;
 }
@@ -54,15 +56,16 @@ function parseTSV(text) {
  * セルの文字列値を、JSONに適した型（数値・真偽値・区切り配列・文字列）へ変換する。
  * 数値にするのは「10」「-3」「0.5」のような素直な10進表記だけ。「007」「+5」「1e3」「0x1F」
  * 「Infinity」のような文字列は、Number()に任せると意図しない値になるため文字列のまま残す。
+ * セル先頭の改行は「1体目は空欄」という意味になるので残す（前後の空白と末尾の改行だけ落とす）。
  */
 function formatValue(val) {
   if (val == null) return '';
-  const str = val.trim();
+  const str = val.replace(/^[^\S\r\n]+|\s+$/g, '');
   if (str === '') return '';
 
   if (str.includes('||')) {
     return str.split('||')
-      .map(item => formatValue(item))
+      .map(item => formatValue(item.trim()))
       .filter(item => item !== '');
   }
 

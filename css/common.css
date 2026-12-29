@@ -109,6 +109,15 @@ body {
   line-height: 1.5;
 }
 
+/* iPhone の Safari は、何もない場所のタップで click が起きないことがあり、外側タップでメニューが閉じない。
+   タッチ端末では body もクリックできる扱いにする（タップした時の灰色の光りは消す） */
+@media (hover: none) {
+  body {
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+}
+
 /* =========================================
  3. レイアウト構造 (全ページ共通の骨組み)
  ========================================= */
@@ -516,7 +525,7 @@ h3 {
   border-radius: var(--radius-sm);
   padding: 4px;
   box-shadow: 0 10px 25px rgba(0, 0, 0, 0.8);
-  max-width: 400px;
+  max-width: min(500px, calc(100vw - 20px));
   transition: opacity 0.05s ease;
   opacity: 0;
 }
@@ -529,10 +538,11 @@ h3 {
   display: none;
 }
 
+/* 元画像より大きくはしない。高さは枠込み600pxまで（画面が低い時は画面に収まる大きさまで） */
 .boss-preview img {
   display: block;
-  width: 100%;
-  height: auto;
+  max-width: 100%;
+  max-height: min(588px, calc(100vh - 32px));
   border-radius: 2px;
 }
 

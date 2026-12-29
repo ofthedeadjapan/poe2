@@ -161,8 +161,12 @@
       font-size: 20px;
     }
 
-    .icon-wrapper:not(.active):hover {
-      transform: translateY(-2px);
+    /* hover の見た目はマウスが使える環境だけにする。
+       タッチ端末はタップした後も :hover が残り、OFF にしても点いて見えるため */
+    @media (hover: hover) {
+      .icon-wrapper:not(.active):hover {
+        transform: translateY(-2px);
+      }
     }
 
     .icon-wrapper[data-resist$="Weak"] {
@@ -182,9 +186,11 @@
       background-color: rgba(var(--status-color), .1);
     }
 
-    .icon-wrapper[data-resist]:hover .icon-filter {
-      border-color: rgba(var(--status-color), .8);
-      background-color: rgba(var(--status-color), .2);
+    @media (hover: hover) {
+      .icon-wrapper[data-resist]:hover .icon-filter {
+        border-color: rgba(var(--status-color), .8);
+        background-color: rgba(var(--status-color), .2);
+      }
     }
 
     .icon-wrapper.active[data-resist] .icon-filter {
@@ -200,11 +206,13 @@
       filter: grayscale(100%);
     }
 
-    .icon-wrapper[data-mark]:hover .icon-filter {
-      border-color: var(--white50);
-      background-color: var(--white10);
-      opacity: .8;
-      filter: grayscale(50%);
+    @media (hover: hover) {
+      .icon-wrapper[data-mark]:hover .icon-filter {
+        border-color: var(--white50);
+        background-color: var(--white10);
+        opacity: .8;
+        filter: grayscale(50%);
+      }
     }
 
     .icon-wrapper.active[data-mark] .icon-filter {
@@ -258,8 +266,10 @@
       filter: grayscale(50%);
     }
 
-    .resist-filter-grid.has-active .icon-wrapper:not(.active):hover {
-      opacity: .8;
+    @media (hover: hover) {
+      .resist-filter-grid.has-active .icon-wrapper:not(.active):hover {
+        opacity: .8;
+      }
     }
 
     /* マーク列の説明文（ヘッダー右） */
@@ -292,11 +302,31 @@
     /* 7. テーブル内の独自レイアウト・装飾 */
     .msg-container {
       text-align: center;
-      padding: 48px 20px;
+      padding: 48px 0;
       font-weight: 700;
       font-size: 18px;
       color: var(--text-muted);
       white-space: normal;
+    }
+
+    /* 表が横にスクロールする幅でも、案内文は画面に見えている範囲の中央に出す
+       （100cqw = 表を囲む .table-wrapper の見えている幅） */
+    .table-wrapper {
+      container-type: inline-size;
+    }
+
+    .msg-view {
+      position: sticky;
+      left: 0;
+      width: 100cqw;
+      padding: 0 20px;
+      word-break: keep-all; /* 狭い画面では <wbr> の位置で改行する */
+      overflow-wrap: anywhere;
+    }
+
+    /* 列幅を測る時は、案内文の行を計算に入れない */
+    #endgame-maps-table.measure-all #endgame-maps-table-message {
+      display: none;
     }
 
     /* メモ欄内のリンク（[表示文字](URL)記法から生成される<a>タグ） */
@@ -327,7 +357,7 @@
       padding-right: 6px;
     }
 
-    /* 見出しを「自分用／マーク」の2段にする（上下の余白を詰めて、PC幅では見出し行の高さを変えない） */
+    /* 見出しを「各自用／マーク」の2段にする（上下の余白を詰めて、PC幅では見出し行の高さを変えない） */
     #endgame-maps-table th.col-mark {
       padding-top: 4px;
       padding-bottom: 4px;
@@ -335,7 +365,7 @@
     }
 
     #endgame-maps-table th.col-mark::before {
-      content: '自分用';
+      content: '各自用';
       display: block;
       font-size: 11px;
       line-height: 1.2;
@@ -357,12 +387,14 @@
       padding: 0;
     }
 
-    .mark-btn-table:hover {
-      border-color: var(--white50);
-      background-color: var(--white10);
-      opacity: .25;
-      filter: grayscale(25%);
-      transform: scale(1.5);
+    @media (hover: hover) {
+      .mark-btn-table:hover {
+        border-color: var(--white50);
+        background-color: var(--white10);
+        opacity: .25;
+        filter: grayscale(25%);
+        transform: scale(1.5);
+      }
     }
 
     .mark-btn-table.active {
@@ -384,8 +416,22 @@
     }
 
     /* 列幅の実測中だけ、絞り込みで隠れている行も表示扱いにする（.is-hiddenは!importantなので、IDで詳細度を上げて上書き） */
-    #endgame-maps-table-body.measure-all tr.is-hidden {
-      display: table-row !important;
+    #endgame-maps-table.measure-all tbody.map-group.is-hidden {
+      display: table-row-group !important;
+    }
+
+    /* 1マップ = 1つの tbody（ボスが複数いるマップは行が分かれる）。ホバーはマップ単位で光らせる */
+    #endgame-maps-table tbody.map-group:hover tr {
+      background-color: var(--bg-tr-hover);
+    }
+
+    /* 同じマップ内のボス同士の境目は点線にする */
+    #endgame-maps-table .map-group tr:not(:last-child)>td:not([rowspan]) {
+      border-bottom-style: dashed;
+    }
+
+    #endgame-maps-table .map-group tr+tr>td {
+      border-top-style: dashed;
     }
 
     /* 8. レスポンシブ (独自部分の補完) */
@@ -500,6 +546,41 @@
       #search-wrap { order: 3; grid-column: 1 / -1; }
       #search-counter { order: 4; }
       #btn-clear-filters { order: 5; }
+    }
+
+    /* ===== 表が横スクロールする幅では、マップ名の列を左端に固定する
+       （右端のマーク列を見ていても、どのマップの行か分かるように） ===== */
+    @media (max-width: 1099px) {
+      #endgame-maps-table .is-sticky-col {
+        position: sticky;
+        left: 0;
+        z-index: 1;
+      }
+
+      /* 後ろの列が透けないように、固定するセルにも行と同じ背景色を付ける */
+      #endgame-maps-table td.is-sticky-col {
+        background-color: var(--bg-table);
+      }
+
+      #endgame-maps-table tr.row-even>td.is-sticky-col {
+        background-color: var(--bg-tr-even);
+      }
+
+      /* ホバー色は半透明なので、下に表の背景色を敷く */
+      #endgame-maps-table tbody.map-group:hover td.is-sticky-col {
+        background: linear-gradient(var(--bg-tr-hover), var(--bg-tr-hover)), var(--bg-table);
+      }
+
+      /* border-collapse の罫線は固定列に追従しないので、右端に線を重ねる */
+      #endgame-maps-table .is-sticky-col::after {
+        content: '';
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        right: 0;
+        width: 2px;
+        background: var(--separator-color);
+      }
     }
 
     /* ===== 見出し行を画面上部に固定（表が横スクロールしない幅だけ） ===== */
@@ -646,27 +727,29 @@
           <thead>
             <tr id="endgame-maps-table-head-row"></tr>
           </thead>
-          <tbody id="endgame-maps-table-body" class="js-striped">
-          </tbody>
           <tbody id="endgame-maps-table-message">
             <tr id="loading-row" class="no-hover-row">
-              <td id="loading-cell" class="msg-container">読み込み中...</td>
+              <td id="loading-cell" class="msg-container">
+                <div class="msg-view">読み込み中...</div>
+              </td>
             </tr>
             <tr id="no-result-row" class="is-hidden no-hover-row">
               <td id="no-result-cell" class="msg-container">
-                <div id="msg-empty-data" class="is-hidden">
-                  <span>データが空です。</span>
-                </div>
-                <div id="msg-no-column" class="is-hidden">
-                  <span>選択項目がありません</span><br>
-                  <button type="button" class="btn-action" data-click="resetView" style="margin-top: 16px;">↺
-                    表示初期化</button>
-                </div>
-                <div id="msg-no-match" class="is-hidden">
-                  <span>該当するデータが見つかりませんでした。</span><br>
-                  <button type="button" class="btn-action" data-click="clearAllFilters"
-                    style="margin-top: 16px;">✖
-                    条件クリア</button>
+                <div class="msg-view">
+                  <div id="msg-empty-data" class="is-hidden">
+                    <span>データが空です。</span>
+                  </div>
+                  <div id="msg-no-column" class="is-hidden">
+                    <span>選択項目がありません</span><br>
+                    <button type="button" class="btn-action" data-click="resetView" style="margin-top: 16px;">↺
+                      表示初期化</button>
+                  </div>
+                  <div id="msg-no-match" class="is-hidden">
+                    <span>該当するデータが<wbr>見つかりませんでした。</span><br>
+                    <button type="button" class="btn-action" data-click="clearAllFilters"
+                      style="margin-top: 16px;">✖
+                      条件クリア</button>
+                  </div>
                 </div>
               </td>
             </tr>

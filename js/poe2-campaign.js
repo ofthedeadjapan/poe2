@@ -13,8 +13,7 @@ import {
   loadVersionedState,
   renderErrorBox,
   createLanguageContainer,
-  createDebouncedSaver,
-  setupPersistenceEvents,
+  setupStorageSync,
   setupImagePreviewEvents,
   fetchWithTimeout,
   describeLoadError,
@@ -62,11 +61,13 @@ const UserStateService = {
   load() {
     const saved = loadVersionedState(STORAGE_KEYS.CAMPAIGN_STATE, STORAGE_VERSION, () => ({
       checkedBuffs: [],
+      closedActs: [],
       format: 'ja-en'
     }));
 
     return {
       checkedBuffs: new Set(Array.isArray(saved.checkedBuffs) ? saved.checkedBuffs : []),
+      closedActs: new Set(Array.isArray(saved.closedActs) ? saved.closedActs : []),
       format: typeof saved.format === 'string' ? saved.format : 'ja-en'
     };
   },
@@ -74,12 +75,11 @@ const UserStateService = {
     StorageService.save(STORAGE_KEYS.CAMPAIGN_STATE, {
       version: STORAGE_VERSION,
       checkedBuffs: Array.from(AppState.user.checkedBuffs),
+      closedActs: Array.from(AppState.user.closedActs),
       format: AppState.user.format
     });
   }
 };
-
-const PersistenceService = createDebouncedSaver(() => UserStateService.save());
 
 const ViewStore = {
   buffRows: new Map(),
@@ -103,16 +103,6 @@ function validateBuffIds(buffs) {
   });
 }
 
-// 現在のデータに存在しないbuff.idを、保存済みのchecked状態から除去する
-// （JSON側でidが変更・削除された場合に、古いidがlocalStorageへ残留し続けるのを防ぐ）
-function pruneCheckedBuffs(buffs) {
-  const validIds = new Set(buffs.map(b => b.id));
-  const staleIds = [...AppState.user.checkedBuffs].filter(id => !validIds.has(id));
-  if (staleIds.length === 0) return;
-  staleIds.forEach(id => AppState.user.checkedBuffs.delete(id));
-  PersistenceService.scheduleSave();
-}
-
 function groupDataByAct(data) {
   const groups = {};
   const getGroup = (actStr) => {
@@ -131,9 +121,8 @@ function groupDataByAct(data) {
 }
 
 const ToggleService = {
-  toggleSection(section, forceState = null) {
-    if (!section) return;
-    const isOpen = forceState !== null ? forceState : !section.classList.contains('is-open');
+  // 開閉の見た目だけを反映する
+  apply(section, isOpen) {
     section.classList.toggle('is-open', isOpen);
 
     const iconText = section.querySelector('.toggle-icon-text');
@@ -143,6 +132,20 @@ const ToggleService = {
 
     const header = section.querySelector('.act-header');
     if (header) header.setAttribute('aria-expanded', String(isOpen));
+  },
+  // 利用者の操作で開閉する。閉じたアクトは保存して、次に開いた時も閉じたままにする
+  toggleSection(section, forceState = null) {
+    if (!section) return;
+    const isOpen = forceState ?? !section.classList.contains('is-open');
+    this.apply(section, isOpen);
+
+    const { act } = section.dataset;
+    if (isOpen) {
+      AppState.user.closedActs.delete(act);
+    } else {
+      AppState.user.closedActs.add(act);
+    }
+    UserStateService.save();
   },
   toggleAll(forceOpen) {
     const sections = document.querySelectorAll('.act-section');
@@ -199,33 +202,28 @@ function renderAreaCell(td, item) {
   td.append(wrapper);
 }
 
-function renderBossCell(td, jaNames, enNames, images, maxLines) {
-  renderMultiLineCell(td, maxLines, (wrapper, i) => {
-    const jName = jaNames[i] || '';
-    const eName = enNames[i] || '';
-    const imgName = images[i] || '';
-
-    if (!jName && !eName) {
+function renderBossCell(td, jaName = '', enName = '', imgName = '') {
+  renderMultiLineCell(td, 1, wrapper => {
+    if (!jaName && !enName) {
       wrapper.textContent = '-';
       return;
     }
 
     const itemWrapper = createDiv('boss-item-wrapper');
-    // createLanguageContainer 側で自動的に画像リンク処理（has-imageなど）が行われる
-    itemWrapper.append(createLanguageContainer(jName, eName, imgName));
+    // imgName があれば、createLanguageContainer 側で画像リンクになる
+    itemWrapper.append(createLanguageContainer(jaName, enName, imgName));
     wrapper.append(itemWrapper);
   });
 }
 
-function renderResistCell(td, resistLines, maxLines) {
-  renderMultiLineCell(td, maxLines, (wrapper, i) => {
-    wrapper.append(buildResistGrid(resistLines[i] || ''));
+function renderResistCell(td, resistText = '') {
+  renderMultiLineCell(td, 1, wrapper => {
+    wrapper.append(buildResistGrid(resistText));
   });
 }
 
-function renderAttackCell(td, atkLines, maxLines) {
-  renderMultiLineCell(td, maxLines, (wrapper, i) => {
-    const atkText = atkLines[i] || '';
+function renderAttackCell(td, atkText = '') {
+  renderMultiLineCell(td, 1, wrapper => {
     if (atkText) {
       const div = createDiv('cell-atk-type');
       div.textContent = atkText;
@@ -327,7 +325,7 @@ const BuffTableRenderer = {
         AppState.user.checkedBuffs.delete(buff.id);
         tr.classList.remove('is-checked');
       }
-      PersistenceService.scheduleSave();
+      UserStateService.save();
     });
 
     const tdBuff = createCell();
@@ -354,7 +352,7 @@ const BuffTableRenderer = {
     renderAreaCell(tdArea, buff);
 
     const tdMethod = createCell();
-    tdMethod.textContent = getText(buff, FIELDS.BUFF_METHOD) || '-';
+    tdMethod.innerHTML = formatMultilineHTML(buff[FIELDS.BUFF_METHOD]);
 
     tr.append(tdCheck, tdBuff, tdArea, tdMethod);
     return tr;
@@ -365,6 +363,7 @@ const BossTableRenderer = {
   create(bosses) {
     const tableWrapper = createDiv('table-wrapper');
     const table = document.createElement('table');
+    table.className = 'boss-table';
     table.innerHTML = `
       <thead>
        <tr>
@@ -376,58 +375,63 @@ const BossTableRenderer = {
        </tr>
       </thead>
     `;
-    const tbody = document.createElement('tbody');
+    bosses.forEach(boss => table.append(this.createGroup(boss)));
 
-    bosses.forEach(boss => {
-      const tr = this.createRow(boss);
-      tbody.append(tr);
-    });
-
-    table.append(tbody);
     tableWrapper.append(table);
     return tableWrapper;
   },
 
-  createRow(boss) {
+  // 1エリア分の tbody を作る。ボスが複数いるエリアは1体ごとに行を分けて、
+  // ボス・耐性・攻撃属性の段をそろえる（エリアとメモは rowSpan で1つにまとめる）
+  createGroup(boss) {
     const jaNames = splitLines(boss[FIELDS.BOSS_JA]);
     const enNames = splitLines(boss[FIELDS.BOSS_EN]);
     const images = splitLines(boss[FIELDS.BOSS_IMAGE]);
     const resistLines = splitLines(boss[FIELDS.RESIST]);
     const atkLines = splitLines(boss[FIELDS.ATTACK_TYPE]);
     const maxLines = Math.max(jaNames.length, enNames.length, resistLines.length, atkLines.length);
+    const rowCount = Math.max(maxLines, 1);
 
-    const tr = document.createElement('tr');
+    const group = document.createElement('tbody');
+    group.className = 'js-striped'; // 縞模様は行ごとではなくエリアごとに付ける（CSS側）
 
-    const tdArea = createCell();
-    tdArea.className = 'area-cell';
-    renderAreaCell(tdArea, boss);
+    const spanCell = (className, render) => {
+      const td = createCell();
+      td.className = className;
+      td.rowSpan = rowCount;
+      render(td);
+      return td;
+    };
+    // ボスの情報が何も無いエリアは、3列とも「-」
+    const lineCell = (className, render) => {
+      const td = createCell();
+      td.className = className;
+      if (maxLines === 0) td.textContent = '-';
+      else render(td);
+      return td;
+    };
 
-    const tdBoss = createCell();
-    tdBoss.className = 'boss-cell';
-    renderBossCell(tdBoss, jaNames, enNames, images, maxLines);
-
-    const tdResist = createCell();
-    tdResist.className = 'resist-cell';
-    renderResistCell(tdResist, resistLines, maxLines);
-
-    const tdAtk = createCell();
-    tdAtk.className = 'attack-cell';
-    renderAttackCell(tdAtk, atkLines, maxLines);
-
-    const tdMemo = createCell();
-    tdMemo.className = 'memo-cell';
-    renderMemoCell(tdMemo, boss);
-
-    tr.append(tdArea, tdBoss, tdResist, tdAtk, tdMemo);
-    return tr;
+    for (let i = 0; i < rowCount; i++) {
+      const tr = document.createElement('tr');
+      if (i === 0) tr.append(spanCell('area-cell', td => renderAreaCell(td, boss)));
+      tr.append(
+        lineCell('boss-cell', td => renderBossCell(td, jaNames[i], enNames[i], images[i])),
+        lineCell('resist-cell', td => renderResistCell(td, resistLines[i])),
+        lineCell('attack-cell', td => renderAttackCell(td, atkLines[i]))
+      );
+      if (i === 0) tr.append(spanCell('memo-cell', td => renderMemoCell(td, boss)));
+      group.append(tr);
+    }
+    return group;
   }
 };
 
 const ActSectionRenderer = {
   createSection(act, group) {
     const section = document.createElement('section');
-    section.className = 'act-section is-open';
+    section.className = 'act-section';
     section.id = `act-sec-${act}`;
+    section.dataset.act = act;
 
     section.append(this.createHeader(act));
 
@@ -440,20 +444,19 @@ const ActSectionRenderer = {
     }
 
     section.append(content);
+    ToggleService.apply(section, !AppState.user.closedActs.has(act));
     return section;
   },
 
   createHeader(act) {
     const header = createDiv('act-header');
     header.dataset.click = 'toggleSection';
-    header.setAttribute('aria-expanded', 'true'); // セクションは開いた状態で生成されるため
 
     const h2 = document.createElement('h2');
     h2.textContent = isNaN(parseInt(act, 10)) ? act : `アクト ${act}`;
 
     const toggleIcon = document.createElement('span');
-    toggleIcon.className = 'toggle-icon-text';
-    toggleIcon.textContent = '▲ 閉じる';
+    toggleIcon.className = 'toggle-icon-text'; // 文言と aria-expanded は ToggleService.apply() が入れる
 
     header.append(h2, toggleIcon);
     return header;
@@ -500,13 +503,13 @@ const CampaignRenderer = {
 
 
 // FormatController: common.js のファクトリで生成（campaign.js/endgame-maps.js共通ロジック）
-const FormatController = createFormatController(AppState, PersistenceService, DOM);
+const FormatController = createFormatController(AppState, () => UserStateService.save(), DOM);
 
 const ResetController = {
   resetBuffs() {
     if (!window.confirm('すべての永続バフのチェックをリセットしますか？')) return;
     AppState.user.checkedBuffs.clear();
-    PersistenceService.scheduleSave();
+    UserStateService.save();
 
     ViewStore.buffCheckboxes.forEach(chk => chk.checked = false);
     ViewStore.buffRows.forEach(row => row.classList.remove('is-checked'));
@@ -549,11 +552,21 @@ function setupScrollEvents() {
   });
 }
 
+// 別のタブで変わったチェックと開閉状態を取り込む。画面の開閉や表記はタブごとのまま
+function syncFromStorage() {
+  const { checkedBuffs, closedActs } = UserStateService.load();
+  Object.assign(AppState.user, { checkedBuffs, closedActs });
+  ViewStore.buffCheckboxes.forEach((chk, id) => {
+    chk.checked = checkedBuffs.has(id);
+    ViewStore.buffRows.get(id)?.classList.toggle('is-checked', chk.checked);
+  });
+}
+
 function setupEventListeners() {
   setupClickEvents(CLICK_ACTIONS);
   setupImagePreviewEvents();
   setupScrollEvents();
-  setupPersistenceEvents(PersistenceService);
+  setupStorageSync(STORAGE_KEYS.CAMPAIGN_STATE, syncFromStorage);
 }
 
 // ==========================================
@@ -601,7 +614,6 @@ const App = {
       };
 
       validateBuffIds(combinedData.buffs);
-      pruneCheckedBuffs(combinedData.buffs);
 
       const groups = groupDataByAct(combinedData);
 
