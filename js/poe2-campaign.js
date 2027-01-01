@@ -178,6 +178,15 @@ function createCell(align = null) {
   return td;
 }
 
+// モンスターレベルの表示。「21」は Lv.21、進行順でレベルが変わるエリアの「21-25」は Lv.21-25。
+// 区切りを「〜」「~」などで書いても同じ表示にする。読めない書き方は、消さずにそのまま出す
+function formatMonsterLevel(text) {
+  const match = text.normalize('NFKC').match(/^(\d+)(?:\s*[-–—−~〜ー]\s*(\d+))?$/);
+  if (!match) return text;
+  const [, min, max] = match;
+  return max ? `Lv.${min}-${max}` : `Lv.${min}`;
+}
+
 function renderAreaCell(td, item) {
   const jaText = getText(item, FIELDS.AREA_JA);
   const enText = getText(item, FIELDS.AREA_EN);
@@ -191,12 +200,12 @@ function renderAreaCell(td, item) {
 
   wrapper.append(createLanguageContainer(jaText, enText));
 
-  const rawLv = parseInt(item[FIELDS.MONSTER_LV], 10);
-  if (!isNaN(rawLv)) {
+  const level = formatMonsterLevel(getText(item, FIELDS.MONSTER_LV));
+  if (level) {
     const lvSpan = document.createElement('span');
     lvSpan.className = 'area-level';
-    lvSpan.textContent = `Lv.${rawLv}`;
-    wrapper.append(lvSpan);
+    lvSpan.textContent = level;
+    wrapper.append(lvSpan); // エリア名との両端そろえで、右端に並ぶ
   }
 
   td.append(wrapper);

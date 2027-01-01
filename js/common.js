@@ -1,13 +1,11 @@
 // ==========================================================================
 // 1. 定数・設定 (Constants & Config)
 // ==========================================================================
-export const RESIST_TYPES = ['Armour', 'Evasion', 'Fire', 'Cold', 'Lightning', 'Chaos'];
-
-// 耐性タイプ×強弱（Strong/Weak/無印）判定用の正規表現。モジュール読み込み時に1回だけ生成して使い回す
-export const RESIST_REGEXES = RESIST_TYPES.reduce((acc, type) => {
-  acc[type] = new RegExp(`${type}(Strong|Weak)?`, 'i');
-  return acc;
-}, {});
+// 耐性の表記は「属性-強さ」（例: armour-normal）で統一する。
+// スプレッドシートに書く値が、そのままアイコン画像のファイル名（armour-normal.webp）になる
+export const RESIST_TYPES = ['armour', 'evasion', 'fire', 'cold', 'lightning', 'chaos'];
+export const RESIST_STRENGTHS = ['weak', 'normal', 'strong'];
+const RESIST_TOKEN_REGEX = new RegExp(`^(${RESIST_TYPES.join('|')})-(${RESIST_STRENGTHS.join('|')})$`);
 
 export const UI_CONFIG = {
   PREVIEW_ID: 'boss-preview',
@@ -496,19 +494,20 @@ export function setupClickEvents(actions) {
 // 7. 耐性アイコン描画 (Resist Icon Rendering)
 // ==========================================================================
 
-// 耐性タイプ＋強弱 → アイコン画像パス（例: type='Fire', strength='weak' → images/icon-enemies/fire-weak.webp）
-export function getResistIconPath(type, strength = 'normal') {
-  const suffix = strength.toLowerCase() !== 'normal' ? `-${strength.toLowerCase()}` : '';
-  return `images/icon-enemies/${type.toLowerCase()}${suffix}.webp`;
+// 耐性の表記 → アイコン画像パス（例: 'fire-weak' → images/icon-enemies/fire-weak.webp）
+export function getResistIconPath(token) {
+  return `images/icon-enemies/${token}.webp`;
 }
 
-// 耐性テキスト（例: "FireStrong ColdWeak"）に含まれる耐性を読み取る。アイコン表示と絞り込みで同じ判定を使う
+// 耐性テキスト（例: "fire-strong,cold-weak"）を読み取る。アイコン表示と絞り込みで同じ判定を使う。
+// 区切りは半角カンマ。空白や「、」、大文字・全角で書いても読めるようにする。「-」や空欄は「耐性なし」
 export function parseResists(resistText) {
-  return RESIST_TYPES.flatMap(type => {
-    const match = resistText.match(RESIST_REGEXES[type]);
-    if (!match) return [];
-    return [{ type, strength: match[1] ? match[1].toLowerCase() : 'normal', label: match[0] }];
+  const byType = new Map(); // 同じ属性を2回書いた場合は後の方（表示と絞り込みが食い違わないようにする）
+  String(resistText).normalize('NFKC').toLowerCase().split(/[\s,、]+/).forEach(token => {
+    const [, type, strength] = token.match(RESIST_TOKEN_REGEX) ?? [];
+    if (type) byType.set(type, { type, strength, token });
   });
+  return [...byType.values()];
 }
 
 // 耐性テキストから6タイプ分の耐性グリッド(.resist-grid)のDOMを組み立てる
@@ -520,13 +519,12 @@ export function buildResistGrid(resistText) {
     const resist = found.get(type);
 
     if (resist) {
-      const { strength, label } = resist;
-      slot.classList.add(`is-${strength}`);
+      slot.classList.add(`is-${resist.strength}`);
 
       const img = document.createElement('img');
-      img.src = getResistIconPath(type, strength);
+      img.src = getResistIconPath(resist.token);
       img.className = 'resist-icon';
-      img.title = label;
+      img.title = resist.token; // 絞り込みボタンと同じく、スプレッドシートの表記を出す
       img.loading = 'lazy'; // 折りたたみ中の行も含め全行分生成されるため、初期表示コストを抑える
       img.onerror = () => { img.style.display = 'none'; };
 

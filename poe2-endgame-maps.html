@@ -169,15 +169,15 @@
       }
     }
 
-    .icon-wrapper[data-resist$="Weak"] {
+    .icon-wrapper[data-resist$="-weak"] {
       --status-color: var(--color-weak);
     }
 
-    .icon-wrapper[data-resist$="Strong"] {
+    .icon-wrapper[data-resist$="-strong"] {
       --status-color: var(--color-strong);
     }
 
-    .icon-wrapper[data-resist]:not([data-resist$="Weak"]):not([data-resist$="Strong"]) {
+    .icon-wrapper[data-resist$="-normal"] {
       --status-color: var(--color-normal);
     }
 
@@ -245,20 +245,6 @@
     .icon-wrapper.active .badge-check {
       opacity: 1;
       transform: scale(1);
-    }
-
-    .icon-dummy {
-      width: 100%;
-      height: 100%;
-      border-radius: 50%;
-      background-color: var(--black10);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: var(--border-color);
-      font-weight: bold;
-      border: 1px solid var(--white10);
-      pointer-events: none;
     }
 
     .resist-filter-grid.has-active .icon-wrapper:not(.active) {

@@ -1,5 +1,6 @@
 import {
   RESIST_TYPES,
+  RESIST_STRENGTHS,
   StorageService,
   initImageServices,
   COMMON_CLICK_ACTIONS,
@@ -41,12 +42,6 @@ const MARK_DEFINITIONS = {
   skull: { icon: '💀', label: '避けたいマップ' },
   favorite: { icon: '⭐', label: '好みのマップ' }
 };
-
-const DUMMY_RESISTS = new Set([
-  'ArmourWeak',
-  'EvasionWeak',
-  'ChaosWeak'
-]);
 
 // ローマ字入力の「まだ確定していない末尾」を曖昧マッチさせるための変換テーブル。
 // 例えば「らくえん」を"rakue"まで入力した時点では、末尾の"e"はまだひらがなに
@@ -271,11 +266,10 @@ const ItemFactory = {
     const { ja, en } = formatActArea(item); // 画面に出る「1章」「Act 1」でも検索できるようにする
     return [...searchIndexKeys.map(k => item[k]), ja, en].map(v => normalizeText(v)).filter(Boolean).join('\t');
   },
-  // 絞り込みのキー（data-resist）は 'Fire' / 'FireWeak' / 'FireStrong' の形。アイコン表示と同じ判定で作る
+  // 絞り込みのキー（data-resist）は 'fire-weak' のようなスプレッドシートの表記。アイコン表示と同じ判定で作る
   createResistIndex(item) {
-    const suffixes = { normal: '', weak: 'Weak', strong: 'Strong' };
     return new Set(splitLines(item[FIELDS.RESIST]).flatMap(line =>
-      parseResists(line).map(({ type, strength }) => type + suffixes[strength])
+      parseResists(line).map(resist => resist.token)
     ));
   },
   createEnhancedItem(item, idx, searchIndexKeys) {
@@ -430,12 +424,11 @@ const UIFactory = {
     div.innerHTML = `<span class="checkmark">✔</span>${text}`;
     return div;
   },
-  createFilterButton({ dataset = {}, title = '', iconType = 'text', iconValue = '', isDummy = false }) {
+  createFilterButton({ dataset = {}, title = '', iconType = 'text', iconValue = '' }) {
     const wrapper = document.createElement('div');
-    wrapper.className = isDummy ? 'icon-dummy' : 'icon-wrapper';
+    wrapper.className = 'icon-wrapper';
     Object.assign(wrapper.dataset, dataset);
     wrapper.title = title;
-    if (isDummy) { wrapper.textContent = '-'; return wrapper; }
     wrapper.setAttribute('aria-pressed', 'false');
     wrapper.innerHTML = `
       ${iconType === 'image' ? `<img src="${iconValue}" class="icon-filter" alt="${title}">` : `<span class="icon-filter">${iconValue}</span>`}
@@ -478,21 +471,20 @@ function buildColumnMenu() {
   });
 }
 
+// 上から弱点・通常・耐性強の3段 × 6属性
 function buildResistFilter() {
-  const suffixes = ['Weak', '', 'Strong'];
   const fragment = document.createDocumentFragment();
-  suffixes.forEach(suffix => {
+  RESIST_STRENGTHS.forEach(strength => {
     RESIST_TYPES.forEach(type => {
-      const key = `${type}${suffix}`;
+      const token = `${type}-${strength}`;
       const btn = UIFactory.createFilterButton({
-        dataset: { click: 'toggleResist', resist: key },
-        title: key,
+        dataset: { click: 'toggleResist', resist: token },
+        title: token,
         iconType: 'image',
-        iconValue: getResistIconPath(type, suffix || 'normal'),
-        isDummy: DUMMY_RESISTS.has(key)
+        iconValue: getResistIconPath(token)
       });
       fragment.append(btn);
-      if (!DUMMY_RESISTS.has(key)) ViewStore.resistFilters.set(key, btn);
+      ViewStore.resistFilters.set(token, btn);
     });
   });
   DOM.resistGrid.append(fragment);
