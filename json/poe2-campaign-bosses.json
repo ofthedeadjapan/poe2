@@ -20,7 +20,7 @@
     "エリア英語": "Clearfell",
     "ボス日本語": "腐りし群れのベイラ",
     "ボス英語": "Beira of the Rotten Pack",
-    "耐性アイコン": "FireWeak,Cold",
+    "耐性アイコン": "fire-weak,cold-normal",
     "攻撃属性（物理以外）": "冷気10",
     "メモ": "",
     "bossimage": "beira-of-the-rotten-pack"
@@ -33,7 +33,7 @@
     "エリア英語": "Mud Burrow",
     "ボス日本語": "デヴァウラー",
     "ボス英語": "The Devourer",
-    "耐性アイコン": "Armour",
+    "耐性アイコン": "armour-normal",
     "攻撃属性（物理以外）": "物理6、混沌4",
     "メモ": "",
     "bossimage": "the-devourer"
@@ -46,7 +46,7 @@
     "エリア英語": "The Grelwood",
     "ボス日本語": "ブランブルガスト",
     "ボス英語": "The Brambleghast",
-    "耐性アイコン": "ArmourStrong,FireWeak,Cold",
+    "耐性アイコン": "armour-strong,fire-weak,cold-normal",
     "攻撃属性（物理以外）": "混沌",
     "メモ": "",
     "bossimage": "the-brambleghast"
@@ -59,7 +59,7 @@
     "エリア英語": "The Red Vale",
     "ボス日本語": "錆の王",
     "ボス英語": "The Rust King",
-    "耐性アイコン": "ArmourStrong,Fire,LightningWeak",
+    "耐性アイコン": "armour-strong,fire-normal,lightning-weak",
     "攻撃属性（物理以外）": "雷",
     "メモ": "",
     "bossimage": "the-rust-king"
@@ -85,7 +85,7 @@
     "エリア英語": "Cemetery of the Eternals",
     "ボス日本語": "終わりなき悲嘆のラクラン",
     "ボス英語": "Lachlann of Endless Lament",
-    "耐性アイコン": "ArmourStrong",
+    "耐性アイコン": "armour-strong",
     "攻撃属性（物理以外）": "冷気",
     "メモ": "",
     "bossimage": "lachlann-of-endless-lament"
@@ -98,7 +98,7 @@
     "エリア英語": "Mausoleum of the Praetor",
     "ボス日本語": "永遠なる法務官、ドレイヴン",
     "ボス英語": "Draven, the Eternal Praetor",
-    "耐性アイコン": "ArmourStrong,Fire",
+    "耐性アイコン": "armour-strong,fire-normal",
     "攻撃属性（物理以外）": "火",
     "メモ": "",
     "bossimage": "draven-the-eternal-praetor"
@@ -111,7 +111,7 @@
     "エリア英語": "Tomb of the Consort",
     "ボス日本語": "法務官の妻、アシニア",
     "ボス英語": "Asinia, the Praetor's Consort",
-    "耐性アイコン": "ArmourStrong,Cold",
+    "耐性アイコン": "armour-strong,cold-normal",
     "攻撃属性（物理以外）": "火",
     "メモ": "",
     "bossimage": "asinia-the-praetors-consort"
@@ -137,7 +137,7 @@
     "エリア英語": "Freythorn",
     "ボス日本語": "霧の王\n霧の王",
     "ボス英語": "The King in the Mists\nThe King in the Mists",
-    "耐性アイコン": "Armour,Evasion,Chaos\nArmourStrong,Chaos",
+    "耐性アイコン": "armour-normal,evasion-normal,chaos-normal\narmour-strong,chaos-normal",
     "攻撃属性（物理以外）": "混沌",
     "メモ": "デバフ：押し寄せる影\n-",
     "bossimage": "the-king-in-the-mists-humanoid\nthe-king-in-the-mists-demon"
@@ -150,7 +150,7 @@
     "エリア英語": "Ogham Village",
     "ボス日本語": "処刑人",
     "ボス英語": "The Executioner",
-    "耐性アイコン": "Fire",
+    "耐性アイコン": "fire-normal",
     "攻撃属性（物理以外）": "火",
     "メモ": "",
     "bossimage": "the-executioner"
@@ -163,7 +163,7 @@
     "エリア英語": "Ogham Manor",
     "ボス日本語": "生ける儀式、キャンドルマス",
     "ボス英語": "Candlemass, the Living Rite",
-    "耐性アイコン": "ArmourStrong,Fire,Cold",
+    "耐性アイコン": "armour-strong,fire-normal,cold-normal",
     "攻撃属性（物理以外）": "火",
     "メモ": "",
     "bossimage": "candlemass-the-living-rite"
@@ -176,7 +176,7 @@
     "エリア英語": "Ogham Manor",
     "ボス日本語": "ジオノール伯爵\n堕落した狼、ジオノール",
     "ボス英語": "Count Geonor\nGeonor, the Putrid Wolf",
-    "耐性アイコン": "ArmourStrong,Cold\nCold",
+    "耐性アイコン": "armour-strong,cold-normal\ncold-normal",
     "攻撃属性（物理以外）": "冷気\n冷気,出血",
     "メモ": "-\n画像:ロストインフォグ",
     "bossimage": "count-geonor\ngeonor-the-putrid-wolf"
@@ -189,7 +189,7 @@
     "エリア英語": "Vastiri Outskirts",
     "ボス日本語": "ラスブレイカー",
     "ボス英語": "Rathbreaker",
-    "耐性アイコン": "FireWeak,Cold",
+    "耐性アイコン": "fire-weak,cold-normal",
     "攻撃属性（物理以外）": "",
     "メモ": "",
     "bossimage": "rathbreaker"
@@ -202,7 +202,7 @@
     "エリア英語": "Mawdun Mine",
     "ボス日本語": "恐怖の技師、ルジャ",
     "ボス英語": "Rudja, the Dread Engineer",
-    "耐性アイコン": "ArmourStrong,Fire,ColdWeak",
+    "耐性アイコン": "armour-strong,fire-normal,cold-weak",
     "攻撃属性（物理以外）": "火,混沌",
     "メモ": "",
     "bossimage": "rudja-the-dread-engineer"
@@ -215,7 +215,7 @@
     "エリア英語": "Traitor's Passage",
     "ボス日本語": "裏切り者、バルバラ",
     "ボス英語": "Balbala, the Traitor",
-    "耐性アイコン": "EvasionStrong,Fire,ColdWeak",
+    "耐性アイコン": "evasion-strong,fire-normal,cold-weak",
     "攻撃属性（物理以外）": "火,毒",
     "メモ": "壁の黄色い御札が目印",
     "bossimage": "balbala-the-traitor"
@@ -228,7 +228,7 @@
     "エリア英語": "The Halani Gates",
     "ボス日本語": "復活した王、ジャマンラ",
     "ボス英語": "Jamanra, the Risen King",
-    "耐性アイコン": "ArmourStrong,Fire,ColdWeak,Lightning",
+    "耐性アイコン": "armour-strong,fire-normal,cold-weak,lightning-normal",
     "攻撃属性（物理以外）": "雷",
     "メモ": "",
     "bossimage": "jamanra-the-risen-king"
@@ -241,7 +241,7 @@
     "エリア英語": "Keth",
     "ボス日本語": "大蛇の女王、カバラ",
     "ボス英語": "Kabala, Constrictor Queen",
-    "耐性アイコン": "Cold",
+    "耐性アイコン": "cold-normal",
     "攻撃属性（物理以外）": "",
     "メモ": "攻略順でレベル変化エリア",
     "bossimage": "kabala-constrictor-queen"
@@ -254,7 +254,7 @@
     "エリア英語": "Buried Shrines",
     "ボス日本語": "見捨てられた息子、アザリアン",
     "ボス英語": "Azarian, the Forsaken Son",
-    "耐性アイコン": "Armour,Fire",
+    "耐性アイコン": "armour-normal,fire-normal",
     "攻撃属性（物理以外）": "火",
     "メモ": "攻略順でレベル変化エリア",
     "bossimage": "azarian-the-forsaken-son"
@@ -267,7 +267,7 @@
     "エリア英語": "The Bone Pits",
     "ボス日本語": "古代の戦象、エクバブ\n死の王、イクタブ",
     "ボス英語": "Ekbab, Ancient Steed\nIktab, the Deathlord",
-    "耐性アイコン": "\nLightning",
+    "耐性アイコン": "\nlightning-normal",
     "攻撃属性（物理以外）": "\n火,冷気,雷",
     "メモ": "攻略順でレベル変化エリア",
     "bossimage": "ekbab-ancient-steed\niktab-the-deathlord"
@@ -280,7 +280,7 @@
     "エリア英語": "The Titan Grotto",
     "ボス日本語": "巨像、ザルマラス",
     "ボス英語": "Zalmarath, the Colossus",
-    "耐性アイコン": "ArmourStrong,Fire,ColdWeak",
+    "耐性アイコン": "armour-strong,fire-normal,cold-weak",
     "攻撃属性（物理以外）": "火,雷",
     "メモ": "攻略順でレベル変化エリア",
     "bossimage": "zalmarath-the-colossus"
@@ -293,7 +293,7 @@
     "エリア英語": "The Spires of Deshar",
     "ボス日本語": "冒涜者、トール・ガル",
     "ボス英語": "Tor Gul, the Defiler",
-    "耐性アイコン": "ArmourStrong,Fire",
+    "耐性アイコン": "armour-strong,fire-normal",
     "攻撃属性（物理以外）": "火",
     "メモ": "",
     "bossimage": "tor-gul-the-defiler"
@@ -306,7 +306,7 @@
     "エリア英語": "Dreadnought",
     "ボス日本語": "アボミネーション、ジャマンラ",
     "ボス英語": "Jamanra, the Abomination",
-    "耐性アイコン": "ArmourStrong,Fire,ColdWeak,Lightning",
+    "耐性アイコン": "armour-strong,fire-normal,cold-weak,lightning-normal",
     "攻撃属性（物理以外）": "雷",
     "メモ": "",
     "bossimage": "jamanra-the-abomination"
@@ -319,7 +319,7 @@
     "エリア英語": "Sandswept Marsh",
     "ボス日本語": "ルートドレッジ",
     "ボス英語": "Rootdredge",
-    "耐性アイコン": "ArmourStrong,FireWeak,Cold",
+    "耐性アイコン": "armour-strong,fire-weak,cold-normal",
     "攻撃属性（物理以外）": "火",
     "メモ": "",
     "bossimage": "rootdredge"
@@ -345,7 +345,7 @@
     "エリア英語": "Chimeral Wetlands",
     "ボス日本語": "キメラ、ザイクルシアン",
     "ボス英語": "Xyclucian, the Chimera",
-    "耐性アイコン": "Fire,Cold,Lightning",
+    "耐性アイコン": "fire-normal,cold-normal,lightning-normal",
     "攻撃属性（物理以外）": "火,冷気",
     "メモ": "",
     "bossimage": "xyclucian-the-chimera"
@@ -358,7 +358,7 @@
     "エリア英語": "Jiquani's Machinarium",
     "ボス日本語": "亡霊、黒き顎",
     "ボス英語": "Blackjaw, the Remnant",
-    "耐性アイコン": "Armour,Fire,ColdWeak",
+    "耐性アイコン": "armour-normal,fire-normal,cold-weak",
     "攻撃属性（物理以外）": "火",
     "メモ": "",
     "bossimage": "blackjaw-the-remnant"
@@ -371,7 +371,7 @@
     "エリア英語": "Jiquani's Sanctum",
     "ボス日本語": "コアの番人、ジコアトル",
     "ボス英語": "Zicoatl, Warden of the Core",
-    "耐性アイコン": "ArmourStrong,Fire,Cold,LightningWeak",
+    "耐性アイコン": "armour-strong,fire-normal,cold-normal,lightning-weak",
     "攻撃属性（物理以外）": "雷",
     "メモ": "",
     "bossimage": "zicoatl-warden-of-the-core"
@@ -384,7 +384,7 @@
     "エリア英語": "The Azak Bog",
     "ボス日本語": "沼地の魔女、イグナグドゥク",
     "ボス英語": "Ignagduk, the Bog Witch",
-    "耐性アイコン": "Fire,ColdWeak",
+    "耐性アイコン": "fire-normal,cold-weak",
     "攻撃属性（物理以外）": "火",
     "メモ": "",
     "bossimage": "ignagduk-the-bog-witch"
@@ -397,7 +397,7 @@
     "エリア英語": "The Molten Vault",
     "ボス日本語": "鍛造場主、メクトゥル",
     "ボス英語": "Mektul, the Forgemaster",
-    "耐性アイコン": "ArmourStrong,Fire,ColdWeak",
+    "耐性アイコン": "armour-strong,fire-normal,cold-weak",
     "攻撃属性（物理以外）": "火",
     "メモ": "",
     "bossimage": "mektul-the-forgemaster"
@@ -410,7 +410,7 @@
     "エリア英語": "Apex of Filth",
     "ボス日本語": "汚物の女王",
     "ボス英語": "The Queen of Filth",
-    "耐性アイコン": "ArmourStrong",
+    "耐性アイコン": "armour-strong",
     "攻撃属性（物理以外）": "火,混沌",
     "メモ": "",
     "bossimage": "the-queen-of-filth"
@@ -423,7 +423,7 @@
     "エリア英語": "Temple of Kopec",
     "ボス日本語": "太陽の大祭司、ケツーリ",
     "ボス英語": "Ketzuli, High Priest of the Sun",
-    "耐性アイコン": "Fire,ColdWeak",
+    "耐性アイコン": "fire-normal,cold-weak",
     "攻撃属性（物理以外）": "火",
     "メモ": "",
     "bossimage": "ketzuli-high-priest-of-the-sun"
@@ -436,7 +436,7 @@
     "エリア英語": "Utzaal",
     "ボス日本語": "ヴァイパー・ナプアツィ",
     "ボス英語": "Viper Napuatzi",
-    "耐性アイコン": "Armour,Evasion,Fire,Cold,Lightning",
+    "耐性アイコン": "armour-normal,evasion-normal,fire-normal,cold-normal,lightning-normal",
     "攻撃属性（物理以外）": "火,雷,混沌,毒",
     "メモ": "",
     "bossimage": "viper-napuatzi"
@@ -449,7 +449,7 @@
     "エリア英語": "The Black Chambers",
     "ボス日本語": "宮廷魔術師、ドリヤニ\nドリヤニの偉業",
     "ボス英語": "Doryani, Royal Thaumaturge\nDoryani's Triumph",
-    "耐性アイコン": "Fire,Lightning\nArmourStrong",
+    "耐性アイコン": "fire-normal,lightning-normal\narmour-strong",
     "攻撃属性（物理以外）": "火,冷気,雷\n火,冷気,雷",
     "メモ": "",
     "bossimage": "doryani-royal-thaumaturge\ndoryanis-triumph"
@@ -462,7 +462,7 @@
     "エリア英語": "Isle of Kin",
     "ボス日本語": "盲目の獣",
     "ボス英語": "The Blind Beast",
-    "耐性アイコン": "Armour,Lightning",
+    "耐性アイコン": "armour-normal,lightning-normal",
     "攻撃属性（物理以外）": "雷",
     "メモ": "攻略順でレベル変化エリア",
     "bossimage": "the-blind-beast"
@@ -475,7 +475,7 @@
     "エリア英語": "Volcanic Warrens",
     "ボス日本語": "キンの領主、クルトォグ",
     "ボス英語": "Krutog, Lord of Kin",
-    "耐性アイコン": "ArmourStrong,Lightning",
+    "耐性アイコン": "armour-strong,lightning-normal",
     "攻撃属性（物理以外）": "雷",
     "メモ": "攻略順でレベル変化エリア",
     "bossimage": "krutog-lord-of-kin"
@@ -488,7 +488,7 @@
     "エリア英語": "Journey's End",
     "ボス日本語": "ハートリン船長",
     "ボス英語": "Captain Hartlin",
-    "耐性アイコン": "ArmourStrong,Cold",
+    "耐性アイコン": "armour-strong,cold-normal",
     "攻撃属性（物理以外）": "火,冷気",
     "メモ": "攻略順でレベル変化エリア",
     "bossimage": "captain-hartlin"
@@ -514,7 +514,7 @@
     "エリア英語": "Whakapanu Island",
     "ボス日本語": "ホホジロザメ",
     "ボス英語": "Great White One",
-    "耐性アイコン": "Armour,Cold,LightningWeak",
+    "耐性アイコン": "armour-normal,cold-normal,lightning-weak",
     "攻撃属性（物理以外）": "",
     "メモ": "攻略順でレベル変化エリア",
     "bossimage": "great-white-one"
@@ -527,7 +527,7 @@
     "エリア英語": "Singing Caverns",
     "ボス日本語": "死の歌、ディアモラ",
     "ボス英語": "Diamora, Song of Death",
-    "耐性アイコン": "Cold,LightningWeak",
+    "耐性アイコン": "cold-normal,lightning-weak",
     "攻撃属性（物理以外）": "冷気",
     "メモ": "攻略順でレベル変化エリア",
     "bossimage": "diamora-song-of-death"
@@ -540,7 +540,7 @@
     "エリア英語": "Halls of the Dead",
     "ボス日本語": "白猿のヤマ",
     "ボス英語": "Yama The White",
-    "耐性アイコン": "EvasionStrong",
+    "耐性アイコン": "evasion-strong",
     "攻撃属性（物理以外）": "混沌",
     "メモ": "攻略順でレベル変化エリア",
     "bossimage": "yama-the-white"
@@ -553,7 +553,7 @@
     "エリア英語": "Solitary Confinement",
     "ボス日本語": "囚人",
     "ボス英語": "The Prisoner",
-    "耐性アイコン": "ArmourStrong,Cold",
+    "耐性アイコン": "armour-strong,cold-normal",
     "攻撃属性（物理以外）": "冷気",
     "メモ": "攻略順でレベル変化エリア",
     "bossimage": "the-prisoner"
@@ -566,7 +566,7 @@
     "エリア英語": "Shrike Island",
     "ボス日本語": "空のスカージ",
     "ボス英語": "Scourge of the Skies",
-    "耐性アイコン": "FireWeak,Cold",
+    "耐性アイコン": "fire-weak,cold-normal",
     "攻撃属性（物理以外）": "",
     "メモ": "攻略順でレベル変化エリア",
     "bossimage": "scourge-of-the-skies"
@@ -579,7 +579,7 @@
     "エリア英語": "Arastas",
     "ボス日本語": "救世主の片腕、トーヴィアン",
     "ボス英語": "Torvian, Hand of the Saviour",
-    "耐性アイコン": "ArmourStrong",
+    "耐性アイコン": "armour-strong",
     "攻撃属性（物理以外）": "火",
     "メモ": "",
     "bossimage": "torvian-hand-of-the-saviour"
@@ -592,7 +592,7 @@
     "エリア英語": "The Excavation",
     "ボス日本語": "ユートピアの第一の使者、ベネディクタス",
     "ボス英語": "Benedictus, First Herald of Utopia",
-    "耐性アイコン": "Lightning",
+    "耐性アイコン": "lightning-normal",
     "攻撃属性（物理以外）": "雷",
     "メモ": "",
     "bossimage": "benedictus-first-herald-of-utopia"
@@ -605,7 +605,7 @@
     "エリア英語": "Heart of the Tribe",
     "ボス日本語": "族長、タヴァカイ\n堕ちたタヴァカイ\n蝕まれたタヴァカイ",
     "ボス英語": "Tavakai, the Chieftain\nTavakai, the Fallen\nTavakai, the Consumed",
-    "耐性アイコン": "ArmourStrong,Fire\nArmourStrong\nArmourStrong",
+    "耐性アイコン": "armour-strong,fire-normal\narmour-strong\narmour-strong",
     "攻撃属性（物理以外）": "\n火,雷\n火,冷気,雷",
     "メモ": "",
     "bossimage": "tavakai-the-chieftain\ntavakai-the-fallen\ntavakai-the-consumed"
@@ -618,7 +618,7 @@
     "エリア英語": "Oriath Harbour",
     "ボス日本語": "見張り軍曹、オディグ",
     "ボス英語": "Odyg, the Watch Sergeant",
-    "耐性アイコン": "ArmourStrong",
+    "耐性アイコン": "armour-strong",
     "攻撃属性（物理以外）": "火",
     "メモ": "発火領域",
     "bossimage": "odyg-the-watch-sergeant"
@@ -657,7 +657,7 @@
     "エリア英語": "Plaza of Patrons",
     "ボス日本語": "冒涜の巨像",
     "ボス英語": "The Profane Colossus",
-    "耐性アイコン": "ArmourStrong,FireWeak,Cold",
+    "耐性アイコン": "armour-strong,fire-weak,cold-normal",
     "攻撃属性（物理以外）": "",
     "メモ": "",
     "bossimage": "the-profane-colossus"
@@ -670,7 +670,7 @@
     "エリア英語": "The Grand Arena",
     "ボス日本語": "トラーサスのサイクロプス、スラックス",
     "ボス英語": "Thrax, Cyclops of Trarthus",
-    "耐性アイコン": "ArmourStrong",
+    "耐性アイコン": "armour-strong",
     "攻撃属性（物理以外）": "火",
     "メモ": "発火領域",
     "bossimage": "thrax-cyclops-of-trarthus"
@@ -683,7 +683,7 @@
     "エリア英語": "Eternal Pantheon",
     "ボス日本語": "オーリア最後の弟子、ファノス",
     "ボス英語": "Phanos, Last Disciple of Auria",
-    "耐性アイコン": "Firestrong",
+    "耐性アイコン": "fire-strong",
     "攻撃属性（物理以外）": "火",
     "メモ": "発火領域",
     "bossimage": "phanos-last-disciple-of-auria"
@@ -696,7 +696,7 @@
     "エリア英語": "Blighted Crypt",
     "ボス日本語": "ブライトの心臓\nブライトの嫌悪",
     "ボス英語": "Heart of the Blight\nBlighted Revulsion",
-    "耐性アイコン": "-\nArmour,FireWeak,Lightning",
+    "耐性アイコン": "-\narmour-normal,fire-weak,lightning-normal",
     "攻撃属性（物理以外）": "-\n冷気、雷",
     "メモ": "心臓本体には攻撃が当たらない、根をつたって歩く敵を撃破でダメージ、放置で回復\n心臓のライフ半分程度で嫌悪が出現",
     "bossimage": "heart-of-the-blight\nblighted-revulsion"
@@ -722,7 +722,7 @@
     "エリア英語": "Den of Pleasure",
     "ボス日本語": "芸人、アルマンド",
     "ボス英語": "Armando, the Showman",
-    "耐性アイコン": "Fire",
+    "耐性アイコン": "fire-normal",
     "攻撃属性（物理以外）": "火",
     "メモ": "",
     "bossimage": "armando-the-showman"
@@ -735,7 +735,7 @@
     "エリア英語": "Cradle of the Nine",
     "ボス日本語": "九人の守護者、パウリウス",
     "ボス英語": "Paulius, Protector of the Nine",
-    "耐性アイコン": "ArmourStrong",
+    "耐性アイコン": "armour-strong",
     "攻撃属性（物理以外）": "",
     "メモ": "",
     "bossimage": "paulius-protector-of-the-nine"
@@ -748,7 +748,7 @@
     "エリア英語": "The Procession Hall",
     "ボス日本語": "ユートピアの教皇、ネロ",
     "ボス英語": "Nero, Pontifex of Utopia",
-    "耐性アイコン": "LightningStrong",
+    "耐性アイコン": "lightning-strong",
     "攻撃属性（物理以外）": "",
     "メモ": "",
     "bossimage": "nero-pontifex-of-utopia"
@@ -774,7 +774,7 @@
     "エリア英語": "Square of the Saviour",
     "ボス日本語": "救世主、ルメリウス\n救世主、ルメリウス（第２形態）",
     "ボス英語": "Lumerius, the Saviour\nLumerius, the Saviour",
-    "耐性アイコン": "ArmourStrong,ChaosWeak\nArmourStrong,Fire,Lightning,Cold,ChaosWeak",
+    "耐性アイコン": "armour-strong,chaos-weak\narmour-strong,fire-normal,lightning-normal,cold-normal,chaos-weak",
     "攻撃属性（物理以外）": "",
     "メモ": "",
     "bossimage": "lumerius-the-saviour\nlumerius-the-saviour"
@@ -787,7 +787,7 @@
     "エリア英語": "Asala's Dream",
     "ボス日本語": "神性のセケマ、アサラ",
     "ボス英語": "Asala, the Divine Sekhema",
-    "耐性アイコン": "Evasion,ColdWeak,Lightning",
+    "耐性アイコン": "evasion-normal,cold-weak,lightning-normal",
     "攻撃属性（物理以外）": "冷気",
     "メモ": "攻略順でレベル変化エリア",
     "bossimage": "asala-the-divine-sekhema"
@@ -800,7 +800,7 @@
     "エリア英語": "Doryani's Dream",
     "ボス日本語": "奇才、ドリヤニ\nドリヤニの精鋭",
     "ボス英語": "Doryani, the Prodigium\nDoryani's Chosen",
-    "耐性アイコン": "Armour,Fire,Lightning\n-",
+    "耐性アイコン": "armour-normal,fire-normal,lightning-normal\n-",
     "攻撃属性（物理以外）": "火、雷\n？",
     "メモ": "攻略順でレベル変化エリア",
     "bossimage": "doryani-the-prodigium\ndoryanis-chosen"
@@ -813,7 +813,7 @@
     "エリア英語": "Tavakai's Dream",
     "ボス日本語": "ナクラマコイ、タヴァカイ",
     "ボス英語": "Tavakai, the Ngakuramakoi",
-    "耐性アイコン": "Armour",
+    "耐性アイコン": "armour-normal",
     "攻撃属性（物理以外）": "-",
     "メモ": "攻略順でレベル変化エリア",
     "bossimage": "tavakai-the-ngakuramakoi"
@@ -852,7 +852,7 @@
     "エリア英語": "Trial of the Sekhemas",
     "ボス日本語": "大地を砕く者、ラトルケージ",
     "ボス英語": "Rattlecage, the Earthbreaker",
-    "耐性アイコン": "ArmourStrong,Fire,ColdWeak,Lightning",
+    "耐性アイコン": "armour-strong,fire-normal,cold-weak,lightning-normal",
     "攻撃属性（物理以外）": "火",
     "メモ": "",
     "bossimage": "rattlecage-the-earthbreaker"
@@ -865,7 +865,7 @@
     "エリア英語": "Trial of the Sekhemas",
     "ボス日本語": "燃えさかる川のハディ\n凍った泉のラフィク",
     "ボス英語": "Hadi of the Flaming River\nRafiq of the Frozen Spring",
-    "耐性アイコン": "ArmourStrong,FireStrong,Coldweak\nArmourStrong,FireWeak,ColdStrong",
+    "耐性アイコン": "armour-strong,fire-strong,cold-weak\narmour-strong,fire-weak,cold-strong",
     "攻撃属性（物理以外）": "火\n冷気",
     "メモ": "二体の像、火と冷気、拳と棍棒",
     "bossimage": "stenor-the-dusk-bringer\ntrivian-the-dawn-caller"
@@ -878,7 +878,7 @@
     "エリア英語": "Trial of the Sekhemas",
     "ボス日本語": "砂漠の母、アシャー",
     "ボス英語": "Ashar, the Sand Mother",
-    "耐性アイコン": "ArmourStrong,Fire,ColdWeak,Lightning",
+    "耐性アイコン": "armour-strong,fire-normal,cold-weak,lightning-normal",
     "攻撃属性（物理以外）": "混沌,毒",
     "メモ": "",
     "bossimage": "ashar-the-sand-mother"
@@ -891,7 +891,7 @@
     "エリア英語": "The Trial of Chaos",
     "ボス日本語": "ビーストロード、ウクスマル",
     "ボス英語": "Uxmal, the Beastlord",
-    "耐性アイコン": "Fire,Cold,Lightning",
+    "耐性アイコン": "fire-normal,cold-normal,lightning-normal",
     "攻撃属性（物理以外）": "火,冷気,雷,混沌,毒",
     "メモ": "",
     "bossimage": "uxmal-the-beastlord"
@@ -904,7 +904,7 @@
     "エリア英語": "The Trial of Chaos",
     "ボス日本語": "羽を持つ疫病、チェツァ",
     "ボス英語": "Chetza, the Feathered Plague",
-    "耐性アイコン": "FireWeak,Cold",
+    "耐性アイコン": "fire-weak,cold-normal",
     "攻撃属性（物理以外）": "出血",
     "メモ": "",
     "bossimage": "chetza-the-feathered-plague"
@@ -917,7 +917,7 @@
     "エリア英語": "The Trial of Chaos",
     "ボス日本語": "空を見る者、バーラク",
     "ボス英語": "Bahlak, the Sky Seer",
-    "耐性アイコン": "Evasion,FireWek,LightningStrong",
+    "耐性アイコン": "evasion-normal,fire-weak,lightning-strong",
     "攻撃属性（物理以外）": "雷",
     "メモ": "",
     "bossimage": "bahlak-the-sky-seer"
@@ -930,7 +930,7 @@
     "エリア英語": "Crimson Cemetery",
     "ボス日本語": "黄昏をもたらす者、ステノル\n暁を呼ぶ者、トリヴィアン",
     "ボス英語": "Stenor, the Dusk Bringer\nTrivian, the Dawn Caller",
-    "耐性アイコン": "ArmourStrong,FireWeak,ColdStrong\nArmourStrong,FireStrong,ColdWeak",
+    "耐性アイコン": "armour-strong,fire-weak,cold-strong\narmour-strong,fire-strong,cold-weak",
     "攻撃属性（物理以外）": "冷気\n炎",
     "メモ": "二体の像、火と冷気、拳と棍棒",
     "bossimage": "stenor-the-dusk-bringer\ntrivian-the-dawn-caller"
@@ -943,7 +943,7 @@
     "エリア英語": "Ogham Prison",
     "ボス日本語": "邪悪な看守、モリカー",
     "ボス英語": "Moricar, the Fell Warden",
-    "耐性アイコン": "ArmourStrong,Fire,ColdStrong",
+    "耐性アイコン": "armour-strong,fire-normal,cold-strong",
     "攻撃属性（物理以外）": "冷気",
     "メモ": "冷気、地面から針、鐘衝撃波",
     "bossimage": "oswin-the-dread-warden"
@@ -956,7 +956,7 @@
     "エリア英語": "Fortified Gate",
     "ボス日本語": "邪悪な炎、ヴォルナス",
     "ボス英語": "Vornas, the Fell Flame",
-    "耐性アイコン": "ArmourStrong,FireStrong,ColdWeak",
+    "耐性アイコン": "armour-strong,fire-strong,cold-weak",
     "攻撃属性（物理以外）": "",
     "メモ": "門から出現、炎を纏った獣",
     "bossimage": "vornas-the-fell-flame"
@@ -969,7 +969,7 @@
     "エリア英語": "Serpent Clan Stronghold",
     "ボス日本語": "コブラの王、エルザラ",
     "ボス英語": "Elzarah, the Cobra Lord",
-    "耐性アイコン": "ArmourStrong,Lightning",
+    "耐性アイコン": "armour-strong,lightning-normal",
     "攻撃属性（物理以外）": "",
     "メモ": "砂嵐、地面から手",
     "bossimage": "elzarah-the-cobra-lord"
@@ -982,7 +982,7 @@
     "エリア英語": "Arid Reservoir",
     "ボス日本語": "ファリドゥンの王子、アズマディ",
     "ボス英語": "Azmadi, the Faridun Prince",
-    "耐性アイコン": "Armour,Evasion,Fire",
+    "耐性アイコン": "armour-normal,evasion-normal,fire-normal",
     "攻撃属性（物理以外）": "",
     "メモ": "王子",
     "bossimage": "azmadi-the-faridun-prince"
@@ -995,7 +995,7 @@
     "エリア英語": "Azak Village",
     "ボス日本語": "血を啜る者、イクスリツィ\n肉を引き裂く者、ジカツィ",
     "ボス英語": "Ixlitzi, the Blood Drinker\nJikatzi, the Flesh Tearer",
-    "耐性アイコン": "EvasionStrong,Cold\nEvasion,Cold",
+    "耐性アイコン": "evasion-strong,cold-normal\nevasion-normal,cold-normal",
     "攻撃属性（物理以外）": "",
     "メモ": "シーズン要素ボス\n出血司祭二人組",
     "bossimage": "ixlitzi-the-blood-drinker\njikatzi-the-flesh-tearer"
@@ -1008,7 +1008,7 @@
     "エリア英語": "Menacing Ritual Site",
     "ボス日本語": "凍てつく鉤爪、ラッカー",
     "ボス英語": "Rakkar, the Frozen Talon",
-    "耐性アイコン": "Evasion,FireWeak,ColdStrong",
+    "耐性アイコン": "evasion-normal,fire-weak,cold-strong",
     "攻撃属性（物理以外）": "",
     "メモ": "冷気鳥、雪玉転がし、自分で凍結のあと、地面からトゲトゲ",
     "bossimage": "rakkar-the-frozen-talon"
@@ -1021,7 +1021,7 @@
     "エリア英語": "Foreboding Village",
     "ボス日本語": "放浪の槍、リサラ",
     "ボス英語": "Lythara, the Wayward Spear",
-    "耐性アイコン": "Armour,Evasion,Fire,Cold,Lightning",
+    "耐性アイコン": "armour-normal,evasion-normal,fire-normal,cold-normal,lightning-normal",
     "攻撃属性（物理以外）": "",
     "メモ": "ヴァイパーの亜種",
     "bossimage": "lythara-the-wayward-spear"
@@ -1034,7 +1034,7 @@
     "エリア英語": "Kinfolk Bestiary",
     "ボス日本語": "砂漠の狩人、ギルガキレ",
     "ボス英語": "Gilgakire, the Sand Stalker",
-    "耐性アイコン": "ArmourStrong,Fire,ColdWeak,Lightning",
+    "耐性アイコン": "armour-strong,fire-normal,cold-weak,lightning-normal",
     "攻撃属性（物理以外）": "",
     "メモ": "サソリ",
     "bossimage": "gilgakire-the-sand-stalker"
@@ -1047,7 +1047,7 @@
     "エリア英語": "Lost Men Ritual Site",
     "ボス日本語": "骨の術師、テク・ボル・ググ",
     "ボス英語": "Tek Bor Gug, the Bonemancer",
-    "耐性アイコン": "Lightning",
+    "耐性アイコン": "lightning-normal",
     "攻撃属性（物理以外）": "",
     "メモ": "",
     "bossimage": "tek-bor-gug-the-bonemancer"
@@ -1060,7 +1060,7 @@
     "エリア英語": "Enslavement Quarry",
     "ボス日本語": "畏怖の処刑人、ヴァレン",
     "ボス英語": "Valen, the Dread Carnifex",
-    "耐性アイコン": "Armour",
+    "耐性アイコン": "armour-normal",
     "攻撃属性（物理以外）": "",
     "メモ": "",
     "bossimage": "valen-the-dread-carnifex"
@@ -1073,7 +1073,7 @@
     "エリア英語": "Heretical Temple",
     "ボス日本語": "裂けし者、キュロス",
     "ボス英語": "Kyros, the Ruptured",
-    "耐性アイコン": "ArmourStrong,FireWeak,ColdStrong",
+    "耐性アイコン": "armour-strong,fire-weak,cold-strong",
     "攻撃属性（物理以外）": "",
     "メモ": "",
     "bossimage": "kyros-the-ruptured"
@@ -1086,7 +1086,7 @@
     "エリア英語": "Twilight Watchtower",
     "ボス日本語": "不屈のプルヴィウス",
     "ボス英語": "Pruvius, the Unbroken",
-    "耐性アイコン": "ArmourStrong,ColdStrong",
+    "耐性アイコン": "armour-strong,cold-strong",
     "攻撃属性（物理以外）": "",
     "メモ": "",
     "bossimage": "pruvius-the-unbroken"
